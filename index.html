@@ -1,8 +1,9 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>MyFinance · V1.2</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>MyFinance · V1.3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172942;font:14px/1.55 system-ui,sans-serif;letter-spacing:-.3px;font-variant-numeric:tabular-nums}header,section,article{background:white;border:1px solid #e3e9f1}main,nav{max-width:1390px;margin:auto;padding:20px 4%}nav,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav{padding-block:13px}strong{font-size:21px;letter-spacing:-1px;margin-right:22px}i{background:#126d61;color:white;border-radius:10px;padding:4px 9px;font-style:normal}small,p{color:#68798e}small{font-size:12px}button,select,input{border:1px solid #dce4ed;background:white;border-radius:8px;font:inherit;color:inherit;padding:7px 11px;max-width:100%;min-width:0}button,select{cursor:pointer;font-weight:600}button:hover,.sel{color:#087364;background:#e3f5ef}nav button{border:0}.go{background:#107768;color:white}.push{margin-left:auto}section,article{padding:20px;border-radius:16px;margin-top:14px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}article:first-child{background:#12384a;color:white;border:none}article:first-child small{color:#bcdbde}b{display:block;font-size:clamp(18px,2vw,27px);letter-spacing:-.8px;margin-top:5px}h2,h3{margin:0 auto 0 0}h2{font-size:22px}h3{font-size:16px}.red{color:#d14c52}.green{color:#008671}.scroll{overflow:auto;margin-top:14px;max-height:68vh}table{border-collapse:separate;border-spacing:0;width:100%;text-align:right;white-space:nowrap;font-size:13px}td,th{border-bottom:1px solid #edf1f6;padding:6px;background:white}th{background:#f5f8fc;color:#62748b;position:sticky;top:0;z-index:2}td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}th:first-child{z-index:3}td input{width:85px;text-align:right;border:1px solid transparent;padding:4px;background:transparent}td input:hover,input:focus{background:#f4f8ff;outline:1px solid #8cb3db}td button,th button{padding:3px;border:none;background:none}.sum td{background:#e5f6f0;color:#006e5b;font-weight:bold}.base td{background:#f5f7fc;color:#68799a}svg{display:block;width:100%;min-width:600px}progress{width:100%;accent-color:#0c927b}dialog{border:none;border-radius:18px;width:400px;color:inherit;padding:24px}dialog::backdrop{background:#10263e66}label{display:block;margin:12px 0}label input,label select{display:block;width:100%}#state{margin-left:auto}.line{padding:10px 0;border-bottom:1px solid #edf1f6}.line input{text-align:right;width:120px}
 @media(max-width:740px){.grid{grid-template-columns:1fr 1fr;gap:8px}section,article{padding:12px;margin-top:9px}nav{gap:2px}nav button,button,select{padding:7px;font-size:13px}strong{width:100%;margin-bottom:7px}#state{position:absolute;right:5%;top:19px}main{padding:14px 3%}h2{font-size:18px}b{font-size:17px}article{overflow-wrap:anywhere}.line input{width:94px}}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.cash input[type=checkbox]{width:16px;height:16px;accent-color:#107768}.cash input:not([type=checkbox]){margin-left:auto;width:92px}.cash button{padding:3px;border:0;text-align:left}.cash div{flex:1;min-width:70px;overflow-wrap:anywhere}.cash small{display:block}.day{color:#13786d;background:#eef9f6;padding:3px 6px;border-radius:6px}em{color:#067564;font-style:normal;font-weight:700;font-size:17px}.cash:has(:checked) div button{text-decoration:line-through;color:#8290a1}#tabs{display:flex;flex-wrap:wrap}@media(max-width:740px){.pair{display:block}#tabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}}
+.cloud-badge{font-size:12px;background:#e5f6f0;color:#087364;border-radius:7px;padding:5px 8px;overflow-wrap:anywhere}button:disabled{opacity:.5;cursor:wait}@media(max-width:740px){#state{max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 </style>
 <header><nav><strong><i>↗</i> MyFinance</strong><span id=tabs></span><small id=state></small></nav></header><main id=app></main><dialog id=dlg></dialog><input hidden type=file id=file accept=".xlsx,.json">
 <script>
@@ -78,7 +79,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),fmt=n=>n==null?'–':n.toLocaleString('ko-KR',{maximumFractionDigits:4}),round=n=>Math.round(n*10000)/10000,now=new Date(),ym=offset=>new Date(now.getFullYear(),now.getMonth()+offset,1,12).toISOString().slice(0,7),key='myfinance1'+location.pathname
 let month=ym(0),page=0,one=innerWidth<741,col=0,p,D={i:0,c:[{name:'예시 계획',d:Array.from({length:12},(_,j)=>ym(j)),r:[['예금',1200],['대출',-800],['저축',0,...Array(11).fill(80)],['원금 상환',0,...Array(11).fill(30)],['성과급',0,0,350],['여행',0,0,0,0,-180]],a:[],base:[]}],b:{}}
 try{D=JSON.parse(localStorage.getItem(key))||D}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(D));$('state').textContent='● 기기 저장됨'}catch{$('state').textContent='저장 실패 · JSON 백업 필요'}}
 function calc(q){let t=0;return q.d.map((_,j)=>t=q.a[j]??round(t+q.r.reduce((s,r)=>s+(r[j+1]||0),0)))}
 function num(s){if(s==null||s==='')return null
 let n=Number(String(s).replaceAll(',',''));if(!Number.isFinite(n)||Math.abs(n)>1e12)throw Error('금액을 확인해 주세요.');return round(n)}
@@ -113,7 +113,7 @@ function money(k,v){try{let n=num(v)||0;if(n<0||!Number.isInteger(n))throw Error
 function living(b,s){D.b[month]=b;let line=(t,k,v)=>'<div class="bar line">'+t+'<input class=push inputmode=numeric value="'+fmt(v||0)+'" onfocus="this.select()" onchange="money('+esc(JSON.stringify(k))+',this.value)">원</div>'
 return bar('<h2>생활비</h2><input type=month value="'+month+'" onchange="if(this.value){month=this.value;render()}">')+cards([['총지출',fmt(s)+'원'],['남은 예산',fmt(b.limit-s)+'원'],['수입 − 지출',fmt(b.income-s)+'원'],['예산 사용률',b.limit?Math.round(100*s/b.limit)+'%':'–']])+sec(line('월 수입','income',b.income)+line('생활비 예산','limit',b.limit)+'<progress max="'+(b.limit||1)+'" value="'+s+'"></progress>'+bar(btn('간편','D.b[month].mode=0;render()',!b.mode?'sel':'')+btn('상세','D.b[month].mode=1;render()',b.mode?'sel':'')+(b.mode?btn('＋ 항목','item(-1,D.b[month].rows)'):''))+(b.mode?b.rows.map((r,i)=>line(btn(r[0],'item('+i+',D.b[month].rows)'),i,r[1])).join(''):line('지출 총액','total',b.total))+'<p>선택한 모드만 합산합니다. 입력값은 각각 유지됩니다.</p>'+btn('잔액을 자산표에 반영','linkCash()'))+sec('<h3>월별 기록 · 원</h3>'+Object.keys(D.b).sort().reverse().map(m=>bar(btn(m,"month=\'"+m+"\';render()")+'<span class=push>지출 '+fmt(spent(D.b[m]))+'　잔액 '+fmt(D.b[m].income-spent(D.b[m]))+'</span>')).join(''))}
 function linkCash(){let j=p.d.findIndex(d=>d.startsWith(month)),b=budget(),n=(b.income-spent(b))/10000;if(j<0||!p.r.length)return alert('자산표에 해당 월과 항목을 먼저 추가하세요.');modal('잔액 '+fmt(n)+'만원 반영',pick('덮어쓸 항목',p.r.map(r=>r[0]))+'선택한 셀을 한 번 교체합니다. 상환 원금과 저축을 중복 반영하지 않도록 확인하세요.',([i])=>put(+i,j,n))}
-function files(){return '<h2>데이터 관리</h2>'+sec('<h3>백업 및 복원</h3><p>현재 잔액과 월 고정비는 JSON 백업에 포함되며 Excel에서는 제외됩니다. 현재 브라우저에만 저장됩니다. 브라우저 데이터 삭제나 기기 변경 전에 JSON을 내려받으세요.</p>'+bar(btn('전체 JSON 백업','download(JSON.stringify(D),\'json\')','go')+btn('JSON / Excel 불러오기','document.getElementById(\'file\').click()')))+sec('<h3>Excel · 현재 계획과 월별 생활비</h3><p>내보낸 양식을 사용하세요. 자산표 날짜는 YYYY-MM 또는 YYYY-MM-DD 텍스트, 금액은 만원입니다. 생활비는 원 단위입니다. 전망 행은 자동 계산됩니다.</p>'+btn('Excel 다운로드','excel()'))+'<p>MyFinance V1.2　·　오프라인 저장</p>'}
+function files(){return '<h2>데이터 관리</h2>'+syncPanel()+sec('<h3>백업 및 복원</h3><p>현재 잔액과 월 고정비는 JSON 백업에 포함되며 Excel에서는 제외됩니다. 로컬 데이터는 현재 브라우저에 저장되며 GitHub 연동 시 클라우드에도 저장됩니다. 브라우저 데이터 삭제나 기기 변경 전에 JSON을 내려받으세요.</p>'+bar(btn('전체 JSON 백업','download(JSON.stringify(D),\'json\')','go')+btn('JSON / Excel 불러오기','document.getElementById(\'file\').click()')))+sec('<h3>Excel · 현재 계획과 월별 생활비</h3><p>내보낸 양식을 사용하세요. 자산표 날짜는 YYYY-MM 또는 YYYY-MM-DD 텍스트, 금액은 만원입니다. 생활비는 원 단위입니다. 전망 행은 자동 계산됩니다.</p>'+btn('Excel 다운로드','excel()'))+'<p>MyFinance V1.3　·　로컬 및 GitHub 저장</p>'}
 function matrix(){return [['항목',...p.d],['순자산 전망',...calc(p)],['기준 계획',...p.base],['실제 순자산',...p.a],...p.r]}
 async function copyTable(){let s=matrix().map(r=>r.join('\t')).join('\n');try{await navigator.clipboard.writeText(s);alert('복사했습니다.')}catch{prompt('Ctrl+C로 복사하세요.',s)}}
 function download(data,ext){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download='MyFinance.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
@@ -125,7 +125,6 @@ for(let [m,b] of Object.entries(o.b)){ok(valid(m)&&m.length===7&&[0,1].includes(
 $('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';try{let o,msg='전체 데이터를 교체할까요?'
 if(/json$/i.test(f.name))o=JSON.parse(await f.text());else{let w=new ExcelJS.Workbook();await w.xlsx.load(await f.arrayBuffer());let read=n=>{let a=[];w.getWorksheet(n)?.eachRow(r=>a.push(Array.from(r.values).slice(1)));return a},[h,v,b,a,...rows]=read('자산'),ns=r=>r.slice(1).map(num);o=structuredClone(D);o.i=o.c.push({name:f.name,d:h.slice(1),r:rows.map(r=>[r[0],...ns(r)]),base:ns(b),a:ns(a)})-1;let budgets={};for(let [m,i,l,t,k,n,x] of read('생활비').slice(1)){if(!valid(m)||!['상세','간편'].includes(k))throw Error('생활비 월 또는 모드 오류');let r=budgets[m]??={income:num(i)||0,limit:num(l)||0,total:num(t)||0,mode:+(k==='상세'),rows:[]};if(n)r.rows.push([n,num(x)||0])}Object.assign(o.b,budgets);msg='새 계획으로 추가하고 파일에 포함된 월의 생활비를 교체할까요?'}
 let only=!!o.balanceOnly;if(only){o={...D,cash:o.balanceOnly};msg='현재 잔액과 월 고정비만 교체할까요? 자산 계획과 생활비는 유지됩니다.'}else if(!o.cash&&D.cash)o.cash=D.cash;if(o.cash!=null)validateCash(o.cash);check(o);if(confirm(msg)){D=o;page=only?4:1;col=0;render()}}catch(err){alert('불러오기 실패 · '+err.message)}}
-render()
 document.addEventListener('pointerdown',e=>{
 let a=document.activeElement
 if(a.tagName!=='INPUT'||a.value===a.defaultValue||!a.closest('main'))return
@@ -166,4 +165,188 @@ let c=wallet(),{next,left,due,balance,net}=numbers()
 if(fixed)return bar('<h2>월 고정비</h2>'+btn('현재 잔액','page=4;render()')+btn('＋ 그룹','groupEdit()','go'))+cards([['매월 합계',amount(next)],['납부 체크',amount(round(next-left))],['미체크',amount(left)],['이번 달 차감',c.auto?amount(left):'직접 입력']])+'<p>단위는 만원입니다. 항목명을 눌러 결제일과 메모를 수정하세요. 납부 체크는 이번 달 미체크 연동에만 적용되며 다음 달에는 전체 금액을 반영합니다.</p>'+btn('납부 체크 초기화','resetPaid()')+'<div class=pair>'+c.groups.map((g,i)=>block(i,g[0])).join('')+'</div>'
 return bar('<h2>현재 잔액</h2><small>단위 만원</small>'+btn('월 고정비 →','page=5;render()','go'))+cards([['총 잔액',amount(net)],['현재 자산',amount(total(c.assets))],['결제 예정액',amount(due)],['이번 달 잔액',amount(balance)]])+'<div class=pair><div>'+block('assets','현재 자산')+block('extra','추가 자산')+'</div><div>'+block('due','카드 및 기타 결제')+sec(bar('<h3>이번 달 남은 자동이체</h3>')+bar(btn('직접 입력','wallet().auto=false;render()',!c.auto?'sel':'')+btn('미체크 연동','wallet().auto=true;render()',c.auto?'sel':'')+'<div class="line push">'+(c.auto?amount(left):cashInput('manual',-1,c.manual))+'</div>')+'<small>카드 대금에 포함된 자동결제는 중복 차감되지 않도록 직접 입력에서 제외하세요.</small>')+'</div></div>'+sec(bar('<h3>총 잔액 계산</h3><em>'+amount(net)+'</em>')+'<p>이번 달 잔액 ('+fmt(balance)+') ＋ 추가 자산 ('+fmt(total(c.extra))+') − 다음 달 고정비 ('+fmt(next)+')</p><small>추가 자산은 원화 환산액으로 입력하세요. 이 화면은 모든 계획이 공유하는 현재 상태이며 자산 계획과 생활비에 자동 합산되지 않습니다.</small>')}
 function resetPaid(){if(confirm('모든 납부 체크를 해제할까요?')){wallet().groups.forEach(g=>g[1].forEach(r=>r[4]=false));render()}}
+
+// GitHub synchronization. Credentials and sync metadata are never part of D.
+const cloudKey=key+'.github',recoveryKey=key+'.recovery';
+let cloud=null,localLast=null,localBlocked=false,cloudStatus='로컬 저장',cloudBusy=false,cloudPaused=false,cloudTimer=null,cloudConflict=null;
+try{localLast=localStorage.getItem(key);cloud=JSON.parse(localStorage.getItem(cloudKey));if(!cloud||!cloud.token||!cloud.owner||!cloud.repo||!cloud.branch)cloud=null}catch{cloud=null}
+function canonical(v){return JSON.stringify(v,(_,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x)}
+function snapshot(){return canonical(D)}
+function syncLabel(s){cloudStatus=s;paintCloud()}
+function paintCloud(){
+ const el=$('cloudStatus');if(el)el.textContent=cloudStatus;
+ const ts=$('cloudTime');if(ts)ts.textContent=cloud?.last?'마지막 동기화 '+new Date(cloud.last).toLocaleString('ko-KR'):'아직 동기화되지 않음';
+ const box=$('cloudActions');if(box)box.innerHTML=cloudButtons();
+ const header=$('state');if(header)header.textContent=localBlocked?'⚠ 로컬 저장 확인':cloud?'☁ '+cloudStatus:'● 기기 저장됨';
+}
+function persistConfig(){try{if(cloud)localStorage.setItem(cloudKey,JSON.stringify(cloud));else localStorage.removeItem(cloudKey);return true}catch{cloudPaused=true;syncLabel('연결 정보 저장 실패');return false}}
+function save(){
+ try{
+  const data=JSON.stringify(D);
+  if(localStorage.getItem(key)!==localLast){localBlocked=true;cloudPaused=true;syncLabel('다른 탭에서 변경됨 · JSON 백업 후 새로고침');return}
+  localStorage.setItem(key,data);localLast=data;localBlocked=false;
+ }catch{localBlocked=true;cloudPaused=true;syncLabel('기기 저장 실패 · JSON 백업 필요');return}
+ if(!cloud){syncLabel('로컬 저장');return}
+ if(!cloudBusy&&!cloudPaused&&cloud.base!==null&&snapshot()!==cloud.base){syncLabel('저장 대기');queueSync()}
+ else paintCloud();
+}
+function queueSync(){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>syncCloud(),1200)}
+function editing(){const e=document.activeElement;return $('dlg').open||!!(e?.matches('input,textarea,select')&&e.closest('main')&&e.value!==e.defaultValue&&e.tagName!=='SELECT')}
+function cloudButtons(){
+ if(!cloud)return btn('GitHub 연결 설정','cloudSetup()','go');
+ const disabled=cloudBusy?'disabled':'';
+ const act=(t,f,c='')=>'<button '+disabled+' class="'+c+'" onclick="'+esc(f)+'">'+t+'</button>';
+ let s=act('지금 동기화','syncCloud(true)','go')+act('연결 설정','cloudSetup()')+act('연결 해제','disconnectCloud()');
+ if(cloudConflict)s+=act(cloudConflict.missing?'현재 데이터로 최초 생성':'현재 데이터를 클라우드에 저장','resolveCloud("local")','go')+(!cloudConflict.missing?act('클라우드 데이터 가져오기','resolveCloud("remote")'):'');
+ return s;
+}
+function syncPanel(){
+ let recovery=false;try{recovery=!!localStorage.getItem(recoveryKey)}catch{}
+ return sec(bar('<h3>GitHub 클라우드 저장</h3><span class="cloud-badge" id="cloudStatus">'+esc(cloudStatus)+'</span>')+
+ '<p>'+ (cloud?esc(cloud.owner+'/'+cloud.repo+' · '+cloud.branch+' / data.json'):'비공개 데이터 저장소에 연결하면 PC와 휴대폰 간 데이터를 동기화합니다.')+'</p><small id="cloudTime">'+(cloud?.last?'마지막 동기화 '+esc(new Date(cloud.last).toLocaleString('ko-KR')):'아직 동기화되지 않음')+'</small><div id="cloudActions" class="bar" style="margin-top:12px">'+cloudButtons()+'</div>'+
+ '<p>변경 후 자동저장 · 접속/복귀 및 30초마다 확인 · 충돌 시 선택 전까지 저장 중지</p><small>토큰은 이 브라우저에만 저장됩니다. 신뢰할 수 있는 기기에서 사용하세요. 비공개 저장소만 지원합니다. 연결 성공은 읽기 확인이며 쓰기 권한은 첫 저장 시 확인됩니다.</small>'+
+ (recovery?'<div class="bar" style="margin-top:10px">'+btn('직전 데이터 복구용 JSON','downloadRecovery()')+'</div>':''));
+}
+function downloadRecovery(){let s=localStorage.getItem(recoveryKey);if(s)download(s,'json')}
+function stash(s){try{localStorage.setItem(recoveryKey,s);return true}catch{syncLabel('복구 사본 저장 실패 · 먼저 JSON 백업');return false}}
+function disconnectCloud(){
+ if(cloudBusy)return;
+ if(!confirm('이 기기의 GitHub 연결과 토큰을 제거할까요? 로컬 및 GitHub 데이터는 그대로 유지됩니다.'))return;
+ clearTimeout(cloudTimer);cloud=null;cloudConflict=null;cloudPaused=false;persistConfig();syncLabel('로컬 저장');render();
+}
+function cloudSetup(){
+ if(cloudBusy)return;
+ const hostname=location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]:'';
+ const m=$('dlg');m.innerHTML='<form><h3>GitHub 연결 설정</h3>'+field('GitHub 사용자 이름 / 소유자',cloud?.owner||hostname)+field('비공개 데이터 저장소',cloud?.repo||'MyFinance_Data')+field('브랜치',cloud?.branch||'main')+
+ '<label>PAT<input type=password name=f autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="Fine-grained PAT" ></label><small>기존 토큰을 변경하려면 새 토큰을 입력하세요. 토큰은 JSON 백업이나 공개 HTML에 포함되지 않습니다.</small>'+
+ bar('<button type=button onclick="$(\'dlg\').close()">취소</button><button type=submit class="go push">연결 테스트 및 저장</button>')+'<p id="connectMsg"></p></form>';
+ m.querySelector('form').onsubmit=async e=>{
+  e.preventDefault();if(cloudBusy)return;
+  let [owner,repo,branch,token]=[...new FormData(e.target).values()].map(x=>x.trim());
+  if(!/^[A-Za-z0-9-]+$/.test(owner)||!/^[-\w.]+$/.test(repo)||!branch||/\s/.test(branch)||!token){$('connectMsg').textContent='사용자 이름, 저장소, 브랜치, PAT를 확인하세요.';return}
+  let same=cloud&&owner.toLowerCase()===cloud.owner.toLowerCase()&&repo.toLowerCase()===cloud.repo.toLowerCase()&&branch===cloud.branch;
+  if(cloud&&!same&&!confirm('다른 저장소에 연결할까요? 현재 로컬 데이터는 유지합니다.'))return;
+  let candidate={owner,repo,branch,token,base:same?cloud.base:null,sha:same?cloud.sha:null,last:same?cloud.last:null};
+  cloudBusy=true;m.querySelector('button[type=submit]').disabled=true;$('connectMsg').textContent='연결 확인 중…';
+  try{
+   await verifyRepo(candidate,true);
+   let remote=await readRemote(candidate);
+   if(!m.open)return;
+   cloud=candidate;cloudConflict=null;cloudPaused=false;
+   if(!persistConfig())throw Error('브라우저에 연결 정보를 저장하지 못했습니다.');
+   m.close();
+   await reconcile(remote);render();
+  }catch(err){const msg=$('connectMsg');if(msg)msg.textContent=errorText(err);syncLabel(errorText(err))}
+  finally{cloudBusy=false;const b=m.querySelector('button[type=submit]');if(b)b.disabled=false;paintCloud()}
+ };
+ m.showModal();
+}
+function repoURL(c){return 'https://api.github.com/repos/'+encodeURIComponent(c.owner)+'/'+encodeURIComponent(c.repo)}
+function fileURL(c,read=false){return repoURL(c)+'/contents/data.json'+(read?'?ref='+encodeURIComponent(c.branch):'')}
+function httpError(status,msg){let e=Error(msg);e.status=status;return e}
+function errorText(e){
+ if(e.status===401)return '인증 실패 · PAT 만료/폐기 여부 확인';
+ if(e.status===403)return '접근 제한 · 권한/호출 제한 확인';
+ if(e.status===404)return '저장소 또는 브랜치 접근 불가 · 이름/PAT 확인';
+ if(e.status===409||e.status===422)return 'GitHub 저장 충돌 또는 파일 검증 실패 · 다시 동기화';
+ if(e.status===429)return 'GitHub 호출 제한 · 잠시 후 재시도';
+ if(e.status>=500)return 'GitHub 응답 오류 · 로컬 보존 및 재시도';
+ if(e.name==='TypeError'||e.name==='AbortError')return '네트워크 연결 실패 · 로컬 보존';
+ return String(e.message||'연결 실패').slice(0,150);
+}
+async function api(c,url,{method='GET',body,allow404=false}={}){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000);
+ try{
+  let r=await fetch(url,{method,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+c.token,'X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',credentials:'omit',redirect:'error',signal:ctrl.signal});
+  if(r.status===404&&allow404)return null;
+  if(!r.ok)throw httpError(r.status,'GitHub HTTP '+r.status);
+  return await r.json();
+ }finally{clearTimeout(timer)}
+}
+async function verifyRepo(c,branch=false){
+ const r=await api(c,repoURL(c));
+ if(r.private!==true)throw Error('비공개 저장소만 연결할 수 있습니다.');
+ if(r.archived)throw Error('보관 처리된 저장소에는 저장할 수 없습니다.');
+ if(branch)await api(c,repoURL(c)+'/branches/'+encodeURIComponent(c.branch));
+}
+function decode64(s){return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(s.replace(/\s/g,'')),x=>x.charCodeAt(0)))}
+function encode64(s){const a=new TextEncoder().encode(s);if(a.length>900000)throw Error('클라우드 파일이 너무 큽니다. JSON 백업을 사용하세요.');let chunks=[];for(let i=0;i<a.length;i+=16384)chunks.push(String.fromCharCode(...a.subarray(i,i+16384)));return btoa(chunks.join(''))}
+async function readRemote(c){
+ const f=await api(c,fileURL(c,true),{allow404:true});
+ if(f===null){await verifyRepo(c,true);return {missing:true,sha:null,data:null,text:null}}
+ if(f.type!=='file'||f.encoding!=='base64'||typeof f.content!=='string'||!f.sha)throw Error('data.json 파일 형식 또는 용량을 확인하세요.');
+ let data=JSON.parse(decode64(f.content));check(data);if(data.cash!=null)validateCash(data.cash);
+ return {missing:false,sha:f.sha,data,text:canonical(data)};
+}
+function setBase(remote,s){cloud.base=s??remote.text;cloud.sha=remote.sha;cloud.last=new Date().toISOString();cloudConflict=null;cloudPaused=false;persistConfig();syncLabel('동기화 완료')}
+function conflict(remote,reason){
+ cloudConflict=remote;cloudPaused=true;syncLabel(reason||'변경 충돌 · 데이터 메뉴에서 선택');
+}
+async function pushRemote(remote,content){
+ // Latest confirmed blob SHA is passed to GitHub; a concurrent update cannot be silently overwritten.
+ const c=cloud;
+ if(localBlocked||localStorage.getItem(key)!==localLast)throw Error('다른 탭에서 변경됨 · 백업 후 새로고침');
+ let body={message:'MyFinance data sync',content:encode64(content),branch:c.branch};
+ if(!remote.missing)body.sha=remote.sha;
+ let r=await api(c,fileURL(c),{method:'PUT',body});
+ if(!r.content?.sha)throw Error('저장 결과 확인 실패 · 다시 동기화');
+ setBase({sha:r.content.sha},content);
+ if(snapshot()!==content){syncLabel('저장 대기');queueSync()}
+}
+function applyRemote(remote){
+ if(snapshot()!==remote.text&&!stash(JSON.stringify(D)))return;
+ // Persist before changing the visible dataset.
+ if(localBlocked||localStorage.getItem(key)!==localLast)throw Error('다른 탭에서 변경됨 · 백업 후 새로고침');
+ const s=JSON.stringify(remote.data);localStorage.setItem(key,s);localLast=s;D=remote.data;col=0;
+ setBase(remote);render();
+}
+async function reconcile(remote){
+ if(!cloud||localBlocked)return;
+ const local=snapshot();
+ if(!remote.missing&&remote.text===local){setBase(remote);return}
+ if(cloud.base===null){conflict(remote,remote.missing?'최초 저장 필요 · 데이터 메뉴에서 생성':'기존 클라우드 데이터 발견 · 선택 필요');return}
+ const dirty=local!==cloud.base;
+ const remoteChanged=remote.missing||remote.text!==cloud.base;
+ if(remoteChanged){
+  if(!dirty&&!remote.missing&&!editing()){applyRemote(remote);return}
+  if(!dirty&&!remote.missing&&editing()){syncLabel('입력 중 · 다음 확인에서 동기화');return}
+  conflict(remote,remote.missing?'클라우드 파일 없음 · 자동 복원 중지':'변경 충돌 · 데이터 메뉴에서 선택');return
+ }
+ if(dirty){if(editing()){syncLabel('입력 중 · 저장 대기');return}await pushRemote(remote,local)}
+ else setBase(remote);
+}
+async function syncCloud(manual=false){
+ if(!cloud||cloudBusy||localBlocked||(!manual&&cloudPaused))return;
+ if(editing()){if(manual)syncLabel('입력을 완료한 뒤 동기화하세요');return}
+ clearTimeout(cloudTimer);cloudBusy=true;syncLabel('동기화 중…');
+ try{await verifyRepo(cloud);let remote=await readRemote(cloud);await reconcile(remote)}
+ catch(e){if([401,403,404,409,422].includes(e.status))cloudPaused=true;syncLabel(errorText(e))}
+ finally{cloudBusy=false;paintCloud()}
+}
+async function resolveCloud(mode){
+ if(!cloud||!cloudConflict||cloudBusy||localBlocked)return;
+ if(!confirm(mode==='remote'?'클라우드 데이터를 가져올까요? 현재 데이터는 복구용 JSON으로 보존됩니다.':'현재 데이터를 GitHub에 저장할까요? 기존 클라우드 기록은 Git 이력에 남습니다.'))return;
+ let expected=cloudConflict;cloudBusy=true;syncLabel('동기화 중…');
+ try{
+  await verifyRepo(cloud);let remote=await readRemote(cloud);
+  if(remote.sha!==expected.sha||remote.missing!==expected.missing){conflict(remote,'클라우드가 다시 변경됨 · 새로 선택');return}
+  if(editing())throw Error('입력을 완료한 뒤 다시 시도하세요.');
+  if(mode==='remote'){if(remote.missing)throw Error('클라우드 파일이 없습니다.');applyRemote(remote)}
+  else await pushRemote(remote,snapshot());
+ }catch(e){cloudPaused=true;syncLabel(errorText(e))}
+ finally{cloudBusy=false;paintCloud();if(page===3&&!editing())render()}
+}
+window.addEventListener('storage',e=>{
+ if(e.key===cloudKey){try{const a=JSON.parse(e.oldValue),b=JSON.parse(e.newValue);if(a&&b&&['owner','repo','branch','token','base','sha'].every(k=>a[k]===b[k]))return}catch{}}
+ if(e.key===key||e.key===cloudKey||e.key===null){
+  localBlocked=true;cloudPaused=true;clearTimeout(cloudTimer);syncLabel('다른 탭에서 변경됨 · JSON 백업 후 새로고침')
+ }
+});
+window.addEventListener('beforeunload',e=>{if(localBlocked){e.preventDefault();e.returnValue=''}});
+window.addEventListener('online',()=>syncCloud());
+window.addEventListener('focus',()=>syncCloud());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncCloud()});
+setInterval(()=>{if(!document.hidden)syncCloud()},30000);
+render();
+if(cloud){syncLabel('연결 확인 중');setTimeout(()=>syncCloud(),250)}
 </script></html>
