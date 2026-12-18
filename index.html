@@ -1,11 +1,12 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>MyFinance · V1.3</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name="myfinance-version" content="1.4"><meta name=viewport content="width=device-width, initial-scale=1"><title>MyFinance · V1.4</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172942;font:14px/1.55 system-ui,sans-serif;letter-spacing:-.3px;font-variant-numeric:tabular-nums}header,section,article{background:white;border:1px solid #e3e9f1}main,nav{max-width:1390px;margin:auto;padding:20px 4%}nav,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav{padding-block:13px}strong{font-size:21px;letter-spacing:-1px;margin-right:22px}i{background:#126d61;color:white;border-radius:10px;padding:4px 9px;font-style:normal}small,p{color:#68798e}small{font-size:12px}button,select,input{border:1px solid #dce4ed;background:white;border-radius:8px;font:inherit;color:inherit;padding:7px 11px;max-width:100%;min-width:0}button,select{cursor:pointer;font-weight:600}button:hover,.sel{color:#087364;background:#e3f5ef}nav button{border:0}.go{background:#107768;color:white}.push{margin-left:auto}section,article{padding:20px;border-radius:16px;margin-top:14px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}article:first-child{background:#12384a;color:white;border:none}article:first-child small{color:#bcdbde}b{display:block;font-size:clamp(18px,2vw,27px);letter-spacing:-.8px;margin-top:5px}h2,h3{margin:0 auto 0 0}h2{font-size:22px}h3{font-size:16px}.red{color:#d14c52}.green{color:#008671}.scroll{overflow:auto;margin-top:14px;max-height:68vh}table{border-collapse:separate;border-spacing:0;width:100%;text-align:right;white-space:nowrap;font-size:13px}td,th{border-bottom:1px solid #edf1f6;padding:6px;background:white}th{background:#f5f8fc;color:#62748b;position:sticky;top:0;z-index:2}td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}th:first-child{z-index:3}td input{width:85px;text-align:right;border:1px solid transparent;padding:4px;background:transparent}td input:hover,input:focus{background:#f4f8ff;outline:1px solid #8cb3db}td button,th button{padding:3px;border:none;background:none}.sum td{background:#e5f6f0;color:#006e5b;font-weight:bold}.base td{background:#f5f7fc;color:#68799a}svg{display:block;width:100%;min-width:600px}progress{width:100%;accent-color:#0c927b}dialog{border:none;border-radius:18px;width:400px;color:inherit;padding:24px}dialog::backdrop{background:#10263e66}label{display:block;margin:12px 0}label input,label select{display:block;width:100%}#state{margin-left:auto}.line{padding:10px 0;border-bottom:1px solid #edf1f6}.line input{text-align:right;width:120px}
 @media(max-width:740px){.grid{grid-template-columns:1fr 1fr;gap:8px}section,article{padding:12px;margin-top:9px}nav{gap:2px}nav button,button,select{padding:7px;font-size:13px}strong{width:100%;margin-bottom:7px}#state{position:absolute;right:5%;top:19px}main{padding:14px 3%}h2{font-size:18px}b{font-size:17px}article{overflow-wrap:anywhere}.line input{width:94px}}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.cash input[type=checkbox]{width:16px;height:16px;accent-color:#107768}.cash input:not([type=checkbox]){margin-left:auto;width:92px}.cash button{padding:3px;border:0;text-align:left}.cash div{flex:1;min-width:70px;overflow-wrap:anywhere}.cash small{display:block}.day{color:#13786d;background:#eef9f6;padding:3px 6px;border-radius:6px}em{color:#067564;font-style:normal;font-weight:700;font-size:17px}.cash:has(:checked) div button{text-decoration:line-through;color:#8290a1}#tabs{display:flex;flex-wrap:wrap}@media(max-width:740px){.pair{display:block}#tabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}}
 .cloud-badge{font-size:12px;background:#e5f6f0;color:#087364;border-radius:7px;padding:5px 8px;overflow-wrap:anywhere}button:disabled{opacity:.5;cursor:wait}@media(max-width:740px){#state{max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+#versionTag{font-size:11px;font-weight:700;color:#6d8194;background:#f0f4f8;border:1px solid #e0e7ed;padding:3px 6px;vertical-align:middle;border-radius:6px;margin-left:4px;letter-spacing:0}#versionTag.new-version{background:#d9faec;color:#067564}nav strong{margin-right:8px}#tabs .gear{font-size:19px;line-height:1;padding:8px 10px}#subtabs{max-width:1390px;margin:0 auto;padding:10px 4% 0;display:flex;gap:8px}#subtabs[hidden]{display:none}#subtabs button{border:0;background:transparent;color:#68798e}#subtabs button.sel{background:#e3f5ef;color:#087364}#subtabs:not([hidden])+main{padding-top:10px}#connectMsg{overflow-wrap:anywhere;font-size:12px}#dlg a{color:#0b7867;font-size:12px}button[hidden]{display:none!important}@media(max-width:740px){#tabs{grid-template-columns:1fr 1.35fr 1fr auto}#subtabs{padding:8px 3% 0}nav strong{width:100%;margin-bottom:7px}#state{max-width:40%;right:3%;top:21px}#versionTag{margin-left:2px}}
 </style>
-<header><nav><strong><i>↗</i> MyFinance</strong><span id=tabs></span><small id=state></small></nav></header><main id=app></main><dialog id=dlg></dialog><input hidden type=file id=file accept=".xlsx,.json">
+<header><nav><strong><i>↗</i> MyFinance <button id="versionTag" onclick="versionClick()" title="업데이트 확인">V1.4</button></strong><span id=tabs></span><small id=state></small></nav></header><div id="subtabs" hidden></div><main id=app></main><dialog id=dlg></dialog><input hidden type=file id=file accept=".xlsx,.json">
 <script>
 /*
 The MIT License (MIT)
@@ -86,9 +87,9 @@ const btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+esc(t)+'</button>
 function chart(v){let a=[...v,...p.base].filter(x=>x!=null),l=Math.min(...a),h=Math.max(...a),x=j=>86+j*882/Math.max(1,v.length-1),y=n=>180-150*(n-l)/(h-l||1),pts=w=>w.map((n,j)=>n==null?'':x(j)+','+y(n)).join(' ')
 return sec(bar('<h3>순자산 추이</h3><small>만원　<span class=green>━ 전망　● 실제</span>　┄ 기준 계획</small>')+'<div class=scroll><svg viewBox="0 0 1020 224"><defs><linearGradient id=g x2="0" y2="1"><stop stop-color="#37bf9e" stop-opacity=".23"/><stop offset="1" stop-color="#37bf9e" stop-opacity="0"/></linearGradient></defs>'+Array.from({length:h==l?1:4},(_,j)=>{let n=l+j*(h-l)/3;return '<path stroke="#e5edf3" d="M80 '+y(n)+'H980"/><text fill="#76859a" x="70" text-anchor="end" y="'+(y(n)+4)+'">'+fmt(Math.round(n))+'</text>'}).join('')+'<polygon fill="url(#g)" points="86,184 '+pts(v)+' '+x(v.length-1)+',184"/><polyline fill="none" stroke="#11937d" stroke-width="3" points="'+pts(v)+'"/><polyline fill="none" stroke="#8597bd" stroke-dasharray="6 5" stroke-width="2" points="'+pts(p.base)+'"/>'+v.map((n,j)=>'<circle cx="'+x(j)+'" cy="'+y(n)+'" r="5" fill="'+(p.a[j]!=null?'#103956':'white')+'" stroke="#11937d" stroke-width="2"><title>'+p.d[j]+' · '+fmt(n)+'만원</title></circle>'+(j%Math.ceil(v.length/10)?'':'<text text-anchor="middle" fill="#708296" y="211" x="'+x(j)+'">'+date(p.d[j])+'</text>')).join('')+'</svg></div>')}
 function render(){p=D.c[D.i];col=Math.min(col,p.d.length-1)
-$('tabs').innerHTML=[0,1,4,5,2,3].map(j=>btn(['대시보드','자산관리','생활비','데이터','현재 잔액','월 고정비'][j],'page='+j+';render()',page==j?'sel':'')).join('')
+drawNavigation()
 let v=calc(p),end=v.at(-1),j=Math.max(0,p.a.findLastIndex(n=>n!=null)),b=budget(),s=spent(b)
-$('app').innerHTML=page>=4?cashView(page===5):page===3?files():page===2?living(b,s):bar('<h2>'+(page?'자산관리':'나의 자산')+'</h2><select onchange="D.i=+this.value;col=0;render()">'+opts(D.c.map(q=>q.name),D.i)+'</select>'+btn('계획 관리','cases()')+btn(page?'＋ 날짜':'자산표 열기 →',page?'addDate()':'page=1;render()','go'))+cards([[date(p.d[j])+(p.a[j]!=null?' 실제':' 기준'),fmt(v[j])+'만원'],[date(p.d.at(-1))+' 전망',fmt(end)+'만원'],['기간 증감',fmt(round(end-v[0]))+'만원'],[page?'기준 계획 대비':'생활비 · '+month,page?(p.base.at(-1)==null?'미설정':fmt(round(end-p.base.at(-1)))+'만원'):fmt(s)+'원']])+(page?sheet(v):chart(v)+sec(bar('<h3>계획별 비교</h3>'+btn('생활비 관리 →','page=2;render()'))+D.c.map((q,k)=>bar(btn(q.name,'D.i='+k+';page=1;render()')+'<span class=push>'+q.d.at(-1)+'　<strong>'+fmt(calc(q).at(-1))+'만원</strong></span>')).join('')));save()}
+$('app').innerHTML=page>=4?cashView(page===5):page===3?files():page===2?living(b,s):bar('<h2>'+(page?'자산관리':'나의 자산')+'</h2><select onchange="D.i=+this.value;col=0;render()">'+opts(D.c.map(q=>q.name),D.i)+'</select>'+btn('계획 관리','cases()')+ (page?btn('＋ 날짜','addDate()','go'):''))+cards([[date(p.d[j])+(p.a[j]!=null?' 실제':' 기준'),fmt(v[j])+'만원'],[date(p.d.at(-1))+' 전망',fmt(end)+'만원'],['기간 증감',fmt(round(end-v[0]))+'만원'],[page?'기준 계획 대비':'생활비 · '+month,page?(p.base.at(-1)==null?'미설정':fmt(round(end-p.base.at(-1)))+'만원'):fmt(s)+'원']])+(page?sheet(v):chart(v)+sec(bar('<h3>계획별 비교</h3>'+btn('생활비 관리 →','page=2;render()'))+D.c.map((q,k)=>bar(btn(q.name,'D.i='+k+';page=1;render()')+'<span class=push>'+q.d.at(-1)+'　<strong>'+fmt(calc(q).at(-1))+'만원</strong></span>')).join('')));save()}
 function cell(i,j,n){return '<input aria-label="'+esc(i<0?'실제':p.r[i][0])+' '+p.d[j]+'" data-i="'+i+'" data-j="'+j+'" class="'+(n<0?'red':'')+'" placeholder="–" value="'+(n==null?'':fmt(n))+'" onfocus="this.select()" onchange="edit(this)" onpaste="paste(event,this)">'}
 function sheet(v){let J=p.d.map((_,j)=>j).filter(j=>!one||j==col),row=(n,f,c='')=>'<tr class="'+c+'"><td>'+n+'</td>'+J.map(j=>'<td>'+f(j)+'</td>').join('')+'</tr>'
 return sec(bar('<h3>자산 계획표 · 만원</h3>'+btn('＋ 항목','item(-1)')+btn('반복 입력','repeatRow()')+btn('기준 저장','baseline()')+btn('표 복사','copyTable()')+btn(one?'전체 표':'월별 보기','one=!one;render()')+(one?'<select onchange="col=+this.value;render()">'+opts(p.d,col)+'</select>':''))+'<small>첫 열은 보유 잔액, 이후는 기간별 증감입니다. 지출은 음수로 입력하세요. 실제 순자산을 입력하면 그 값부터 다시 계산합니다. 항목명과 날짜를 눌러 편집하세요.</small><div class=scroll id=grid><table><thead><tr><th>항목</th>'+J.map(j=>'<th>'+btn(date(p.d[j]),'addDate('+j+')')+'</th>').join('')+'</tr></thead><tbody>'+row('순자산 전망',j=>fmt(v[j]),'sum')+row('기준 계획',j=>fmt(p.base[j]),'base')+row('실제 순자산',j=>cell(-1,j,p.a[j]))+row('기준 대비',j=>p.base[j]==null?'–':fmt(round(v[j]-p.base[j])))+p.r.map((r,i)=>row(btn(r[0],'item('+i+')'),j=>cell(i,j,r[j+1]))).join('')+'</tbody></table></div>')}
@@ -113,7 +114,7 @@ function money(k,v){try{let n=num(v)||0;if(n<0||!Number.isInteger(n))throw Error
 function living(b,s){D.b[month]=b;let line=(t,k,v)=>'<div class="bar line">'+t+'<input class=push inputmode=numeric value="'+fmt(v||0)+'" onfocus="this.select()" onchange="money('+esc(JSON.stringify(k))+',this.value)">원</div>'
 return bar('<h2>생활비</h2><input type=month value="'+month+'" onchange="if(this.value){month=this.value;render()}">')+cards([['총지출',fmt(s)+'원'],['남은 예산',fmt(b.limit-s)+'원'],['수입 − 지출',fmt(b.income-s)+'원'],['예산 사용률',b.limit?Math.round(100*s/b.limit)+'%':'–']])+sec(line('월 수입','income',b.income)+line('생활비 예산','limit',b.limit)+'<progress max="'+(b.limit||1)+'" value="'+s+'"></progress>'+bar(btn('간편','D.b[month].mode=0;render()',!b.mode?'sel':'')+btn('상세','D.b[month].mode=1;render()',b.mode?'sel':'')+(b.mode?btn('＋ 항목','item(-1,D.b[month].rows)'):''))+(b.mode?b.rows.map((r,i)=>line(btn(r[0],'item('+i+',D.b[month].rows)'),i,r[1])).join(''):line('지출 총액','total',b.total))+'<p>선택한 모드만 합산합니다. 입력값은 각각 유지됩니다.</p>'+btn('잔액을 자산표에 반영','linkCash()'))+sec('<h3>월별 기록 · 원</h3>'+Object.keys(D.b).sort().reverse().map(m=>bar(btn(m,"month=\'"+m+"\';render()")+'<span class=push>지출 '+fmt(spent(D.b[m]))+'　잔액 '+fmt(D.b[m].income-spent(D.b[m]))+'</span>')).join(''))}
 function linkCash(){let j=p.d.findIndex(d=>d.startsWith(month)),b=budget(),n=(b.income-spent(b))/10000;if(j<0||!p.r.length)return alert('자산표에 해당 월과 항목을 먼저 추가하세요.');modal('잔액 '+fmt(n)+'만원 반영',pick('덮어쓸 항목',p.r.map(r=>r[0]))+'선택한 셀을 한 번 교체합니다. 상환 원금과 저축을 중복 반영하지 않도록 확인하세요.',([i])=>put(+i,j,n))}
-function files(){return '<h2>데이터 관리</h2>'+syncPanel()+sec('<h3>백업 및 복원</h3><p>현재 잔액과 월 고정비는 JSON 백업에 포함되며 Excel에서는 제외됩니다. 로컬 데이터는 현재 브라우저에 저장되며 GitHub 연동 시 클라우드에도 저장됩니다. 브라우저 데이터 삭제나 기기 변경 전에 JSON을 내려받으세요.</p>'+bar(btn('전체 JSON 백업','download(JSON.stringify(D),\'json\')','go')+btn('JSON / Excel 불러오기','document.getElementById(\'file\').click()')))+sec('<h3>Excel · 현재 계획과 월별 생활비</h3><p>내보낸 양식을 사용하세요. 자산표 날짜는 YYYY-MM 또는 YYYY-MM-DD 텍스트, 금액은 만원입니다. 생활비는 원 단위입니다. 전망 행은 자동 계산됩니다.</p>'+btn('Excel 다운로드','excel()'))+'<p>MyFinance V1.3　·　로컬 및 GitHub 저장</p>'}
+function files(){return '<h2>데이터 관리</h2>'+syncPanel()+updatePanel()+sec('<h3>백업 및 복원</h3><p>현재 잔액과 월 고정비는 JSON 백업에 포함되며 Excel에서는 제외됩니다. 로컬 데이터는 현재 브라우저에 저장되며 GitHub 연동 시 클라우드에도 저장됩니다. 브라우저 데이터 삭제나 기기 변경 전에 JSON을 내려받으세요.</p>'+bar(btn('전체 JSON 백업','download(JSON.stringify(D),\'json\')','go')+btn('JSON / Excel 불러오기','document.getElementById(\'file\').click()')))+sec('<h3>Excel · 현재 계획과 월별 생활비</h3><p>내보낸 양식을 사용하세요. 자산표 날짜는 YYYY-MM 또는 YYYY-MM-DD 텍스트, 금액은 만원입니다. 생활비는 원 단위입니다. 전망 행은 자동 계산됩니다.</p>'+btn('Excel 다운로드','excel()'))+'<p>MyFinance V1.4　·　로컬 및 GitHub 저장</p>'}
 function matrix(){return [['항목',...p.d],['순자산 전망',...calc(p)],['기준 계획',...p.base],['실제 순자산',...p.a],...p.r]}
 async function copyTable(){let s=matrix().map(r=>r.join('\t')).join('\n');try{await navigator.clipboard.writeText(s);alert('복사했습니다.')}catch{prompt('Ctrl+C로 복사하세요.',s)}}
 function download(data,ext){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download='MyFinance.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
@@ -162,8 +163,8 @@ function block(k,t){let rows=cashRows(k),key=typeof k==='number'?k:"'"+k+"'",fix
 return sec(bar('<h3>'+(fixed?btn(t+' ✎','groupEdit('+k+')'):t)+'</h3><em>'+amount(total(rows))+'</em>'+btn('＋ 항목','cashEdit('+key+')'))+rows.map((r,i)=>'<div class="bar line cash">'+(fixed?'<input type=checkbox aria-label="납부 완료" onchange="cashRows('+k+')['+i+'][4]=this.checked;render()" '+(r[4]?'checked':'')+'><small class=day>'+esc(r[2]||'미정')+(/^\d+$/.test(r[2])?'일':'')+'</small>':'')+'<div>'+btn(r[0],'cashEdit('+key+','+i+')')+(fixed&&r[3]?'<small>'+esc(r[3])+'</small>':'')+'</div>'+cashInput(k,i,r[1])+'</div>').join('')+(!rows.length?'<p>항목을 추가하세요.</p>':''))}
 function cashView(fixed){
 let c=wallet(),{next,left,due,balance,net}=numbers()
-if(fixed)return bar('<h2>월 고정비</h2>'+btn('현재 잔액','page=4;render()')+btn('＋ 그룹','groupEdit()','go'))+cards([['매월 합계',amount(next)],['납부 체크',amount(round(next-left))],['미체크',amount(left)],['이번 달 차감',c.auto?amount(left):'직접 입력']])+'<p>단위는 만원입니다. 항목명을 눌러 결제일과 메모를 수정하세요. 납부 체크는 이번 달 미체크 연동에만 적용되며 다음 달에는 전체 금액을 반영합니다.</p>'+btn('납부 체크 초기화','resetPaid()')+'<div class=pair>'+c.groups.map((g,i)=>block(i,g[0])).join('')+'</div>'
-return bar('<h2>현재 잔액</h2><small>단위 만원</small>'+btn('월 고정비 →','page=5;render()','go'))+cards([['총 잔액',amount(net)],['현재 자산',amount(total(c.assets))],['결제 예정액',amount(due)],['이번 달 잔액',amount(balance)]])+'<div class=pair><div>'+block('assets','현재 자산')+block('extra','추가 자산')+'</div><div>'+block('due','카드 및 기타 결제')+sec(bar('<h3>이번 달 남은 자동이체</h3>')+bar(btn('직접 입력','wallet().auto=false;render()',!c.auto?'sel':'')+btn('미체크 연동','wallet().auto=true;render()',c.auto?'sel':'')+'<div class="line push">'+(c.auto?amount(left):cashInput('manual',-1,c.manual))+'</div>')+'<small>카드 대금에 포함된 자동결제는 중복 차감되지 않도록 직접 입력에서 제외하세요.</small>')+'</div></div>'+sec(bar('<h3>총 잔액 계산</h3><em>'+amount(net)+'</em>')+'<p>이번 달 잔액 ('+fmt(balance)+') ＋ 추가 자산 ('+fmt(total(c.extra))+') − 다음 달 고정비 ('+fmt(next)+')</p><small>추가 자산은 원화 환산액으로 입력하세요. 이 화면은 모든 계획이 공유하는 현재 상태이며 자산 계획과 생활비에 자동 합산되지 않습니다.</small>')}
+if(fixed)return bar('<h2>월 고정비</h2>'+btn('＋ 그룹','groupEdit()','go'))+cards([['매월 합계',amount(next)],['납부 체크',amount(round(next-left))],['미체크',amount(left)],['이번 달 차감',c.auto?amount(left):'직접 입력']])+'<p>단위는 만원입니다. 항목명을 눌러 결제일과 메모를 수정하세요. 납부 체크는 이번 달 미체크 연동에만 적용되며 다음 달에는 전체 금액을 반영합니다.</p>'+btn('납부 체크 초기화','resetPaid()')+'<div class=pair>'+c.groups.map((g,i)=>block(i,g[0])).join('')+'</div>'
+return bar('<h2>현재 잔액</h2><small>단위 만원</small>')+cards([['총 잔액',amount(net)],['현재 자산',amount(total(c.assets))],['결제 예정액',amount(due)],['이번 달 잔액',amount(balance)]])+'<div class=pair><div>'+block('assets','현재 자산')+block('extra','추가 자산')+'</div><div>'+block('due','카드 및 기타 결제')+sec(bar('<h3>이번 달 남은 자동이체</h3>')+bar(btn('직접 입력','wallet().auto=false;render()',!c.auto?'sel':'')+btn('미체크 연동','wallet().auto=true;render()',c.auto?'sel':'')+'<div class="line push">'+(c.auto?amount(left):cashInput('manual',-1,c.manual))+'</div>')+'<small>카드 대금에 포함된 자동결제는 중복 차감되지 않도록 직접 입력에서 제외하세요.</small>')+'</div></div>'+sec(bar('<h3>총 잔액 계산</h3><em>'+amount(net)+'</em>')+'<p>이번 달 잔액 ('+fmt(balance)+') ＋ 추가 자산 ('+fmt(total(c.extra))+') − 다음 달 고정비 ('+fmt(next)+')</p><small>추가 자산은 원화 환산액으로 입력하세요. 이 화면은 모든 계획이 공유하는 현재 상태이며 자산 계획과 생활비에 자동 합산되지 않습니다.</small>')}
 function resetPaid(){if(confirm('모든 납부 체크를 해제할까요?')){wallet().groups.forEach(g=>g[1].forEach(r=>r[4]=false));render()}}
 
 // GitHub synchronization. Credentials and sync metadata are never part of D.
@@ -214,22 +215,25 @@ function disconnectCloud(){
  if(!confirm('이 기기의 GitHub 연결과 토큰을 제거할까요? 로컬 및 GitHub 데이터는 그대로 유지됩니다.'))return;
  clearTimeout(cloudTimer);cloud=null;cloudConflict=null;cloudPaused=false;persistConfig();syncLabel('로컬 저장');render();
 }
+function togglePAT(b){let e=$('patInput');e.type=e.type==='password'?'text':'password';b.textContent=e.type==='password'?'토큰 표시':'토큰 숨기기'}
 function cloudSetup(){
  if(cloudBusy)return;
  const hostname=location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]:'';
  const m=$('dlg');m.innerHTML='<form><h3>GitHub 연결 설정</h3>'+field('GitHub 사용자 이름 / 소유자',cloud?.owner||hostname)+field('비공개 데이터 저장소',cloud?.repo||'MyFinance_Data')+field('브랜치',cloud?.branch||'main')+
- '<label>PAT<input type=password name=f autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="Fine-grained PAT" ></label><small>기존 토큰을 변경하려면 새 토큰을 입력하세요. 토큰은 JSON 백업이나 공개 HTML에 포함되지 않습니다.</small>'+
+ '<label>PAT<input type=password name=f id="patInput" autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="github_pat_… 전체 토큰" ></label><div class="bar"><button type=button onclick="togglePAT(this)">토큰 표시</button><a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer">PAT 설정 열기</a></div><small>발급 당시 복사한 토큰 전체를 입력하세요. 토큰은 JSON 백업이나 공개 HTML에 포함되지 않습니다.</small>'+
  bar('<button type=button onclick="$(\'dlg\').close()">취소</button><button type=submit class="go push">연결 테스트 및 저장</button>')+'<p id="connectMsg"></p></form>';
  m.querySelector('form').onsubmit=async e=>{
   e.preventDefault();if(cloudBusy)return;
   let [owner,repo,branch,token]=[...new FormData(e.target).values()].map(x=>x.trim());
   if(!/^[A-Za-z0-9-]+$/.test(owner)||!/^[-\w.]+$/.test(repo)||!branch||/\s/.test(branch)||!token){$('connectMsg').textContent='사용자 이름, 저장소, 브랜치, PAT를 확인하세요.';return}
+  if(/\s/.test(token)||/^Bearer\b/i.test(token)||/^https?:/i.test(token)||/^[•*]+$/.test(token)){ $('connectMsg').textContent='PAT 원문만 입력하세요. Bearer, 공백, URL, 가려진 값은 제외하세요.';return}
   let same=cloud&&owner.toLowerCase()===cloud.owner.toLowerCase()&&repo.toLowerCase()===cloud.repo.toLowerCase()&&branch===cloud.branch;
   if(cloud&&!same&&!confirm('다른 저장소에 연결할까요? 현재 로컬 데이터는 유지합니다.'))return;
   let candidate={owner,repo,branch,token,base:same?cloud.base:null,sha:same?cloud.sha:null,last:same?cloud.last:null};
   cloudBusy=true;m.querySelector('button[type=submit]').disabled=true;$('connectMsg').textContent='연결 확인 중…';
   try{
    await verifyRepo(candidate,true);
+   $('connectMsg').textContent='저장소 확인 완료 · 데이터 확인 중…';
    let remote=await readRemote(candidate);
    if(!m.open)return;
    cloud=candidate;cloudConflict=null;cloudPaused=false;
@@ -245,9 +249,9 @@ function repoURL(c){return 'https://api.github.com/repos/'+encodeURIComponent(c.
 function fileURL(c,read=false){return repoURL(c)+'/contents/data.json'+(read?'?ref='+encodeURIComponent(c.branch):'')}
 function httpError(status,msg){let e=Error(msg);e.status=status;return e}
 function errorText(e){
- if(e.status===401)return '인증 실패 · PAT 만료/폐기 여부 확인';
- if(e.status===403)return '접근 제한 · 권한/호출 제한 확인';
- if(e.status===404)return '저장소 또는 브랜치 접근 불가 · 이름/PAT 확인';
+ if(e.status===401)return 'HTTP 401 · PAT 인증 거부. 토큰 이름이 아닌 실제 토큰 전체를 다시 복사하거나 새 PAT를 발급하세요.';
+ if(e.status===403)return 'HTTP 403 · 권한 또는 호출 제한. Contents 읽기/쓰기 및 PAT 승인 상태를 확인하세요.';
+ if(e.status===404)return 'HTTP 404 · 저장소/브랜치 접근 불가. 소유자, 저장소명, main 브랜치, PAT 대상 저장소를 확인하세요.';
  if(e.status===409||e.status===422)return 'GitHub 저장 충돌 또는 파일 검증 실패 · 다시 동기화';
  if(e.status===429)return 'GitHub 호출 제한 · 잠시 후 재시도';
  if(e.status>=500)return 'GitHub 응답 오류 · 로컬 보존 및 재시도';
@@ -347,6 +351,56 @@ window.addEventListener('online',()=>syncCloud());
 window.addEventListener('focus',()=>syncCloud());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncCloud()});
 setInterval(()=>{if(!document.hidden)syncCloud()},30000);
-render();
+// The HTML meta tag is the single source of release version.
+const APP_VERSION=document.querySelector('meta[name="myfinance-version"]').content;
+let newestVersion=null,updateText='업데이트 확인 대기',updateBusy=false,assetPage=0,cashPage=4;
+function tabGroup(j){return j<=1?0:j===4||j===5?4:j===2?2:3}
+function navigateGroup(j){page=j===0?assetPage:j===4?cashPage:j;render()}
+function drawNavigation(){
+ if(page<=1)assetPage=page;if(page===4||page===5)cashPage=page;
+ const group=tabGroup(page);
+ $('tabs').innerHTML=[['자산',0],['잔액·고정비',4],['생활비',2]].map(([n,j])=>btn(n,'navigateGroup('+j+')',group===j?'sel':'')).join('')+
+ '<button aria-label="설정 및 데이터" title="설정 및 데이터" class="gear '+(group===3?'sel':'')+'" onclick="navigateGroup(3)">⚙</button>';
+ const s=$('subtabs');let arr=group===0?[['대시보드',0],['자산 계획',1]]:group===4?[['현재 잔액',4],['월 고정비',5]]:[];
+ s.hidden=!arr.length;s.innerHTML=arr.map(([t,i])=>btn(t,'page='+i+';render()',page===i?'sel':'')).join('');
+}
+function versionCompare(a,b){
+ let x=a.split('.').map(Number),y=b.split('.').map(Number);
+ for(let i=0;i<Math.max(x.length,y.length);i++){let k=(x[i]||0)-(y[i]||0);if(k)return Math.sign(k)}return 0
+}
+function paintVersion(){
+ let v=$('versionTag');if(v){v.textContent='V'+APP_VERSION+(newestVersion?' ↑':'');v.title=newestVersion?'V'+newestVersion+' 배포됨 · 클릭하여 적용':'현재 V'+APP_VERSION+' · 클릭하여 업데이트 확인';v.classList.toggle('new-version',!!newestVersion)}
+ let m=$('updateStatus');if(m)m.textContent=updateText;
+ let b=$('applyUpdate');if(b)b.hidden=!newestVersion;
+}
+function updatePanel(){return sec(bar('<h3>프로그램 버전</h3><small>V'+APP_VERSION+'</small>')+'<p id="updateStatus">'+esc(updateText)+'</p>'+bar(btn('새 버전 확인','checkVersion(true)')+'<button id="applyUpdate" class="go" onclick="reloadRelease()" '+(newestVersion?'':'hidden')+'>업데이트 적용</button>'+btn('캐시 없이 새로고침','reloadRelease(true)'))+'<small>GitHub Pages 배포가 완료된 뒤 새 버전을 확인할 수 있습니다. 동일 주소의 저장 데이터와 PAT는 유지됩니다.</small>')}
+async function checkVersion(manual=false){
+ if(updateBusy)return;
+ if(!/^https?:$/.test(location.protocol)){updateText='로컬 HTML 실행 중 · 새 파일을 직접 내려받으세요.';paintVersion();if(manual&&page!==3){page=3;render()}return}
+ updateBusy=true;updateText='배포 버전 확인 중…';paintVersion();
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
+ try{
+  let u=new URL(location.href);u.hash='';u.searchParams.delete('_mf_reload');u.searchParams.set('_mf_check',String(Date.now()));
+  let r=await fetch(u,{cache:'no-store',credentials:'same-origin',redirect:'error',signal:ctrl.signal});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  let h=await r.text(),m=h.match(/<meta\s+name=["']myfinance-version["']\s+content=["'](\d+(?:\.\d+){1,3})["']\s*\/?\s*>/i);
+  if(!m){newestVersion=null;updateText='배포본의 버전 정보가 아직 없습니다. GitHub Pages 배포 상태를 확인하세요.'}
+  else if(versionCompare(m[1],APP_VERSION)>0){newestVersion=m[1];updateText='새 버전 V'+m[1]+'이 배포되었습니다. 업데이트 적용을 누르세요.'}
+  else if(versionCompare(m[1],APP_VERSION)<0){newestVersion=null;updateText='서버가 이전 버전 V'+m[1]+'을 제공하고 있습니다. 배포가 완료될 때까지 기다려 주세요.'}
+  else {newestVersion=null;updateText='현재 최신 배포 버전 V'+APP_VERSION+'을 사용 중입니다.'}
+ }catch{updateText='배포 버전을 확인하지 못했습니다. 네트워크 또는 배포 상태를 확인하세요.'}
+ finally{clearTimeout(timer);updateBusy=false;paintVersion();if(manual&&page!==3){page=3;render()}}
+}
+function reloadRelease(force=false){
+ if(cloudBusy||$('dlg').open){alert('진행 중인 작업을 완료한 뒤 업데이트해 주세요.');return}
+ document.activeElement?.blur();save();
+ if(localBlocked){alert('기기 저장 문제를 먼저 해결하거나 JSON 백업 후 새로고침하세요.');return}
+ if(!confirm(force?'캐시를 우회하여 새로고침할까요? 기기 데이터는 유지됩니다.':'새 버전을 적용할까요? 기기 데이터는 유지됩니다.'))return;
+ if(location.protocol==='file:'){location.reload();return}
+ const u=new URL(location.href);u.searchParams.delete('_mf_check');u.searchParams.set('_mf_reload',Date.now().toString());location.replace(u.href);
+}
+function versionClick(){if(newestVersion)reloadRelease();else checkVersion(true)}
+
+render();paintVersion();setTimeout(()=>checkVersion(),1500);setInterval(()=>{if(!document.hidden)checkVersion()},120000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkVersion()});
 if(cloud){syncLabel('연결 확인 중');setTimeout(()=>syncCloud(),250)}
 </script></html>
