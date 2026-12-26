@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name="myfinance-version" content="2.7.0"><meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://api.github.com"><meta name="color-scheme" content="light"><meta name=viewport content="width=device-width, initial-scale=1"><title>MyFinance · V2.7.0</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name="myfinance-version" content="2.7.1"><meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://api.github.com"><meta name="color-scheme" content="light"><meta name=viewport content="width=device-width, initial-scale=1"><title>MyFinance · V2.7.1</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172942;font:14px/1.55 system-ui,sans-serif;letter-spacing:-.3px;font-variant-numeric:tabular-nums}header,section,article{background:white;border:1px solid #e3e9f1}main,nav{max-width:1390px;margin:auto;padding:20px 4%}nav,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav{padding-block:13px}strong{font-size:21px;letter-spacing:-1px;margin-right:22px}i{background:#126d61;color:white;border-radius:10px;padding:4px 9px;font-style:normal}small,p{color:#68798e}small{font-size:12px}button,select,input{border:1px solid #dce4ed;background:white;border-radius:8px;font:inherit;color:inherit;padding:7px 11px;max-width:100%;min-width:0}button,select{cursor:pointer;font-weight:600}button:hover,.sel{color:#087364;background:#e3f5ef}nav button{border:0}.go{background:#107768;color:white}.push{margin-left:auto}section,article{padding:20px;border-radius:16px;margin-top:14px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}article:first-child{background:#12384a;color:white;border:none}article:first-child small{color:#bcdbde}b{display:block;font-size:clamp(18px,2vw,27px);letter-spacing:-.8px;margin-top:5px}h2,h3{margin:0 auto 0 0}h2{font-size:22px}h3{font-size:16px}.red{color:#d14c52}.green{color:#008671}.scroll{overflow:auto;margin-top:14px;max-height:68vh}table{border-collapse:separate;border-spacing:0;width:100%;text-align:right;white-space:nowrap;font-size:13px}td,th{border-bottom:1px solid #edf1f6;padding:6px;background:white}th{background:#f5f8fc;color:#62748b;position:sticky;top:0;z-index:2}td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}th:first-child{z-index:3}td input{width:85px;text-align:right;border:1px solid transparent;padding:4px;background:transparent}td input:hover,input:focus{background:#f4f8ff;outline:1px solid #8cb3db}td button,th button{padding:3px;border:none;background:none}.sum td{background:#e5f6f0;color:#006e5b;font-weight:bold}.base td{background:#f5f7fc;color:#68799a}svg{display:block;width:100%;min-width:600px}progress{width:100%;accent-color:#0c927b}dialog{border:none;border-radius:18px;width:400px;color:inherit;padding:24px}dialog::backdrop{background:#10263e66}label{display:block;margin:12px 0}label input,label select{display:block;width:100%}#state{margin-left:auto}.line{padding:10px 0;border-bottom:1px solid #edf1f6}.line input{text-align:right;width:120px}
 @media(max-width:740px){.grid{grid-template-columns:1fr 1fr;gap:8px}section,article{padding:12px;margin-top:9px}nav{gap:2px}nav button,button,select{padding:7px;font-size:13px}strong{width:100%;margin-bottom:7px}#state{position:absolute;right:5%;top:19px}main{padding:14px 3%}h2{font-size:18px}b{font-size:17px}article{overflow-wrap:anywhere}.line input{width:94px}}
@@ -161,7 +161,56 @@ body:has(.xl.full){overflow:hidden}
 .xl .fx button{font-size:17px}
 .xl .fx textarea:focus{box-shadow:inset 0 -2px var(--ac)!important}
 .xl .viewport table td{font-family:Arial,sans-serif}
-</style><header><nav><button id=brand onclick="navTo(0)" title="홈"><i>↗</i>MyFinance</button><button id="versionTag" onclick="versionClick()" title="업데이트 확인">V2.7.0</button><span id=tabs></span><small id=state></small><button id=calcIcon title="계산기" aria-label="계산기" onclick="openCalc()"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="1.5" width="13" height="17" rx="2"/><path d="M6 5h8M6 9h2m4 0h2m-8 3h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button id=gear title="설정 및 데이터" aria-label="설정 및 데이터" onclick="navTo(3)">⚙</button></nav></header><div id="subtabs" hidden></div><main id=app></main><dialog id=dlg></dialog><dialog id=calcDlg></dialog><input hidden type=file id=file accept=".xlsx,.json">
+</style><style>.xl .viewport table td{font-size:var(--xl-font,14px);height:var(--xl-row,33px)}
+.xl .viewport table tbody th{height:var(--xl-row,33px)}
+.xl .viewport table tr[hidden]{display:none!important}
+.xl .viewport table{min-width:0!important}
+.xl .xr [data-menu=zoom]{font-size:12px;min-width:56px;padding:3px 4px!important;color:var(--ac)!important}
+.xl [data-op=mode]{font-weight:700;color:var(--ac)!important;background:var(--mark)!important}
+.xl.read .tools,.xl.read .fx,.xl.read .foot,.xl.read .box,.xl.read .pen,.xl.read th em{display:none!important}
+.xl.read .viewport{max-height:none;overflow-x:auto;overflow-y:hidden;overscroll-behavior:auto;touch-action:pan-x pan-y}
+.xl.read .viewport td,.xl.read .viewport th{cursor:default}
+.xl.compact .viewport{max-height:none;overscroll-behavior:auto;touch-action:pan-x pan-y}
+.xl.compact.full .viewport{max-height:none;overflow:auto}
+.xl.compact.range-on .viewport{touch-action:none}
+.xl.compact .viewport table td{font-size:var(--xl-font,12px);padding:0 3px!important;height:var(--xl-row,29px)}
+.xl.compact .viewport table th{font-size:10px;padding:0 2px!important}
+.xl.compact .viewport thead th{height:21px}
+.xl.compact .viewport table tbody th{height:var(--xl-row,29px)}
+.xl.compact .viewport th em{width:5px;touch-action:auto}
+.xl.compact .xr:first-child{gap:1px;padding:3px}
+.xl.compact .xr .xt{font-size:14px}
+.xl.compact .xr [data-op=xlsx]{font-size:11px}
+.xl.compact .tools{max-width:100%;min-height:34px}
+.xl.compact.read .viewport table td{font-size:var(--xl-font,12px)}
+.xl.compact.read .viewport table th.lit{background:var(--head);color:var(--fg)}
+.xl.compact.read .viewport table{user-select:text;-webkit-user-select:text}
+.xl.compact.read .viewport{user-select:none;-webkit-user-select:none}
+.xl.compact.range-on [data-op=range]{outline:2px solid var(--ac)}
+.xl-axis-dialog{width:min(320px,88vw);max-height:80dvh;border:1px solid var(--line,#bccbd2);border-radius:13px;padding:10px;overflow:auto;box-shadow:0 12px 45px #0004}
+.xl-axis-dialog>header{position:static;display:flex;align-items:center;justify-content:space-between;background:transparent!important;padding:2px 4px;border:0;margin:0 0 4px}
+.xl-axis-dialog>button{display:block;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid #8882;min-height:39px;border-radius:0;padding:8px 12px;color:inherit}
+.xl-axis-dialog .axis-danger{color:#da5454!important;font-weight:700}
+.xl-axis-dialog .axis-switch{display:flex;gap:5px}
+.xl-axis-dialog .axis-switch button{flex:1}
+#calcInput{width:100%;min-width:0;max-width:100%;direction:ltr;text-align:left!important;overflow-x:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.calc-wrap262 .calc-mini262{width:40px!important;min-width:40px!important;height:44px!important;min-height:44px!important;right:0;display:grid;place-items:center;padding:2px!important}
+.calc-wrap262 .calc-mini262 svg{width:25px!important;height:25px!important;max-width:none!important}
+.calc-wrap262 input{padding-right:40px!important;min-width:0!important}
+.amount-calc button{min-width:44px;min-height:44px;display:grid;place-items:center}
+.amount-calc button svg{width:32px!important;height:32px!important;max-width:32px!important}
+.line.numeric .calc-wrap262,.line.cash .calc-wrap262,.line .calc-wrap262,.tax-sim .numeric .calc-wrap262{width:146px;flex:0 1 146px}
+.budget-edit .calc-wrap262{width:154px}
+.fixed26-list .fixed-row{grid-template-columns:minmax(0,1fr) minmax(25px,auto) 116px 22px 20px}
+.plan26-row{grid-template-columns:minmax(0,1fr) 116px 22px 20px}
+.fixed-row .calc-wrap262 .calc-mini262,.plan26-row .calc-wrap262 .calc-mini262{height:32px!important;min-height:32px!important;width:36px!important;min-width:36px!important}
+.fixed-row .calc-wrap262 input,.plan26-row .calc-wrap262 input{padding-right:36px!important}
+@media(max-width:740px){.line.numeric .calc-wrap262,.line.cash .calc-wrap262,.line .calc-wrap262{width:132px;flex:0 1 132px}.budget-edit .calc-wrap262{width:133px}.fixed26-list .fixed-row{grid-template-columns:minmax(0,1fr) minmax(25px,auto) 108px 22px 20px}.plan26-row{grid-template-columns:minmax(0,1fr) 108px 22px 20px}}
+.xl.compact.read .viewport table{user-select:none;-webkit-user-select:none}
+.xl.compact .viewport .pen.live{font-size:16px!important}
+.xl.compact .viewport .box span{touch-action:none}
+.calc-wrap262 .calc-mini262:active,.amount-calc button:active{opacity:.7}
+</style><header><nav><button id=brand onclick="navTo(0)" title="홈"><i>↗</i>MyFinance</button><button id="versionTag" onclick="versionClick()" title="업데이트 확인">V2.7.1</button><span id=tabs></span><small id=state></small><button id=calcIcon title="계산기" aria-label="계산기" onclick="openCalc()"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="1.5" width="13" height="17" rx="2"/><path d="M6 5h8M6 9h2m4 0h2m-8 3h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button id=gear title="설정 및 데이터" aria-label="설정 및 데이터" onclick="navTo(3)">⚙</button></nav></header><div id="subtabs" hidden></div><main id=app></main><dialog id=dlg></dialog><dialog id=calcDlg></dialog><input hidden type=file id=file accept=".xlsx,.json">
 <script>
 /*
 The MIT License (MIT)
@@ -292,7 +341,7 @@ function living(b,s){
   sec('<h3>월별 기록</h3>'+categoryTotals(b)+(legacy?'<details><summary>이전 월 합계 · '+fmt(legacy)+'원</summary><small>달력 기록과 별도 합산</small>'+
  bar(btn('간편','currentBudget().mode=0;render()',!b.mode?'sel':'')+btn('상세','currentBudget().mode=1;render()',b.mode?'sel':'')+(b.mode?btn('＋ 항목','item(-1,currentBudget().rows)'):''))+(b.mode?b.rows.map((r,i)=>line(btn(r[0],'item('+i+',currentBudget().rows)'),i,r[1])).join(''):line('지출 총액','total',b.total))+'</details>':'')+'<details><summary>월별 내역 보기</summary>'+(history||'<p>기록 없음</p>')+'</details>')
 }
-function files(){return '<h2>데이터 관리</h2>'+themePanel261()+syncPanel()+updatePanel()+sec('<h3>백업 및 복원</h3><p>메모·연간 월간 계획·연말정산·실잔액 및 월 고정비는 전체 JSON에 보존됩니다. Excel에는 자산 계획표, 실제 계좌, 입출금 및 생활비가 포함됩니다. 로컬 데이터는 현재 브라우저에 저장되며 GitHub 연동 시 클라우드에도 저장됩니다. 브라우저 데이터 삭제나 기기 변경 전에 JSON을 내려받으세요.</p>'+bar(btn('전체 JSON 백업','download(JSON.stringify(D),\'json\')','go')+(localStorage.getItem(key+'.pre265')?btn('이전 전 백업','migrationBackup265()'):'')+btn('JSON / Excel 불러오기','document.getElementById(\'file\').click()')))+sec('<h3>Excel · 실제 자산과 월별 생활비</h3><p>내보낸 양식을 사용하세요. 자산표 날짜는 YYYY-MM 또는 YYYY-MM-DD 텍스트, 금액은 만원입니다. 생활비는 원 단위입니다. 순자산 행은 자동 계산됩니다.</p>'+btn('Excel 다운로드','excel()'))+sec('<h3>이전 데이터</h3><p>기존 자산 계획과 실제 잔액은 독립 관리됩니다. 이전 첫 열이 실제 잔액인 경우에만 가져오세요. 첫 열이 실제 잔액이었다면 확인 후 가져올 수 있습니다.</p>'+btn('이전 첫 열 가져오기','assetLegacyImport()'))+'<p>MyFinance V2.7.0　·　로컬 및 GitHub 저장</p>'}
+function files(){return '<h2>데이터 관리</h2>'+themePanel261()+syncPanel()+updatePanel()+sec('<h3>백업 및 복원</h3><p>메모·연간 월간 계획·연말정산·실잔액 및 월 고정비는 전체 JSON에 보존됩니다. Excel에는 자산 계획표, 실제 계좌, 입출금 및 생활비가 포함됩니다. 로컬 데이터는 현재 브라우저에 저장되며 GitHub 연동 시 클라우드에도 저장됩니다. 브라우저 데이터 삭제나 기기 변경 전에 JSON을 내려받으세요.</p>'+bar(btn('전체 JSON 백업','download(JSON.stringify(D),\'json\')','go')+(localStorage.getItem(key+'.pre265')?btn('이전 전 백업','migrationBackup265()'):'')+btn('JSON / Excel 불러오기','document.getElementById(\'file\').click()')))+sec('<h3>Excel · 실제 자산과 월별 생활비</h3><p>내보낸 양식을 사용하세요. 자산표 날짜는 YYYY-MM 또는 YYYY-MM-DD 텍스트, 금액은 만원입니다. 생활비는 원 단위입니다. 순자산 행은 자동 계산됩니다.</p>'+btn('Excel 다운로드','excel()'))+sec('<h3>이전 데이터</h3><p>기존 자산 계획과 실제 잔액은 독립 관리됩니다. 이전 첫 열이 실제 잔액인 경우에만 가져오세요. 첫 열이 실제 잔액이었다면 확인 후 가져올 수 있습니다.</p>'+btn('이전 첫 열 가져오기','assetLegacyImport()'))+'<p>MyFinance V2.7.1　·　로컬 및 GitHub 저장</p>'}
 function download(data,ext){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download='MyFinance.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 async function excel(){let w=new ExcelJS.Workbook();for(let [name,rows] of [['자산 계획표',planMatrix26()],['실제 자산',assetMatrix()],['생활비',[['월','수입','예산','간편 총액','모드','상세 항목','금액'],...Object.entries(D.b).flatMap(([m,b])=>(b.rows.length?b.rows:[[]]).map(r=>[m,b.income,b.limit,b.total,b.mode?'상세':'간편',...r]))]],['일별 지출',[['날짜','내역','분류','금액','메모','구분'],...Object.values(D.b).flatMap(b=>daily(b).map(r=>[r.date,r.label,r.category,r.amount,r.memo,r.type==='income'?'수입':'지출']))]],['자산 입출금',flowMatrix()],['계좌 기초 잔액',openingMatrix26()],['생활비 분류',[['분류'],...livingCats().map(n=>[n])]],['생활비 연동 설정',budgetExtraMatrix26()],['계획 수식',[['행','월','수식'],...Object.entries(planQ().formulas262||{}).map(([k,v])=>[+k.split(':')[0],k.split(':')[1],v])]],['자산 분류 설정',[['이름','속성'],...accountGroups262().map(g=>[g.name,g.kind])]],['반복 설정',[['ID','제목','반복 규칙','개별 수정'],...(D.repeat262||[]).flatMap(r=>r.versions.map((v,i)=>[r.id,r.name,JSON.stringify(v),i===0?JSON.stringify(r.exceptions||{}):'']))]]]){let t=w.addWorksheet(name);t.addRows(rows);t.columns.forEach(c=>c.width=18);t.getRow(1).font={bold:true};t.views=[{state:'frozen',xSplit:1,ySplit:1}]}download(await w.xlsx.writeBuffer(),'xlsx')}
 function check(o){validate262(o);validateLatest26(o);validate26(o);if(o.livingCategories!==undefined)validLivingCats(o.livingCategories);if(o.assetFlows!==undefined)validateFlows(o.assetFlows);if(o.assetLog!==undefined)validateAssets(o.assetLog);if(o.book!==undefined)validateBook(o.book);let ok=x=>{if(!x)throw Error('파일 형식 또는 금액을 확인하세요.')},nums=a=>ok(Array.isArray(a)&&a.every(n=>n==null||Number.isFinite(n)))
@@ -383,7 +432,7 @@ function save(){
  else paintCloud();
 }
 function queueSync(){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>syncCloud(),1200)}
-function editing(){const e=document.activeElement;return !!e?.closest('.xl')||!!dragState||$('calcDlg').open||$('dlg').open||!!(e?.matches('input,textarea,select')&&e.closest('main')&&e.value!==e.defaultValue&&e.tagName!=='SELECT')}
+function editing(){const e=document.activeElement;return !!document.querySelector('.xl-axis-dialog[open]')||!!e?.closest('.xl')||!!dragState||$('calcDlg').open||$('dlg').open||!!(e?.matches('input,textarea,select')&&e.closest('main')&&e.value!==e.defaultValue&&e.tagName!=='SELECT')}
 function cloudButtons(){
  if(!cloud)return btn('GitHub 연결 설정','cloudSetup()','go');
  const disabled=cloudBusy?'disabled':'';
@@ -744,7 +793,32 @@ function calculateExpression(s){
  function sum(){let v=product();while(i<a.length&&['+','-'].includes(a[i])){let op=a[i++],n=product();v=op==='+'?v+n:v-n}return v}
  if(a.length>200)throw Error();let r=sum();if(i!==a.length||!Number.isFinite(r))throw Error();return Number(r.toPrecision(13))
 }
-function calcPress(k){let e=$('calcInput'),o=$('calcResult');if(k==='C'){e.value='';calculatorResult='';o.textContent='';return}if(k==='⌫'){e.value=e.value.slice(0,-1);return}if(k==='='){try{calculatorResult=String(calculateExpression(e.value));o.textContent=fmt(Number(calculatorResult));}catch{o.textContent='수식을 확인하세요.';calculatorResult=''}return}e.value=(e.value+k).slice(0,200)}
+function calcCaret271(e,tail=false){
+ if(!e)return
+ if(tail){let n=e.value.length;e.setSelectionRange(n,n);e.scrollLeft=e.scrollWidth}
+ requestAnimationFrame(()=>{
+ if(!e.isConnected)return
+ let i=e.selectionEnd??e.value.length,st=getComputedStyle(e),ctx=document.createElement('canvas').getContext('2d');ctx.font=st.font
+ let x=ctx.measureText(e.value.slice(0,i)).width,pad=parseFloat(st.paddingLeft)||0,w=e.clientWidth-pad-(parseFloat(st.paddingRight)||0)
+ if(i===e.value.length)e.scrollLeft=e.scrollWidth
+ else if(x<e.scrollLeft)e.scrollLeft=Math.max(0,x-12)
+ else if(x>e.scrollLeft+w-8)e.scrollLeft=x-w+12
+ })
+}
+function initCalc271(){
+ let e=$('calcInput'),d=$('calcDlg');e.maxLength=200;e.dir='ltr';e.setSelectionRange(e.value.length,e.value.length);calcCaret271(e,true)
+ for(let ev of ['input','keyup','click','select'])e.addEventListener(ev,()=>calcCaret271(e))
+ d.querySelector('.calc-grid').addEventListener('pointerdown',ev=>{if(ev.target.closest('button'))ev.preventDefault()})
+}
+function calcPress(k){
+ let e=$('calcInput'),o=$('calcResult');if(k==='='){try{calculatorResult=String(calculateExpression(e.value));o.textContent=fmt(Number(calculatorResult))}catch{o.textContent='수식을 확인하세요.';calculatorResult=''}return}
+ let a=e.selectionStart??e.value.length,b=e.selectionEnd??a
+ if(k==='C'){e.value='';a=b=0}
+ else if(k==='⌫'){if(a===b)a=Math.max(0,a-1);e.setRangeText('',a,b,'end')}
+ else if(e.value.length-(b-a)+k.length<=200)e.setRangeText(k,a,b,'end')
+ calculatorResult='';o.textContent='';calcCaret271(e)
+}
+
 async function calcCopy(){if(!calculatorResult)return;try{await navigator.clipboard.writeText(calculatorResult);$('calcResult').textContent=calculatorResult+' · 복사됨'}catch{prompt('결과 복사',calculatorResult)}}
 function openCalc(target=''){openCalc24(target)}
 
@@ -921,7 +995,7 @@ document.addEventListener('keydown',e=>{let h=e.target.closest('[data-sort-handl
 function amountCalcField(v){return '<label>금액 · 원<div class="amount-calc"><input id="livingAmount" name=f required inputmode="numeric" value="'+esc(v)+'"><button type=button aria-label="금액 계산기" title="금액 계산기" onclick="openCalc(\'livingAmount\')"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="1.5" width="13" height="17" rx="2"/><path d="M6 5h8M6 9h2m4 0h2m-8 3h2m4 0h2m-8 3h2m4 0h2"/></svg></button></div></label>'}
 let calcTarget='';
 function calcApply(){try{let v=calculateExpression($('calcInput').value);if(!Number.isFinite(v)||Math.abs(v)>1e12)throw Error();let el=$(calcTarget);if(!el)throw Error();let integer=el.id==='livingAmount'||el.dataset.won==='1';el.value=String(integer?Math.round(v):round(v));$('calcDlg').close();if(el.closest('main'))el.dispatchEvent(new Event('change',{bubbles:true}));else el.focus()}catch{$('calcResult').textContent='유효한 금액을 계산해 주세요.'}}
-function openCalc24(target=''){calcTarget=target;let d=$('calcDlg'),v=target?$(target).value.replaceAll(',',''):calculatorValue;d.innerHTML='<div class=calculator>'+bar('<h3>계산기</h3>'+btn('닫기',"$('calcDlg').close()",'push'))+'<input id=calcInput aria-label="계산식" autocomplete=off inputmode=decimal value="'+esc(v)+'" onkeydown="if(event.key===\'Enter\'){event.preventDefault();calcPress(\'=\')}"><div id=calcResult aria-live=polite></div><div class=calc-grid>'+['C','(',')','⌫','7','8','9','÷','4','5','6','×','1','2','3','-','0','.','=','+'].map(x=>btn(x,"calcPress('"+x+"')",x==='='?'go':'')).join('')+'</div>'+bar(btn('결과 복사','calcCopy()')+(target?btn('금액 반영','calcApply()','go push'):''))+'</div>';calculatorResult='';d.addEventListener('close',()=>{if(!target)calculatorValue=$('calcInput')?.value||''},{once:true});d.showModal()}
+function openCalc24(target=''){calcTarget=target;let d=$('calcDlg'),v=target?$(target).value.replaceAll(',',''):calculatorValue;d.innerHTML='<div class=calculator>'+bar('<h3>계산기</h3>'+btn('닫기',"$('calcDlg').close()",'push'))+'<input id=calcInput aria-label="계산식" autocomplete=off inputmode=decimal value="'+esc(v)+'" onkeydown="if(event.key===\'Enter\'){event.preventDefault();calcPress(\'=\')}"><div id=calcResult aria-live=polite></div><div class=calc-grid>'+['C','(',')','⌫','7','8','9','÷','4','5','6','×','1','2','3','-','0','.','=','+'].map(x=>btn(x,"calcPress('"+x+"')",x==='='?'go':'')).join('')+'</div>'+bar(btn('결과 복사','calcCopy()')+(target?btn('금액 반영','calcApply()','go push'):''))+'</div>';calculatorResult='';d.addEventListener('close',()=>{if(!target)calculatorValue=$('calcInput')?.value||''},{once:true});d.showModal();initCalc271()}
 
 // User-managed spending categories; defaults remain compatible with earlier JSON.
 function livingCats(o=D){return o.livingCategories??categoriesDaily}
@@ -1052,7 +1126,7 @@ function memoPage(g){let tabs=memoData()[g];if(!tabs.some(t=>t.id===memoSelected
 function colName26(j){let x='';for(j++;j;j=Math.floor((j-1)/26))x=String.fromCharCode(65+(j-1)%26)+x;return x}
 function parseRef26(s){let m=/^([A-Z]+)([1-9]\d*)$/.exec(s);if(!m)throw Error();let c=0;for(let ch of m[1])c=c*26+ch.charCodeAt(0)-64;return [+m[2]-1,c-1]}
 
-function sheetSettings26(id,j){let t=memoTables(id)[j];modal('표 편집',field('제목',t.title)+field('행 수',t.cells.length,'number')+field('열 수',t.cells[0].length,'number'),([title,r,c])=>{r=+r;c=+c;if(!title.trim()||!Number.isInteger(r)||!Number.isInteger(c)||r<1||r>200||c<1||c>40)throw Error('행 1~200, 열 1~40');if((r<t.cells.length||c<t.cells[0].length)&&!confirm('잘리는 셀의 값은 삭제됩니다. 계속할까요?'))return;t.title=title.trim();t.cells=Array.from({length:r},(_,i)=>Array.from({length:c},(_,k)=>t.cells[i]?.[k]??''));trimSheet261(t)},()=>sheetRemove26(id,j))}
+function sheetSettings26(id,j){let t=memoTables(id)[j];modal('표 편집',field('제목',t.title)+field('행 수',t.cells.length,'number')+field('열 수',t.cells[0].length,'number'),([title,r,c])=>{r=+r;c=+c;if(!title.trim()||!Number.isInteger(r)||!Number.isInteger(c)||r<1||r>200||c<1||c>40)throw Error('행 1~200, 열 1~40');if((r<t.cells.length||c<t.cells[0].length)&&!confirm('잘리는 셀의 값은 삭제됩니다. 계속할까요?'))return;t.title=title.trim();let oldR=t.cells.length,oldC=t.cells[0].length;t.cells=Array.from({length:r},(_,i)=>Array.from({length:c},(_,k)=>{let v=t.cells[i]?.[k]??'';if(r<oldR)v=xlAxis271(v,0,r,oldR-r,true);if(c<oldC)v=xlAxis271(v,1,c,oldC-c,true);return v}));trimSheet261(t)},()=>sheetRemove26(id,j))}
 function sheetRemove26(id,j){if(confirm('표를 삭제할까요?')){memoTables(id,true).splice(j,1);render()}}
 
 async function sheetExport26(id,j){let t=memoTables(id)[j],w=new ExcelJS.Workbook(),sh=w.addWorksheet('메모 표');for(let [r,rr] of t.cells.entries())for(let [c,v] of rr.entries()){let cell=sh.getCell(r+1,c+1),f=t.styles?.[r+':'+c]||{};if(f.bold)cell.font={bold:true};if(['left','center','right'].includes(f.align))cell.alignment={horizontal:f.align};let bg=['','E1EEE8','FCE6C3','DCE9F8','F7DCE3'][f.bg];if(bg)cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+bg}};if(f.format==='percent')cell.numFmt='0.00%';if(f.format==='number')cell.numFmt='#,##0.##';if(t.widths?.[c])sh.getColumn(c+1).width=Math.max(8,Number(t.widths[c])/7);if(v.startsWith('=')){try{let n=sheetValue26(t,r,c);cell.value={formula:v.slice(1),result:n}}catch{cell.value={formula:v.slice(1)}}}else if(v!==''){cell.value=xlScalar(v);if(typeof cell.value==='number'&&v.endsWith('%'))cell.numFmt='0.00%'} }download(await w.xlsx.writeBuffer(),'xlsx')}
@@ -1119,12 +1193,28 @@ ctx.textAlign='center';for(let i=0;i<rows.length;i+=Math.max(1,Math.ceil(rows.le
 for(let k=1;k<=2;k++){ctx.strokeStyle=ctx.fillStyle=colors[k-1];ctx.lineWidth=2;ctx.beginPath();let prev=false;rows.forEach((r,i)=>{let v=r[k];if(!Number.isFinite(v)){prev=false;return}if(prev)ctx.lineTo(x(i),y(v));else ctx.moveTo(x(i),y(v));prev=true});ctx.stroke();rows.forEach((r,i)=>{if(Number.isFinite(r[k])){ctx.beginPath();ctx.arc(x(i),y(r[k]),2.5,0,Math.PI*2);ctx.fill()}})}}
 window.addEventListener('resize',()=>{if(page===0)drawGraph261()});
 
-function trimSheet261(t){if(t.styles)for(let k of Object.keys(t.styles)){let [r,c]=k.split(':').map(Number);if(r>=t.cells.length||c>=t.cells[0].length)delete t.styles[k]}if(t.widths)t.widths.length=Math.min(t.widths.length,t.cells[0].length)}
+function trimSheet261(t){if(t.styles)for(let k of Object.keys(t.styles)){let [r,c]=k.split(':').map(Number);if(r>=t.cells.length||c>=t.cells[0].length)delete t.styles[k]}if(t.widths)t.widths.length=Math.min(t.widths.length,t.cells[0].length);if(t.heights)t.heights.length=Math.min(t.heights.length,t.cells.length)}
 function cellStyle261(t,r,c){let f=t.styles?.[r+':'+c]||{},bg=['','#e1eee8','#fce6c3','#dce9f8','#f7dce3'][f.bg]||'';return (f.bold?'font-weight:750;':'')+(['left','center','right'].includes(f.align)?'text-align:'+f.align+';':'')+(bg?'background:'+bg+';color:#203044;':'')}
+function xlAxis271(s,axis,pos,count,del){
+ if(!s.startsWith('='))return s
+ const ref=/^(\$?)([A-Z]+)(\$?)([1-9]\d*)$/i
+ const parse=v=>{let m=ref.exec(v);let p=parseRef26(m[2].toUpperCase()+m[4]);return {p,x:m[1],y:m[3]}}
+ const out=o=>o.x+colName26(o.p[1])+o.y+(o.p[0]+1)
+ const shift=n=>n<pos?n:del?n>=pos+count?n-count:null:n+count
+ return s.replace(/"(?:[^"]|"")*"|\$?[A-Z]+\$?[1-9]\d*(?:\s*:\s*\$?[A-Z]+\$?[1-9]\d*)?/gi,v=>{
+ if(v.startsWith('"'))return v
+ let parts=v.split(/\s*:\s*/),a=parse(parts[0]);if(parts.length===1){let n=shift(a.p[axis]);if(n===null)return '#REF!';a.p[axis]=n;return out(a)}
+ let b=parse(parts[1]),x=a.p[axis],y=b.p[axis],lo=Math.min(x,y),hi=Math.max(x,y)
+ if(del){if(lo>=pos&&hi<pos+count)return '#REF!';if(lo>=pos&&lo<pos+count)lo=pos+count;if(hi>=pos&&hi<pos+count)hi=pos-1}
+ let l=shift(lo),h=shift(hi);if(l===null||h===null||l>h)return '#REF!'
+ a.p[axis]=x<=y?l:h;b.p[axis]=x<=y?h:l;return out(a)+':'+out(b)
+ })
+}
+
 function sheetCard26(id,t,j){return '<section class="xl" data-tab="'+id+'" data-idx="'+j+'"></section>'}
 function sheetAdd26(id){
  const a=memoTables(id,true);a.push({title:'표 '+(a.length+1),cells:Array.from({length:12},()=>Array(8).fill(''))})
- render();const el=document.querySelector('.xl:last-child');el.scrollIntoView({block:'center'});el.grid.focus()
+ render();const el=document.querySelector('.xl:last-child');el.scrollIntoView({block:'center'});el.grid.setEdit(true);el.grid.focus()
 }
 const xlAddr=(r,c)=>colName26(c)+(r+1),xlFail=m=>{throw Error(m)},xlRect=([a,b],[c,d])=>[Math.min(a,c),Math.min(b,d),Math.max(a,c),Math.max(b,d)]
 function xlScalar(v){
@@ -1205,33 +1295,40 @@ let xlClip=null
 class MemoGrid{
  constructor(el){
  this.el=el;el.grid=this;this.id=el.dataset.tab;this.j=+el.dataset.idx;this.t=memoTables(this.id)[this.j];this.a=this.b=[0,0];this.undo=[];this.redo=[]
+ this.mobile=matchMedia('(max-width:740px) and (pointer:coarse)').matches||matchMedia('(max-width:600px)').matches
+ this.mode='cell';this.editing=!this.mobile;this.range=false
+ this.zoom=this.mobile?'fit':'100';try{this.zoom=localStorage.getItem(key+'.memoZoom271.'+(this.mobile?'mobile':'desktop'))||this.zoom}catch{}
+ if(!['fit','50','75','100','125','150'].includes(this.zoom))this.zoom=this.mobile?'fit':'100'
+ el.classList.toggle('compact',this.mobile);el.classList.toggle('read',!this.editing)
  const btn=(k,v,h=v)=>'<button type=button data-op="'+k+'" title="'+h+'" aria-label="'+h+'">'+v+'</button>',menu=(k,ls)=>'<select aria-label="'+ls[0]+'" data-menu="'+k+'">'+ls.map(s=>'<option>'+s+'</option>').join('')+'</select>'
- el.innerHTML='<div class="xr">'+btn('title',esc(this.t.title),'표 제목 및 크기 변경')+btn('xlsx','↓ XLSX')+btn('full','⛶ 확대')+'</div>'+
- '<div class="xr tools">'+btn('undo','↶','실행 취소')+btn('redo','↷','다시 실행')+'<i></i>'+btn('range','범위')+btn('copy','복사')+btn('paste','붙여넣기')+btn('sum','Σ 합계')+btn('clear','지우기')+'<i></i>'+btn('bold','<b>B</b>','굵게')+menu('format',['일반','숫자','백분율'])+menu('align',['정렬','왼쪽','가운데','오른쪽'])+menu('bg',['채우기','민트','살구','하늘','분홍','없음'])+menu('axis',['행·열','위에 행 삽입','왼쪽 열 삽입','행 삭제','열 삭제','열 너비 맞춤'])+btn('down','아래로 채우기')+btn('right','오른쪽 채우기')+'</div>'+
+ el.innerHTML='<div class="xr">'+btn('title',esc(this.t.title),'표 제목 및 크기 변경')+''+menu('zoom',['맞춤','50%','75%','100%','125%','150%'])+btn('mode',this.editing?'완료':'편집')+btn('full','⛶')+btn('xlsx','↓ XLSX')+'</div>'+
+ '<div class="xr tools">'+btn('undo','↶','실행 취소')+btn('redo','↷','다시 실행')+'<i></i>'+btn('range','범위')+btn('copy','복사')+btn('paste','붙여넣기')+btn('sum','Σ 합계')+btn('clear','지우기')+'<i></i>'+btn('bold','<b>B</b>','굵게')+menu('format',['일반','숫자','백분율'])+menu('align',['정렬','왼쪽','가운데','오른쪽'])+menu('bg',['채우기','민트','살구','하늘','분홍','없음'])+btn('axisMenu','행·열')+btn('down','아래로 채우기')+btn('right','오른쪽 채우기')+'</div>'+
  '<div class="xr fx"><b></b><i>fx</i><textarea rows="1" aria-label="값 또는 수식" placeholder="값 또는 수식"></textarea>'+btn('cancel','×','입력 취소')+btn('apply','✓','입력 완료')+'</div>'+
  '<div class="viewport" tabindex="0"><table></table><div class="box"><span title="자동 채우기"></span></div><textarea class="pen" aria-label="셀 편집" rows="1" maxlength="2000"></textarea></div><div class="xr foot">'+btn('row','＋ 행')+btn('col','＋ 열')+'<output></output></div>'
  let q=s=>el.querySelector(s)
  this.bt=k=>q('[data-op="'+k+'"]');this.bt('title').className='xt';this.bt('apply').className='primary'
  this.v=q('.viewport');this.box=q('.box');this.pen=q('.pen');this.fx=q('.fx textarea');this.table=q('table');this.out=q('output')
- this.fx.maxLength=2000;this.fx.placeholder='값 또는 수식 입력'
+ this.el.querySelector('[data-menu=zoom]').selectedIndex=['fit','50','75','100','125','150'].indexOf(this.zoom);this.fx.maxLength=2000;this.fx.placeholder='값 또는 수식 입력'
  this.paint()
- this.observer=new ResizeObserver(()=>{if(el.isConnected)this.mark();else this.observer.disconnect()});this.observer.observe(this.table)
+ this.observer=new ResizeObserver(()=>{if(el.isConnected)this.mark();else this.observer.disconnect()});this.observer.observe(this.table);this.resizeObserver=new ResizeObserver(()=>{if(el.isConnected){this.layout();this.mark()}else this.resizeObserver.disconnect()});this.resizeObserver.observe(this.v)
  el.onkeydown=e=>this.key(e)
  el.onpointerdown=e=>{if(e.target.closest('button'))e.preventDefault()}
  el.onclick=e=>{let k=e.target.closest('button')?.dataset.op;if(k)this.action(k)}
  el.onchange=e=>{let k=e.target.dataset.menu;if(!k)return;this.commit();let i=e.target.selectedIndex
+ if(k==='zoom'){this.setZoom(['fit','50','75','100','125','150'][i]);return}
  if(k==='axis'){if(i===5)this.fit(this.a[1]);else if(i)this.axis((i-1)%2,i>2)}
  else this.format(k,k==='format'?['','number','percent'][i]:k==='align'?['','left','center','right'][i]:i%5)
  e.target.selectedIndex=0;this.mark();this.focus()}
  this.v.onpointerdown=e=>this.point(e)
- this.v.oncontextmenu=e=>{if(e.target.closest('td,th'))e.preventDefault()}
- this.v.ondblclick=e=>{if(e.target.closest('td'))this.edit();if(e.target.matches('em'))this.fit(e.target.parentElement.cellIndex-1)}
+ this.v.oncontextmenu=e=>{let th=e.target.closest('th');if(th&&this.editing){e.preventDefault();if(this.holdingHeader)return;let p=[th.parentElement.rowIndex-1,th.cellIndex-1];if(p[0]>=0||p[1]>=0){let axis=p[1]<0?0:1,at=p[axis];if(this.mode!==(axis?'col':'row')||at<this.rect[axis]||at>this.rect[axis+2])this.selectAxis(axis,at,false);this.axisPopup(axis)}}else if(this.editing&&e.target.closest('td'))e.preventDefault()}
+ this.v.addEventListener('pointercancel',()=>{this.last=null})
+ this.v.ondblclick=e=>{if(this.editing&&e.target.closest('td')&&!this.mobile)this.edit();if(this.editing&&e.target.matches('em'))this.fit(e.target.parentElement.cellIndex-1)}
  this.fx.onfocus=()=>{this.ed=this.fx;this.pen.classList.remove('live')}
  for(let f of [this.fx,this.pen])f.oninput=()=>{this.ed=f;if(f===this.pen){this.pen.classList.add('live');this.fx.value=f.value}}
  el.addEventListener('focusout',e=>{if(!el.contains(e.relatedTarget)&&this.ed)this.commit()})
- el.onpaste=e=>{if(!this.ed){e.preventDefault();this.paste(e.clipboardData.getData('text/plain'))}}
- el.oncopy=e=>{if(!this.ed){e.preventDefault();e.clipboardData.setData('text/plain',this.copy())}}
- el.oncut=e=>{if(!this.ed){el.oncopy(e);this.action('clear')}}
+ el.onpaste=e=>{if(this.editing&&!this.ed){e.preventDefault();this.paste(e.clipboardData.getData('text/plain'))}}
+ el.oncopy=e=>{if(this.editing&&!this.ed){e.preventDefault();e.clipboardData.setData('text/plain',this.copy())}}
+ el.oncut=e=>{if(this.editing&&!this.ed){el.oncopy(e);this.action('clear')}}
  }
  get R(){return this.t.cells.length}
  get C(){return this.t.cells[0].length}
@@ -1246,16 +1343,17 @@ class MemoGrid{
  try{let n=sheetValue26(t,r,c,this.cache);s=n;if(typeof n==='number'){k='num';s=f.format==='percent'||v.endsWith('%')&&!v.startsWith('=')?fmt(n*100)+'%':f.format==='number'?fmt(n):v.startsWith('=')?String(+n.toPrecision(12)):v}}
  catch(e){s=e.message;k='err'}
  return '<td class="'+k+'" style="'+cellStyle261(t,r,c)+'">'+esc(s)+'</td>'}).join('')+'</tr>').join('')+'</tbody>'
- this.mark()
+ this.layout();this.mark()
  }
  mark(){
+ if(!this.editing)return;
  let [r,c]=this.a,[a,b,h,k]=this.rect,t=this.t,p=this.cell(a,b),q=this.cell(h,k),z=this.cell(r,c)
  const pos=(el,x,y)=>Object.assign(el.style,{left:x.offsetLeft+'px',top:x.offsetTop+'px',width:y.offsetLeft+y.offsetWidth-x.offsetLeft+'px',height:y.offsetTop+y.offsetHeight-x.offsetTop+'px'})
  pos(this.box,p,q);pos(this.pen,z,z)
  this.table.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'))
  for(let j=a;j<=h;j++)this.table.rows[j+1].cells[0].classList.add('lit')
  for(let j=b;j<=k;j++)this.table.rows[0].cells[j+1].classList.add('lit')
- this.el.querySelector('.fx b').textContent=xlAddr(a,b)+(a===h&&b===k?'':':'+xlAddr(h,k))
+ this.el.querySelector('.fx b').textContent=this.mode==='row'?(a+1)+':'+(h+1):this.mode==='col'?colName26(b)+':'+colName26(k):xlAddr(a,b)+(a===h&&b===k?'':':'+xlAddr(h,k))
  if(!this.ed){this.pen.value='';this.fx.value=t.cells[r][c]}
  let f=t.styles?.[r+':'+c]||{}
  this.bt('bold').classList.toggle('lit',!!f.bold);this.el.querySelector('[data-menu=format]').selectedIndex=Math.max(0,['','number','percent'].indexOf(f.format))
@@ -1263,8 +1361,8 @@ class MemoGrid{
  let count=0,sum=0,n=0;this.each((i,j)=>{if(t.cells[i][j]!=='')count++;try{let v=sheetValue26(t,i,j,this.cache);if(typeof v==='number'){sum+=v;n++}}catch{}})
  this.out.textContent=a===h&&b===k?this.R+'행 × '+this.C+'열':'개수 '+count+(n?'　평균 '+fmt(sum/n)+'　합계 '+fmt(sum):'')
  }
- focus(){(matchMedia('(pointer:coarse)').matches?this.v:this.pen).focus({preventScroll:true})}
- edit(){this.pen.value=this.fx.value;this.pen.classList.add('live');this.ed=this.pen;this.pen.focus();this.pen.setSelectionRange(this.pen.value.length,this.pen.value.length)}
+ focus(){if(!this.editing)return;(matchMedia('(pointer:coarse)').matches?this.v:this.pen).focus({preventScroll:true})}
+ edit(){if(!this.editing)return;this.mode='cell';this.b=[...this.a];this.mark();this.pen.value=this.fx.value;this.pen.classList.add('live');this.ed=this.pen;this.pen.focus();this.pen.setSelectionRange(this.pen.value.length,this.pen.value.length)}
  commit(cancel=false){
  if(!this.ed)return
  let v=this.ed.value,[r,c]=this.a;this.ed=null;this.pen.classList.remove('live')
@@ -1282,42 +1380,95 @@ class MemoGrid{
  }
  move(r,c,extend=false){
  let p=[Math.max(0,Math.min(r,this.R-1)),Math.max(0,Math.min(c,this.C-1))]
- if(!extend)this.a=p;this.b=p;this.mark()
+ if(!extend){this.a=p;this.mode='cell'}this.b=p;this.mark()
  let el=this.cell(...p),v=this.v
  v.scrollLeft=Math.max(el.offsetLeft+el.offsetWidth-v.clientWidth,Math.min(v.scrollLeft,el.offsetLeft-39))
- v.scrollTop=Math.max(el.offsetTop+el.offsetHeight-v.clientHeight,Math.min(v.scrollTop,el.offsetTop-28));this.focus()
+ if(v.scrollHeight>v.clientHeight+2)v.scrollTop=Math.max(el.offsetTop+el.offsetHeight-v.clientHeight,Math.min(v.scrollTop,el.offsetTop-28));this.focus()
  }
  grow(h,w){while(this.R<h)this.t.cells.push(Array(this.C).fill(''));for(let row of this.t.cells)while(row.length<w)row.push('')}
  format(k,v){this.change(()=>this.each((r,c)=>{let f=(this.t.styles??={})[r+':'+c]??={};f[k]=v}))}
 
+ setZoom(v){
+ this.zoom=v;this.el.querySelector('[data-menu=zoom]').selectedIndex=['fit','50','75','100','125','150'].indexOf(v);try{localStorage.setItem(key+'.memoZoom271.'+(this.mobile?'mobile':'desktop'),v)}catch{}this.layout();this.mark()
+ }
+ layout(){
+ let fit=this.zoom==='fit',scale=fit?1:Number(this.zoom)/100,small=this.mobile,header=small?24:39
+ let avail=this.v.clientWidth||this.el.clientWidth||360
+ let target=Math.max(46,(avail-header)/Math.min(6,this.C))
+ let ctx=document.createElement('canvas').getContext('2d');ctx.font=(small?12:14)+'px Arial'
+ let widths=this.t.cells[0].map((_,c)=>{
+ let original=Math.max(55,Math.min(480,+this.t.widths?.[c]||108))
+ if(!fit)return Math.max(35,Math.round(original*scale))
+ let max=0
+ for(let r=0;r<this.R;r++){let v=this.cell(r,c).textContent;max=Math.max(max,ctx.measureText(v.slice(0,30)).width)}
+ return Math.floor(Math.max(target,Math.min(small?112:180,max+8)))
+ })
+ let cols=this.table.querySelectorAll('col');cols[0].style.width=header+'px'
+ widths.forEach((w,i)=>cols[i+1].style.width=w+'px')
+ this.table.style.width=(widths.reduce((a,b)=>a+b,header))+'px'
+ this.table.style.setProperty('--xl-font',(small?12:14)*Math.max(.85,Math.min(1.35,scale))+'px')
+ let h=small?(this.editing?29:23):33
+ let last=0
+ for(let r=0;r<this.R;r++){if(this.t.cells[r].some(v=>v!==''))last=r;let row=this.table.rows[r+1];let custom=+this.t.heights?.[r];row.style.setProperty('--xl-row',Math.max(19,Math.round((custom||h)*(fit?1:scale)))+'px')}
+ for(let r=0;r<this.R;r++)this.table.rows[r+1].hidden=!this.editing&&small&&r>Math.max(last,Math.min(this.R-1,2))
+ }
+ setEdit(on){
+ this.commit();this.editing=on;this.el.classList.toggle('read',!on);this.bt('mode').textContent=on?'완료':'편집';this.setRange(false)
+ if(!on){this.pen.blur();this.fx.blur();this.v.blur();this.el.classList.remove('full');this.bt('full').textContent='⛶'}
+ this.layout();this.mark();if(on&&!this.mobile)this.focus()
+ }
+ setRange(on){this.range=on;this.el.classList.toggle('range-on',on);this.bt('range').classList.toggle('lit',on)}
+ selectAxis(axis,at,extend){
+ at=Math.max(0,Math.min(axis?this.C-1:this.R-1,at))
+ let mode=axis?'col':'row',anchor=extend&&this.mode===mode?(this.axisAnchor??this.a[axis]):at
+ this.mode=mode;this.axisAnchor=anchor
+ this.a=axis?[0,Math.min(anchor,at)]:[Math.min(anchor,at),0]
+ this.b=axis?[this.R-1,Math.max(anchor,at)]:[Math.max(anchor,at),this.C-1]
+ this.mark();this.focus()
+ }
  point(e){
+ if(!this.editing)return
+ if(e.target.closest('textarea'))return
  let el=e.target.closest('td,th'),fill=e.target.matches('.box span')
  if(!el&&!fill||e.button!==0)return
  let p=el?[el.parentElement.rowIndex-1,el.cellIndex-1]:this.b
- let [r,c]=p,touch=e.pointerType==='touch',startX=e.clientX,startY=e.clientY
- const track=(move,end)=>{let clean=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',clean)},up=ev=>{clean();end?.(ev)};window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',clean)}
- if(e.target.matches('em')){
- e.preventDefault();this.commit();let w=el.offsetWidth,n=w,table=this.table,width=table.offsetWidth
- track(ev=>{n=Math.round(Math.max(55,Math.min(480,w+ev.clientX-startX)));table.querySelectorAll('col')[c+1].style.width=n+'px';table.style.width=width+n-w+'px';this.mark()},()=>{if(n!==w)this.change(()=>(this.t.widths??=[])[c]=n)});return}
- let at=ev=>{let x=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('td');return x&&this.table.contains(x)?[x.parentElement.rowIndex-1,x.cellIndex-1]:null}
+ let [r,c]=p,touch=e.pointerType==='touch',startX=e.clientX,startY=e.clientY,axis=r<0&&c>=0?1:c<0&&r>=0?0:null
+ const track=(move,end,cancel)=>{let clean=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',stop)},up=ev=>{clean();end?.(ev)},stop=()=>{clean();cancel?.()};window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',stop)}
+ let at=ev=>{let x=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('td,th');return x&&this.table.contains(x)?[x.parentElement.rowIndex-1,x.cellIndex-1]:null}
+ if(e.target.matches('em')&&!touch){
+ e.preventDefault();this.commit();let w=el.offsetWidth,n=w,oldWidth=this.table.offsetWidth
+ track(ev=>{n=Math.round(Math.max(55,Math.min(480,w+ev.clientX-startX)));this.table.querySelectorAll('col')[c+1].style.width=n+'px';this.table.style.width=(oldWidth+n-w)+'px';this.mark()},()=>{if(n!==w){this.setZoom('100');this.change(()=>(this.t.widths??=[])[c]=n)}});return
+ }
  if(fill){
  e.preventDefault();this.commit();let prev=this.rect,dest
- track(ev=>{let p=at(ev);if(!p)return;dest=p;this.a=prev.slice(0,2);this.b=[Math.max(prev[2],p[0]),Math.max(prev[3],p[1])];this.mark()},()=>{if(dest)this.fill(prev);this.focus()});return}
+ track(ev=>{let q=at(ev);if(!q||q.some(x=>x<0))return;dest=q;this.a=prev.slice(0,2);this.b=[Math.max(prev[2],q[0]),Math.max(prev[3],q[1])];this.mark()},()=>{if(dest)this.fill(prev);this.focus()});return
+ }
  if(this.ed&&r>=0&&c>=0&&this.ed.value.startsWith('=')&&/[=+\-*/^(,:&<>]$/.test(this.ed.value.slice(0,this.ed.selectionStart))){
  e.preventDefault();let f=this.ed,l=f.selectionStart,h=f.selectionEnd,v=f.value
  let put=q=>{let ref=xlAddr(r,c)+(q?':'+xlAddr(...q):'');f.value=v.slice(0,l)+ref+v.slice(h);this.fx.value=f.value;f.setSelectionRange(l+ref.length,l+ref.length)}
- put();track(ev=>{let q=at(ev);if(q)put(q)});return}
- const choose=()=>{
+ put();track(ev=>{let q=at(ev);if(q&&q.every(x=>x>=0))put(q)});return
+ }
+ const choose=(extend=e.shiftKey||this.range)=>{
  this.commit()
- if(r<0||c<0){this.a=[Math.max(r,0),Math.max(c,0)];this.b=[r<0?this.R-1:r,c<0?this.C-1:c];this.mark();this.focus();return}
- if(touch&&!this.range&&this.a.join()==p.join()&&this.b.join()==p.join()&&this.last===p.join()){this.edit();return}
- this.last=p.join();this.move(r,c,e.shiftKey||this.range)
- if(this.range){this.range=false;this.bt('range').classList.remove('lit')}
+ if(axis!==null){this.selectAxis(axis,p[axis],extend);return}
+ if(r<0&&c<0){this.mode='cell';this.a=[0,0];this.b=[this.R-1,this.C-1];this.mark();this.focus();return}
+ if(extend&&this.mode!=='cell'){let a=this.mode==='row'?0:1;this.selectAxis(a,p[a],true);return}
+ if(touch&&!extend&&this.mode==='cell'&&this.a.join()==p.join()&&this.b.join()==p.join()&&this.last===p.join()){this.edit();return}
+ this.last=p.join();this.move(r,c,extend)
  }
- if(touch){track(()=>{},ev=>{if(Math.hypot(ev.clientX-startX,ev.clientY-startY)<9)choose()});return}
+ const extendAt=q=>{if(!q)return;if(this.mode!=='cell'){let a=this.mode==='row'?0:1;if(q[a]>=0)this.selectAxis(a,q[a],true)}else if(q.every(x=>x>=0))this.move(...q,true)}
+ if(touch){
+ let moved=false,long=false,wasRange=this.range,timer
+ if(axis!==null&&!wasRange){this.holdingHeader=true;timer=setTimeout(()=>{if(!moved)long=true},480)}
+ if(wasRange){e.preventDefault();choose(true)}
+ track(ev=>{if(Math.hypot(ev.clientX-startX,ev.clientY-startY)>8){moved=true;clearTimeout(timer);if(wasRange)extendAt(at(ev))}},ev=>{clearTimeout(timer);this.holdingHeader=false;if(!moved&&long){this.commit();if(this.mode!==(axis?'col':'row')||p[axis]<this.rect[axis]||p[axis]>this.rect[axis+2])this.selectAxis(axis,p[axis],false);setTimeout(()=>this.axisPopup(axis),40)}else if(!moved&&!wasRange)choose();if(wasRange)this.setRange(false)},()=>{clearTimeout(timer);this.holdingHeader=false})
+ return
+ }
  e.preventDefault();choose()
- if(r>=0&&c>=0)track(ev=>{let q=at(ev);if(q&&q.join()!=this.b.join())this.move(...q,true)})
+ let wasRange=this.range
+ track(ev=>extendAt(at(ev)),()=>{if(wasRange)this.setRange(false)})
  }
+
  block(rect=this.rect){
  let [r,c,h,k]=rect,rows=[]
  for(let i=r;i<=h;i++)rows.push(this.t.cells[i].slice(c,k+1).map((v,j)=>({v,f:{...this.t.styles?.[i+':'+(c+j)]}})))
@@ -1358,18 +1509,49 @@ class MemoGrid{
  this.each((r,c)=>this.stamp(src,r,c,same))})
  this.focus()
  }
- axis(axis,del,pos=this.rect[axis]){
+ axisPopup(axis,choose=false){
+ if(document.querySelector('.xl-axis-dialog[open]'))return
+ this.commit()
+ let d=document.createElement('dialog');d.className='xl-axis-dialog'
+ let [a,b,h,k]=this.rect
+ let lo=axis?b:a,hi=axis?k:h,count=hi-lo+1
+ if(this.mode!==(axis?'col':'row')){lo=hi=this.a[axis];count=1}
+ const label=axis?'열':'행',name=axis?colName26(lo)+(lo!==hi?'~'+colName26(hi):''):(lo+1)+(lo!==hi?'~'+(hi+1):'')
+ d.innerHTML='<header><strong>'+name+' '+label+'</strong><button data-act="close" aria-label="닫기">×</button></header>'+(choose?'<div class="axis-switch"><button data-act="row">행</button><button data-act="col">열</button></div>':'')+
+ '<button data-act="before">'+(axis?'왼쪽':'위')+'에 '+count+' '+label+' 삽입</button><button data-act="after">'+(axis?'오른쪽':'아래')+'에 '+count+' '+label+' 삽입</button><button data-act="copy">복사</button><button data-act="paste">붙여넣기</button><button data-act="clear">내용 지우기</button><button data-act="size">'+(axis?'열 너비':'행 높이')+' 조절</button>'+(axis?'<button data-act="fit">열 너비 자동 맞춤</button>':'')+'<button class="axis-danger" data-act="delete">'+count+' '+label+' 삭제</button>'
+ document.body.append(d);d.onclose=()=>d.remove();d.addEventListener('click',e=>{
+ if(e.target===d){let q=d.getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)d.close();return}
+ let op=e.target.closest('[data-act]')?.dataset.act;if(!op)return
+ if(op==='size'){
+ d.innerHTML='<header><strong>'+label+' 크기 (px)</strong></header><input type="number" min="19" max="480" value="'+(axis?this.t.widths?.[lo]||108:this.t.heights?.[lo]||33)+'"><div class="axis-switch"><button data-act="close">취소</button><button data-act="setsize">적용</button></div>';return
+ }
+ if(op==='setsize'){let n=+d.querySelector('input').value;if(!Number.isFinite(n)||n<19||n>480)return;d.close();if(axis)this.setZoom('100');this.change(()=>{let arr=axis?(this.t.widths??=[]):(this.t.heights??=[]);for(let i=lo;i<=hi;i++)arr[i]=n});return}
+ d.close()
+ if(op==='row'||op==='col'){let a=op==='col'?1:0;this.selectAxis(a,this.a[a],false);return this.axisPopup(a)}
+ if(op==='close')return
+ if(op==='before'||op==='after')return this.axis(axis,false,op==='before'?lo:hi+1,count)
+ if(op==='delete')return this.axis(axis,true,lo,count)
+ if(op==='fit'){this.setZoom('100');this.change(()=>{let ctx=document.createElement('canvas').getContext('2d');ctx.font='14px Arial';for(let c=lo;c<=hi;c++)(this.t.widths??=[])[c]=Math.min(480,Math.ceil(Math.max(60,...this.t.cells.map((_,r)=>ctx.measureText(this.cell(r,c).textContent).width+24))))});return}
+ this.selectAxis(axis,lo,false);this.selectAxis(axis,hi,true);this.action(op)
+ });d.showModal()
+ }
+ axis(axis,del,pos=this.rect[axis],count=1){
  let t=this.t,n=axis?this.C:this.R
- if(del?n<=1:n>=(axis?40:200))return alert('표 크기 범위는 1~200행, 1~40열입니다.')
+ if(del?n-count<1||pos+count>n:n+count>(axis?40:200))return alert('표 크기 범위는 1~200행, 1~40열입니다.')
  this.change(()=>{
  let styles={}
- for(let [key,f] of Object.entries(t.styles||{})){let p=key.split(':').map(Number);if(del&&p[axis]===pos)continue;if(p[axis]>=pos)p[axis]+=del?-1:1;styles[p.join(':')]=f}
+ for(let [key,f] of Object.entries(t.styles||{})){let p=key.split(':').map(Number);if(del&&p[axis]>=pos&&p[axis]<pos+count)continue;if(p[axis]>=pos)p[axis]+=del?-count:count;styles[p.join(':')]=f}
  t.styles=styles
- if(axis){for(let row of t.cells)row.splice(pos,+del,...del?[]:['']);if(t.widths){while(t.widths.length<pos)t.widths.push(108);t.widths.splice(pos,+del,...del?[]:[108])}}
- else t.cells.splice(pos,+del,...del?[]:[Array(this.C).fill('')])
- if(pos<n)t.cells=t.cells.map(row=>row.map(s=>xlShift(s,0,0,axis,pos,del)))
+ if(axis)for(let row of t.cells)row.splice(pos,del?count:0,...del?[]:Array(count).fill(''))
+ else t.cells.splice(pos,del?count:0,...del?[]:Array.from({length:count},()=>Array(this.C).fill('')))
+ let dims=axis?t.widths:t.heights
+ if(dims){while(dims.length<pos)dims.push(null);dims.splice(pos,del?count:0,...del?[]:Array(count).fill(null))}
+ if(pos<n)t.cells=t.cells.map(row=>row.map(s=>xlAxis271(s,axis,pos,count,del)))
+ this.mode=axis?'col':'row';let q=Math.min(pos,(axis?this.C:this.R)-1),end=Math.min(q+count-1,(axis?this.C:this.R)-1);this.axisAnchor=q
+ this.a=axis?[0,q]:[q,0];this.b=axis?[this.R-1,end]:[end,this.C-1]
  })
  }
+
  fit(c){
  let ctx=document.createElement('canvas').getContext('2d');ctx.font='14px sans-serif'
  let w=Math.ceil(Math.max(60,...this.t.cells.map((_,r)=>ctx.measureText(this.cell(r,c).textContent).width+24)))
@@ -1387,11 +1569,14 @@ class MemoGrid{
  }
  async action(k){
  this.commit(k==='cancel');let [a,b,h,j]=this.rect
+ if(k==='mode'){this.setEdit(!this.editing);return}
+ if(k==='axisMenu'){this.axisPopup(this.mode==='col'?1:0,true);return}
+ if(k==='full'&&!this.editing)this.setEdit(true)
  if(k==='apply'){this.move(...this.a);return}
  if(k==='title')return sheetSettings26(this.id,this.j)
  if(k==='xlsx')return sheetExport26(this.id,this.j)
  if(k==='full'){this.bt(k).textContent=this.el.classList.toggle('full')?'↙ 축소':'⛶ 확대';this.mark()}
- if(k==='range')this.last=null; if(k==='range')this.bt(k).classList.toggle('lit',this.range=!this.range)
+ if(k==='range'){this.last=null;this.setRange(!this.range);return}
  if(k==='clear')this.change(()=>this.each((r,c)=>this.t.cells[r][c]=''))
  if(k==='bold')this.format('bold',!this.t.styles?.[a+':'+b]?.bold)
  if(k==='row')this.axis(0,false,this.R)
@@ -1401,14 +1586,14 @@ class MemoGrid{
  if(k==='right')this.fill([a,b,h,b])
  if(k==='undo'||k==='redo'){
  let s=this[k].pop()
- if(s){this[k==='undo'?'redo':'undo'].push(JSON.stringify(this.t));delete this.t.widths;delete this.t.styles;Object.assign(this.t,JSON.parse(s));this.refresh()}
+ if(s){this[k==='undo'?'redo':'undo'].push(JSON.stringify(this.t));delete this.t.widths;delete this.t.heights;delete this.t.styles;Object.assign(this.t,JSON.parse(s));this.refresh()}
  }
  if(k==='copy'){let s=this.copy();try{await navigator.clipboard.writeText(s)}catch{this.out.textContent='표 안에 복사됨'}}
  if(k==='paste'){try{this.paste(await navigator.clipboard.readText())}catch{if(xlClip)this.paste(xlClip.text);else{let d=document.createElement('dialog');d.innerHTML='<textarea placeholder="여기에 붙여넣기"></textarea><button>취소</button>';document.body.append(d);d.onclose=()=>d.remove();d.querySelector('button').onclick=()=>d.close();d.onpaste=e=>{e.preventDefault();d.close();this.paste(e.clipboardData.getData('text/plain'))};d.showModal();d.firstChild.focus();return}}}
  this.focus()
  }
  key(e){
- if(e.isComposing||e.keyCode===229||e.target.matches('select,button'))return
+ if(!this.editing||e.isComposing||e.keyCode===229||e.target.matches('select,button'))return
  let k=e.key,ctrl=e.ctrlKey||e.metaKey,[r,c]=e.shiftKey?this.b:this.a
  if(k==='Escape'){e.preventDefault();if(this.ed)this.action('cancel');else if(this.el.classList.contains('full'))this.action('full');else this.move(...this.a);return}
  if(k==='Enter'||k==='Tab'){
@@ -1427,7 +1612,7 @@ class MemoGrid{
  return}
  if(ctrl){
  let op=({z:e.shiftKey?'redo':'undo',y:'redo',d:'down',r:'right',b:'bold',a:'all'})[k.toLowerCase()]
- if(op){e.preventDefault();if(op==='all'){this.a=[0,0];this.move(this.R-1,this.C-1,true)}else this.action(op);return}
+ if(op){e.preventDefault();if(op==='all'){this.mode='cell';this.a=[0,0];this.move(this.R-1,this.C-1,true)}else this.action(op);return}
  }
  if(k==='Delete'||k==='Backspace'){e.preventDefault();return this.action('clear')}
  if(k==='F2'){e.preventDefault();return this.edit()}
@@ -1435,7 +1620,7 @@ class MemoGrid{
  e.preventDefault();let d=ctrl?200:1
  if(k==='ArrowUp')r-=d;if(k==='ArrowDown')r+=d;if(k==='ArrowLeft')c-=d;if(k==='ArrowRight')c+=d
  if(k==='Home')c=0;if(k==='End')c=this.C-1
- return this.move(r,c,e.shiftKey)}
+ if(e.shiftKey&&this.mode!=='cell'){this.selectAxis(this.mode==='row'?0:1,this.mode==='row'?r:c,true);return}return this.move(r,c,e.shiftKey)}
  if(!ctrl&&k.length===1&&e.target===this.v)this.pen.focus({preventScroll:true})
  }
 }
