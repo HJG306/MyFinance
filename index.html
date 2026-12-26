@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name="myfinance-version" content="2.6.10"><meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://api.github.com"><meta name="color-scheme" content="light"><meta name=viewport content="width=device-width, initial-scale=1"><title>MyFinance · V2.6.10</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name="myfinance-version" content="2.7.0"><meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://api.github.com"><meta name="color-scheme" content="light"><meta name=viewport content="width=device-width, initial-scale=1"><title>MyFinance · V2.7.0</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172942;font:14px/1.55 system-ui,sans-serif;letter-spacing:-.3px;font-variant-numeric:tabular-nums}header,section,article{background:white;border:1px solid #e3e9f1}main,nav{max-width:1390px;margin:auto;padding:20px 4%}nav,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav{padding-block:13px}strong{font-size:21px;letter-spacing:-1px;margin-right:22px}i{background:#126d61;color:white;border-radius:10px;padding:4px 9px;font-style:normal}small,p{color:#68798e}small{font-size:12px}button,select,input{border:1px solid #dce4ed;background:white;border-radius:8px;font:inherit;color:inherit;padding:7px 11px;max-width:100%;min-width:0}button,select{cursor:pointer;font-weight:600}button:hover,.sel{color:#087364;background:#e3f5ef}nav button{border:0}.go{background:#107768;color:white}.push{margin-left:auto}section,article{padding:20px;border-radius:16px;margin-top:14px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}article:first-child{background:#12384a;color:white;border:none}article:first-child small{color:#bcdbde}b{display:block;font-size:clamp(18px,2vw,27px);letter-spacing:-.8px;margin-top:5px}h2,h3{margin:0 auto 0 0}h2{font-size:22px}h3{font-size:16px}.red{color:#d14c52}.green{color:#008671}.scroll{overflow:auto;margin-top:14px;max-height:68vh}table{border-collapse:separate;border-spacing:0;width:100%;text-align:right;white-space:nowrap;font-size:13px}td,th{border-bottom:1px solid #edf1f6;padding:6px;background:white}th{background:#f5f8fc;color:#62748b;position:sticky;top:0;z-index:2}td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}th:first-child{z-index:3}td input{width:85px;text-align:right;border:1px solid transparent;padding:4px;background:transparent}td input:hover,input:focus{background:#f4f8ff;outline:1px solid #8cb3db}td button,th button{padding:3px;border:none;background:none}.sum td{background:#e5f6f0;color:#006e5b;font-weight:bold}.base td{background:#f5f7fc;color:#68799a}svg{display:block;width:100%;min-width:600px}progress{width:100%;accent-color:#0c927b}dialog{border:none;border-radius:18px;width:400px;color:inherit;padding:24px}dialog::backdrop{background:#10263e66}label{display:block;margin:12px 0}label input,label select{display:block;width:100%}#state{margin-left:auto}.line{padding:10px 0;border-bottom:1px solid #edf1f6}.line input{text-align:right;width:120px}
 @media(max-width:740px){.grid{grid-template-columns:1fr 1fr;gap:8px}section,article{padding:12px;margin-top:9px}nav{gap:2px}nav button,button,select{padding:7px;font-size:13px}strong{width:100%;margin-bottom:7px}#state{position:absolute;right:5%;top:19px}main{padding:14px 3%}h2{font-size:18px}b{font-size:17px}article{overflow-wrap:anywhere}.line input{width:94px}}
@@ -115,7 +115,53 @@ html[data-theme=dark]{--home-surface:#202b35;--home-border:#344450}html[data-the
 @media(max-width:740px){.ledger-calendar .cal-day,.ledger-calendar .cal-empty{min-height:50px!important;padding:3px 2px!important}.fixed26-list .fixed-row{grid-template-columns:minmax(0,1fr) minmax(25px,auto) 76px 22px 20px}.plan26-row{grid-template-columns:minmax(0,1fr) 77px 22px 20px}.line.numeric .calc-wrap262,.line.cash .calc-wrap262,.line .calc-wrap262{width:104px;flex:0 1 104px}.budget-edit .calc-wrap262{width:110px}.calc-wrap262 input{font-size:12px}.calc-wrap262 .calc-mini262{width:19px;min-width:19px}.calc-wrap262 input{padding-right:19px!important}.home-range262 label{min-width:0}.repeat-row262 strong{width:auto}.repeat-row262 b{font-size:13px}}
 </style>
 <style>.repeat-rule263{display:flex;align-items:center;gap:5px;margin:4px 0 8px}.repeat-rule263 select{padding:5px 7px}.repeat-rule263 input{width:75px}.repeat-rule263[hidden],.repeat-rule263 [hidden],#repeatEndLabel263[hidden]{display:none!important}.current-asset-group .bar strong{font-size:14px}.current-asset-group .bar b{font-size:15px}.unassigned-excess{display:flex;justify-content:space-between;align-items:center;background:transparent!important;border-top:1px solid var(--home-border,#ddd);padding:8px 0}.unassigned-excess b{font-size:15px}.current-asset-row .asset-amount{font-variant-numeric:tabular-nums}
-</style><style>.net-summary{padding:12px 15px!important}.net-number{font-size:clamp(19px,2.2vw,23px)!important;margin-top:2px!important}.net-sub{margin-top:8px!important;padding-top:7px!important}.net-sub b{font-size:clamp(13px,1.6vw,16px)!important;margin-top:1px!important}.net-summary small{font-size:11px!important}.current-asset-group .bar b{font-size:13px!important}.current-asset-row .asset-amount{font-size:13px!important}.home-net b{font-size:clamp(23px,2.8vw,30px)!important}</style><style>.current-asset-group>.bar{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important}.current-asset-group>.bar>.push{margin-left:auto!important;width:auto!important}.result-row265{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 11px;border-top:1px solid var(--line,#8883)}.result-row265 span{min-width:0;overflow-wrap:anywhere}.result-row265 b{white-space:nowrap;font-size:13px!important;font-variant-numeric:tabular-nums}.current-asset-row>.bare{text-align:left;min-width:0;overflow-wrap:anywhere}</style><style>section .asset-current-title268,section .current-asset-group .asset-group-head268{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:6px!important}section .asset-current-title268{margin-bottom:10px}section .asset-current-title268 h3{margin:0!important;min-width:0;white-space:nowrap}section .asset-current-title268 button,section .asset-group-head268 button{flex:0 0 auto!important;width:auto!important;margin:0!important;white-space:nowrap!important;padding:5px 8px!important}section .asset-group-total268{display:flex!important;flex-direction:row!important;align-items:baseline!important;flex-wrap:nowrap!important;gap:8px!important;min-width:0;flex:1 1 auto}section .asset-group-total268 strong,section .asset-group-total268 b{display:inline!important;width:auto!important;margin:0!important;white-space:nowrap!important;font-size:13px!important}section .asset-group-total268 strong{overflow:hidden;text-overflow:ellipsis;min-width:0}section .asset-group-total268 b{flex-shrink:0} .asset-name268{min-width:0;overflow-wrap:anywhere}.manage-row268{display:flex!important;flex-wrap:wrap;gap:6px;align-items:center}.manage-row268 span{flex:1;min-width:50px}.manage-row268 button{width:auto!important}</style><header><nav><button id=brand onclick="navTo(0)" title="홈"><i>↗</i>MyFinance</button><button id="versionTag" onclick="versionClick()" title="업데이트 확인">V2.6.10</button><span id=tabs></span><small id=state></small><button id=calcIcon title="계산기" aria-label="계산기" onclick="openCalc()"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="1.5" width="13" height="17" rx="2"/><path d="M6 5h8M6 9h2m4 0h2m-8 3h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button id=gear title="설정 및 데이터" aria-label="설정 및 데이터" onclick="navTo(3)">⚙</button></nav></header><div id="subtabs" hidden></div><main id=app></main><dialog id=dlg></dialog><dialog id=calcDlg></dialog><input hidden type=file id=file accept=".xlsx,.json">
+</style><style>.net-summary{padding:12px 15px!important}.net-number{font-size:clamp(19px,2.2vw,23px)!important;margin-top:2px!important}.net-sub{margin-top:8px!important;padding-top:7px!important}.net-sub b{font-size:clamp(13px,1.6vw,16px)!important;margin-top:1px!important}.net-summary small{font-size:11px!important}.current-asset-group .bar b{font-size:13px!important}.current-asset-row .asset-amount{font-size:13px!important}.home-net b{font-size:clamp(23px,2.8vw,30px)!important}</style><style>.current-asset-group>.bar{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important}.current-asset-group>.bar>.push{margin-left:auto!important;width:auto!important}.result-row265{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 11px;border-top:1px solid var(--line,#8883)}.result-row265 span{min-width:0;overflow-wrap:anywhere}.result-row265 b{white-space:nowrap;font-size:13px!important;font-variant-numeric:tabular-nums}.current-asset-row>.bare{text-align:left;min-width:0;overflow-wrap:anywhere}</style><style>section .asset-current-title268,section .current-asset-group .asset-group-head268{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:6px!important}section .asset-current-title268{margin-bottom:10px}section .asset-current-title268 h3{margin:0!important;min-width:0;white-space:nowrap}section .asset-current-title268 button,section .asset-group-head268 button{flex:0 0 auto!important;width:auto!important;margin:0!important;white-space:nowrap!important;padding:5px 8px!important}section .asset-group-total268{display:flex!important;flex-direction:row!important;align-items:baseline!important;flex-wrap:nowrap!important;gap:8px!important;min-width:0;flex:1 1 auto}section .asset-group-total268 strong,section .asset-group-total268 b{display:inline!important;width:auto!important;margin:0!important;white-space:nowrap!important;font-size:13px!important}section .asset-group-total268 strong{overflow:hidden;text-overflow:ellipsis;min-width:0}section .asset-group-total268 b{flex-shrink:0} .asset-name268{min-width:0;overflow-wrap:anywhere}.manage-row268{display:flex!important;flex-wrap:wrap;gap:6px;align-items:center}.manage-row268 span{flex:1;min-width:50px}.manage-row268 button{width:auto!important}</style><style>.xl{--paper:#fff;--edge:#dce4e9;--head:#f3f6f8;--fg:#213444;--ac:#007861;--mark:#d8f1ea;--shade:#139a8020;display:flex;flex-direction:column;padding:0!important;background:var(--paper)!important;color:var(--fg);width:100%;min-width:0;max-width:100%;border:1px solid var(--edge);border-radius:13px;overflow:hidden;text-align:left}
+html[data-theme=dark] .xl{--paper:#18242e;--head:#21323e;--edge:#364a57;--fg:#eff7fa;--mark:#224e48;--ac:#74e2c1;--shade:#61dfbb20}
+body:has(.xl.full){overflow:hidden}
+.xl.full{position:fixed!important;inset:0;z-index:9999;height:100dvh;margin:0!important;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important}
+.xl .xr{display:flex;align-items:center;gap:3px;padding:5px 8px;flex:none;border-bottom:1px solid var(--edge);white-space:nowrap;overflow:auto;scrollbar-width:thin}
+.xl :is(button,select){margin:0!important;background:transparent!important;color:var(--fg)!important;border:0!important;box-shadow:none!important;flex:none;width:auto;min-height:30px;padding:4px 8px!important;font-size:13px;border-radius:6px;white-space:nowrap;cursor:pointer}
+.xl select{max-width:92px;background:var(--paper)!important}
+.xl button:is(:hover,.lit,.primary){background:var(--mark)!important;color:var(--ac)!important}
+.xl button:disabled{opacity:.35;cursor:default}
+.xl .xr .xt{font-size:16px;font-weight:750;flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.xl .tools{background:var(--head);gap:1px}
+.xl .tools i{height:19px;border-left:1px solid var(--edge);margin:0 4px}
+.xl .tools button:nth-child(-n+2){font:20px Arial}
+.xl .fx{padding:2px 5px;overflow:hidden}
+.xl .fx b{min-width:48px;text-align:center;color:var(--ac);font-size:12px}
+.xl .fx i{font:italic bold 16px Georgia;color:var(--ac);padding:0 7px;border-left:1px solid var(--edge)}
+.xl textarea{resize:none;outline:none!important;min-width:0;border:0!important;background:var(--paper)!important;color:var(--fg)!important;box-shadow:none!important;padding:5px!important;line-height:22px!important;font-size:16px!important;flex:1;height:32px;min-height:0;margin:0;border-radius:0;white-space:pre}
+.xl .viewport{position:relative;overflow:auto;max-height:52dvh;min-height:0;outline:none;isolation:isolate;overscroll-behavior:contain}
+.xl.full .viewport{flex:1;max-height:none}
+.xl table{border-spacing:0;border-collapse:separate;table-layout:fixed;font-variant-numeric:tabular-nums;margin:0!important;user-select:none;-webkit-user-select:none;min-width:0!important}
+.xl table :is(td,th){height:33px;padding:0 7px!important;font-size:14px;text-align:left;background:var(--paper);color:var(--fg);border:0;border-right:1px solid var(--edge);border-bottom:1px solid var(--edge);overflow:hidden;text-overflow:ellipsis;white-space:pre;cursor:cell;position:relative;line-height:1.3}
+.xl table th{position:sticky;left:0;z-index:2;text-align:center;background:var(--head);font-size:12px;font-weight:550;cursor:pointer}
+.xl table thead th{top:0;left:auto;height:28px;z-index:3}
+.xl table thead th:first-child{left:0;z-index:4}
+.xl th em{position:absolute;right:0;top:0;width:9px;height:100%;cursor:col-resize;touch-action:none}
+.xl table th.lit{background:var(--mark);color:var(--ac)}
+.xl table td.num{text-align:right}
+.xl table td.err{color:#db6253}
+.xl .box{pointer-events:none;position:absolute;border:2px solid var(--ac);background:var(--shade);z-index:1}
+.xl .box span{pointer-events:auto;position:absolute;bottom:-10px;right:-10px;width:20px;height:20px;touch-action:none;cursor:crosshair}
+.xl .box span:after{content:'';display:block;width:9px;height:9px;margin:5px;background:var(--ac);border:1px solid var(--paper)}
+.xl textarea.pen{position:absolute;z-index:1;opacity:0;pointer-events:none}
+.xl textarea.pen.live{opacity:1;pointer-events:auto;outline:2px solid var(--ac)!important;outline-offset:-2px}
+.xl .foot{font-size:12px;gap:6px;border:0;border-top:1px solid var(--edge);color:var(--ac)}
+.xl output{margin-left:auto;font-variant-numeric:tabular-nums}
+@media(max-width:650px){.xl .xr{padding:3px 4px}.xl table td{height:37px}.xl .tools{scrollbar-width:none}.xl .box span:after{border-radius:50%;width:12px;height:12px;margin:3px}.xl .xr button{padding:4px 6px!important}.xl .foot{font-size:11px}}
+.xl .xr i{background:none!important;border-radius:0!important;width:auto;min-width:0;flex:none;height:auto;display:inline-block}
+.xl .tools i{width:0;height:18px;padding:0}
+.xl .fx i{min-width:30px;text-align:center}
+.xl .viewport table{min-width:100%!important}
+.xl .viewport thead th:first-child{width:39px}
+.xl .tools button[data-op=bold] b{font-size:15px;color:inherit}
+.xl .xr.tools{background:linear-gradient(90deg,var(--head),var(--head))}
+.xl .fx button{font-size:17px}
+.xl .fx textarea:focus{box-shadow:inset 0 -2px var(--ac)!important}
+.xl .viewport table td{font-family:Arial,sans-serif}
+</style><header><nav><button id=brand onclick="navTo(0)" title="홈"><i>↗</i>MyFinance</button><button id="versionTag" onclick="versionClick()" title="업데이트 확인">V2.7.0</button><span id=tabs></span><small id=state></small><button id=calcIcon title="계산기" aria-label="계산기" onclick="openCalc()"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="1.5" width="13" height="17" rx="2"/><path d="M6 5h8M6 9h2m4 0h2m-8 3h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button id=gear title="설정 및 데이터" aria-label="설정 및 데이터" onclick="navTo(3)">⚙</button></nav></header><div id="subtabs" hidden></div><main id=app></main><dialog id=dlg></dialog><dialog id=calcDlg></dialog><input hidden type=file id=file accept=".xlsx,.json">
 <script>
 /*
 The MIT License (MIT)
@@ -196,7 +242,7 @@ const btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+esc(t)+'</button>
 function render(){migrateCash262();syncBudgetLinks26();migrateAssets265();ensureLivingCash269();let sx=document.querySelector('.asset-scroll')?.scrollLeft||0;p=D.c[D.i];
 let opened=[...document.querySelectorAll('.plan-detail[open]')].map(d=>d.querySelector('summary').textContent);drawNavigation()
 let b=budget(),s=spent(b);
-$('app').innerHTML=page===0?home():page===6?plannerLatest26():page===7?memoPage('strategy'):page===8?memoPage('memo'):page===9?(taxSub==='sim'?taxSimulation():taxPage()):page>=4?cashView(page===5):page===3?(settingsTab262==='repeat'?repeatPage262():files()):page===2?living(b,s):assetPage();document.querySelectorAll('.plan-detail').forEach(d=>{if(opened.includes(d.querySelector('summary').textContent))d.open=true});if(document.querySelector('.asset-scroll'))document.querySelector('.asset-scroll').scrollLeft=sx;hardenInputs();save();if(page===0)drawGraph261()}
+$('app').innerHTML=page===0?home():page===6?plannerLatest26():page===7?memoPage('strategy'):page===8?memoPage('memo'):page===9?(taxSub==='sim'?taxSimulation():taxPage()):page>=4?cashView(page===5):page===3?(settingsTab262==='repeat'?repeatPage262():files()):page===2?living(b,s):assetPage();document.querySelectorAll('.plan-detail').forEach(d=>{if(opened.includes(d.querySelector('summary').textContent))d.open=true});if(document.querySelector('.asset-scroll'))document.querySelector('.asset-scroll').scrollLeft=sx;document.querySelectorAll('.xl').forEach(el=>new MemoGrid(el));hardenInputs();save();if(page===0)drawGraph261()}
 function modal(t,body,fn,remove=null){let m=$('dlg');m.innerHTML='<form><h3>'+t+'</h3>'+body+'<p></p>'+bar('<button type=button onclick="this.closest(\'dialog\').close()">취소</button><button class="go push">적용</button>')+'</form>';let form=m.querySelector('form'),action=[...form.querySelectorAll('label')].find(l=>l.firstChild?.textContent==='작업'&&l.querySelector('select')?.options[0]?.text.match(/^(수정|이름 변경)$/));if(action){let select=action.querySelector('select'),del=[...select.options].find(o=>o.text==='삭제');if(del){let value=del.value,initial=[...new FormData(form).values()];remove=()=>{let vals=[...initial];vals[[...form.elements].filter(e=>e.name==='f').indexOf(select)]=value;fn(vals)};action.hidden=true}}if(remove){let b=document.createElement('button');b.type='button';b.className='danger-btn';b.textContent='삭제';b.onclick=()=>{try{remove();m.close();render()}catch(e){alert(e.message)}};form.querySelector('.go').before(b)}form.onsubmit=e=>{e.preventDefault();try{fn([...new FormData(e.target).values()]);m.close();render()}catch(err){alert(err.message)}};hardenInputs(m);m.showModal()}
 const field=(t,v='',type='text')=>'<label>'+t+'<input name=f required type="'+type+'" value="'+esc(v)+'"></label>',pick=(t,a,k=0)=>'<label>'+t+'<select name=f>'+opts(a,k)+'</select></label>'
 function item(i,list=p.r){modal('항목 관리',field('항목명',list[i]?.[0]||'')+(i<0?'':pick('작업',['이름 변경','위로','아래로','삭제'])),([n,k])=>{if(i<0)list.push([n]);else if(k==3){if(confirm('항목과 금액을 삭제할까요?'))list.splice(i,1)}else{list[i][0]=n;list.splice(Math.max(0,i+(k==1?-1:k==2?1:0)),0,list.splice(i,1)[0])}})}
@@ -246,7 +292,7 @@ function living(b,s){
   sec('<h3>월별 기록</h3>'+categoryTotals(b)+(legacy?'<details><summary>이전 월 합계 · '+fmt(legacy)+'원</summary><small>달력 기록과 별도 합산</small>'+
  bar(btn('간편','currentBudget().mode=0;render()',!b.mode?'sel':'')+btn('상세','currentBudget().mode=1;render()',b.mode?'sel':'')+(b.mode?btn('＋ 항목','item(-1,currentBudget().rows)'):''))+(b.mode?b.rows.map((r,i)=>line(btn(r[0],'item('+i+',currentBudget().rows)'),i,r[1])).join(''):line('지출 총액','total',b.total))+'</details>':'')+'<details><summary>월별 내역 보기</summary>'+(history||'<p>기록 없음</p>')+'</details>')
 }
-function files(){return '<h2>데이터 관리</h2>'+themePanel261()+syncPanel()+updatePanel()+sec('<h3>백업 및 복원</h3><p>메모·연간 월간 계획·연말정산·실잔액 및 월 고정비는 전체 JSON에 보존됩니다. Excel에는 자산 계획표, 실제 계좌, 입출금 및 생활비가 포함됩니다. 로컬 데이터는 현재 브라우저에 저장되며 GitHub 연동 시 클라우드에도 저장됩니다. 브라우저 데이터 삭제나 기기 변경 전에 JSON을 내려받으세요.</p>'+bar(btn('전체 JSON 백업','download(JSON.stringify(D),\'json\')','go')+(localStorage.getItem(key+'.pre265')?btn('이전 전 백업','migrationBackup265()'):'')+btn('JSON / Excel 불러오기','document.getElementById(\'file\').click()')))+sec('<h3>Excel · 실제 자산과 월별 생활비</h3><p>내보낸 양식을 사용하세요. 자산표 날짜는 YYYY-MM 또는 YYYY-MM-DD 텍스트, 금액은 만원입니다. 생활비는 원 단위입니다. 순자산 행은 자동 계산됩니다.</p>'+btn('Excel 다운로드','excel()'))+sec('<h3>이전 데이터</h3><p>기존 자산 계획과 실제 잔액은 독립 관리됩니다. 이전 첫 열이 실제 잔액인 경우에만 가져오세요. 첫 열이 실제 잔액이었다면 확인 후 가져올 수 있습니다.</p>'+btn('이전 첫 열 가져오기','assetLegacyImport()'))+'<p>MyFinance V2.6.10　·　로컬 및 GitHub 저장</p>'}
+function files(){return '<h2>데이터 관리</h2>'+themePanel261()+syncPanel()+updatePanel()+sec('<h3>백업 및 복원</h3><p>메모·연간 월간 계획·연말정산·실잔액 및 월 고정비는 전체 JSON에 보존됩니다. Excel에는 자산 계획표, 실제 계좌, 입출금 및 생활비가 포함됩니다. 로컬 데이터는 현재 브라우저에 저장되며 GitHub 연동 시 클라우드에도 저장됩니다. 브라우저 데이터 삭제나 기기 변경 전에 JSON을 내려받으세요.</p>'+bar(btn('전체 JSON 백업','download(JSON.stringify(D),\'json\')','go')+(localStorage.getItem(key+'.pre265')?btn('이전 전 백업','migrationBackup265()'):'')+btn('JSON / Excel 불러오기','document.getElementById(\'file\').click()')))+sec('<h3>Excel · 실제 자산과 월별 생활비</h3><p>내보낸 양식을 사용하세요. 자산표 날짜는 YYYY-MM 또는 YYYY-MM-DD 텍스트, 금액은 만원입니다. 생활비는 원 단위입니다. 순자산 행은 자동 계산됩니다.</p>'+btn('Excel 다운로드','excel()'))+sec('<h3>이전 데이터</h3><p>기존 자산 계획과 실제 잔액은 독립 관리됩니다. 이전 첫 열이 실제 잔액인 경우에만 가져오세요. 첫 열이 실제 잔액이었다면 확인 후 가져올 수 있습니다.</p>'+btn('이전 첫 열 가져오기','assetLegacyImport()'))+'<p>MyFinance V2.7.0　·　로컬 및 GitHub 저장</p>'}
 function download(data,ext){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download='MyFinance.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 async function excel(){let w=new ExcelJS.Workbook();for(let [name,rows] of [['자산 계획표',planMatrix26()],['실제 자산',assetMatrix()],['생활비',[['월','수입','예산','간편 총액','모드','상세 항목','금액'],...Object.entries(D.b).flatMap(([m,b])=>(b.rows.length?b.rows:[[]]).map(r=>[m,b.income,b.limit,b.total,b.mode?'상세':'간편',...r]))]],['일별 지출',[['날짜','내역','분류','금액','메모','구분'],...Object.values(D.b).flatMap(b=>daily(b).map(r=>[r.date,r.label,r.category,r.amount,r.memo,r.type==='income'?'수입':'지출']))]],['자산 입출금',flowMatrix()],['계좌 기초 잔액',openingMatrix26()],['생활비 분류',[['분류'],...livingCats().map(n=>[n])]],['생활비 연동 설정',budgetExtraMatrix26()],['계획 수식',[['행','월','수식'],...Object.entries(planQ().formulas262||{}).map(([k,v])=>[+k.split(':')[0],k.split(':')[1],v])]],['자산 분류 설정',[['이름','속성'],...accountGroups262().map(g=>[g.name,g.kind])]],['반복 설정',[['ID','제목','반복 규칙','개별 수정'],...(D.repeat262||[]).flatMap(r=>r.versions.map((v,i)=>[r.id,r.name,JSON.stringify(v),i===0?JSON.stringify(r.exceptions||{}):'']))]]]){let t=w.addWorksheet(name);t.addRows(rows);t.columns.forEach(c=>c.width=18);t.getRow(1).font={bold:true};t.views=[{state:'frozen',xSplit:1,ySplit:1}]}download(await w.xlsx.writeBuffer(),'xlsx')}
 function check(o){validate262(o);validateLatest26(o);validate26(o);if(o.livingCategories!==undefined)validLivingCats(o.livingCategories);if(o.assetFlows!==undefined)validateFlows(o.assetFlows);if(o.assetLog!==undefined)validateAssets(o.assetLog);if(o.book!==undefined)validateBook(o.book);let ok=x=>{if(!x)throw Error('파일 형식 또는 금액을 확인하세요.')},nums=a=>ok(Array.isArray(a)&&a.every(n=>n==null||Number.isFinite(n)))
@@ -258,6 +304,7 @@ if(/json$/i.test(f.name))o=JSON.parse(await f.text());else{let w=new ExcelJS.Wor
 if(o.myFinanceNotes===2)return importNotes(o);if(!o.book&&D.book)o.book=D.book;let only=!!o.balanceOnly;if(only){o={...D,cash:o.balanceOnly};msg='현재 잔액과 월 고정비만 교체할까요? 자산 계획과 생활비는 유지됩니다.'}else if(!o.cash&&D.cash)o.cash=D.cash;if(o.cash!=null)validateCash(o.cash);check(o);if(confirm(msg)){if(!stash(JSON.stringify(D)))return;D=o;planViewInit=false;page=only?4:1;col=0;render()}}catch(err){alert('불러오기 실패 · '+err.message)}}
 document.addEventListener('pointerdown',e=>{
 let a=document.activeElement
+if(a.closest('.xl'))return;
 if(a.tagName!=='INPUT'||a.value===a.defaultValue||!a.closest('main'))return
 let target=e.target.closest('button,input,select')
 if(!target||target===a)return
@@ -336,7 +383,7 @@ function save(){
  else paintCloud();
 }
 function queueSync(){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>syncCloud(),1200)}
-function editing(){const e=document.activeElement;return !!dragState||$('calcDlg').open||$('dlg').open||!!(e?.matches('input,textarea,select')&&e.closest('main')&&e.value!==e.defaultValue&&e.tagName!=='SELECT')}
+function editing(){const e=document.activeElement;return !!e?.closest('.xl')||!!dragState||$('calcDlg').open||$('dlg').open||!!(e?.matches('input,textarea,select')&&e.closest('main')&&e.value!==e.defaultValue&&e.tagName!=='SELECT')}
 function cloudButtons(){
  if(!cloud)return btn('GitHub 연결 설정','cloudSetup()','go');
  const disabled=cloudBusy?'disabled':'';
@@ -1001,19 +1048,14 @@ function memoTab26(g,op='add'){let a=memoData()[g],id=memoSelected[g],t=a.find(x
 function memoText26(g,id,j=-1){let a=memoList(g,id),r=a[j]||['','',''];modal(j<0?'메모 추가':'메모 수정',field('제목',r[0])+optional('요약',r[1])+area('메모',r[2]),([t,s,m])=>{if(!t.trim())throw Error('제목을 입력하세요.');let a=memoList(g,id,true);if(j<0)a.push([t,s,m]);else a[j]=[t,s,m]},j>=0?()=>memoDelete26(g,id,j):null)}
 function memoDelete26(g,id,j){if(confirm('메모를 삭제할까요?')){memoList(g,id,true).splice(j,1);render()}}
 function memoPage(g){let tabs=memoData()[g];if(!tabs.some(t=>t.id===memoSelected[g]))memoSelected[g]=tabs[0].id;let id=memoSelected[g],a=memoList(g,id),ts=memoTables(id),arg="'"+g+"','"+id+"'";return bar(btn('＋ 작성','memoText26('+arg+')','go')+btn('＋ 엑셀',"sheetAdd26('"+id+"')"))+'<div class=notes>'+a.map((r,j)=>'<section class="note-card memo26-card"'+sortAttr('memo26:'+g+':'+id,j)+'>'+bar('<h3><button class="bare memo-title" onclick="memoText26('+arg+','+j+')">'+esc(r[0])+'</button></h3>'+dragHandle('memo26:'+g+':'+id,j))+'<div class=memo-click onclick="memoText26('+arg+','+j+')">'+(r[1]?'<em>'+esc(r[1])+'</em>':'')+(r[2]?'<div class=prose>'+esc(r[2])+'</div>':'')+'</div></section>').join('')+ts.map((t,j)=>sheetCard26(id,t,j)).join('')+(!a.length&&!ts.length?sec('<small>등록된 메모 없음</small>'):'')+'</div>'}
-function sheetAdd26(id){modal('엑셀 표 추가',field('표 제목','')+field('행 수',5,'number')+field('열 수',4,'number'),([title,r,c])=>{r=Number(r);c=Number(c);if(!title.trim()||!Number.isInteger(r)||r<1||r>200||!Number.isInteger(c)||c<1||c>40)throw Error('행 1~200, 열 1~40');memoTables(id,true).push({title:title.trim(),cells:Array.from({length:r},()=>Array(c).fill(''))})})}
+
 function colName26(j){let x='';for(j++;j;j=Math.floor((j-1)/26))x=String.fromCharCode(65+(j-1)%26)+x;return x}
 function parseRef26(s){let m=/^([A-Z]+)([1-9]\d*)$/.exec(s);if(!m)throw Error();let c=0;for(let ch of m[1])c=c*26+ch.charCodeAt(0)-64;return [+m[2]-1,c-1]}
-function sheetValue26(t,r,c,seen=new Set){if(r<0||c<0||r>=t.cells.length||c>=t.cells[0].length)throw Error('#REF!');let v=t.cells[r][c],key=r+':'+c;if(!v.startsWith('=')){if(v.trim()==='')return 0;return Number.isFinite(Number(v))?Number(v):v}if(seen.has(key)||seen.size>100)throw Error('#순환');let next=new Set(seen);next.add(key);let ref=s=>{let [rr,cc]=parseRef26(s);return sheetValue26(t,rr,cc,next)},n=x=>{if(typeof x!=='number')throw Error('#값');return x},expr=v.slice(1).toUpperCase().replace(/\s/g,'');
- expr=expr.replace(/(SUM|AVERAGE|MIN|MAX)\(([A-Z]+[1-9]\d*):([A-Z]+[1-9]\d*)\)/g,(_,op,a,b)=>{let [r1,c1]=parseRef26(a),[r2,c2]=parseRef26(b);if(r2<r1||c2<c1||r2>=t.cells.length||c2>=t.cells[0].length)throw Error('#REF!');let values=[];for(let i=r1;i<=r2;i++)for(let j=c1;j<=c2;j++){let v=sheetValue26(t,i,j,next);if(typeof v==='number'&&t.cells[i][j]!=='' )values.push(v)}let sum=values.reduce((a,b)=>a+b,0);let result=op==='SUM'?sum:op==='AVERAGE'?(values.length?sum/values.length:0):op==='MIN'?(values.length?Math.min(...values):0):(values.length?Math.max(...values):0);return '('+result+')'}).replace(/[A-Z]+[1-9]\d*/g,s=>'('+n(ref(s))+')');return calculateExpression(expr)}
-function sheetDisplay26(t,r,c){let v=t.cells[r][c];if(!v.startsWith('='))return v;try{return fmt(sheetValue26(t,r,c))}catch(e){return e.message?.startsWith('#')?e.message:'#수식'}}
-function sheetCell26(id,j,r,c){let t=memoTables(id)[j];modal(colName26(c)+(r+1),optional('값 또는 수식',t.cells[r][c]),([v])=>{if(v.length>2000)throw Error('최대 2000자');t.cells[r][c]=v})}
-function sheetResize26(id,j,r,c){let t=memoTables(id)[j];if(r&&t.cells.length<200)t.cells.push(Array(t.cells[0].length).fill(''));if(c&&t.cells[0].length<40)t.cells.forEach(x=>x.push(''));render()}
+
 function sheetSettings26(id,j){let t=memoTables(id)[j];modal('표 편집',field('제목',t.title)+field('행 수',t.cells.length,'number')+field('열 수',t.cells[0].length,'number'),([title,r,c])=>{r=+r;c=+c;if(!title.trim()||!Number.isInteger(r)||!Number.isInteger(c)||r<1||r>200||c<1||c>40)throw Error('행 1~200, 열 1~40');if((r<t.cells.length||c<t.cells[0].length)&&!confirm('잘리는 셀의 값은 삭제됩니다. 계속할까요?'))return;t.title=title.trim();t.cells=Array.from({length:r},(_,i)=>Array.from({length:c},(_,k)=>t.cells[i]?.[k]??''));trimSheet261(t)},()=>sheetRemove26(id,j))}
 function sheetRemove26(id,j){if(confirm('표를 삭제할까요?')){memoTables(id,true).splice(j,1);render()}}
-function sheetPaste26(id,j){let t=memoTables(id)[j];modal('Excel 표 붙여넣기',area('복사한 셀을 붙여넣으세요',''),([raw])=>{let rows=raw.replace(/\r/g,'').split('\n');if(rows.at(-1)==='')rows.pop();let a=rows.map(r=>r.split('\t')),c=Math.max(...a.map(r=>r.length));if(!a.length||a.length>200||c>40||a.some(r=>r.some(x=>x.length>2000)))throw Error('최대 200행 × 40열');if(!confirm('현재 표를 붙여넣은 내용으로 교체할까요?'))return;t.cells=a.map(r=>Array.from({length:c},(_,i)=>r[i]??''))})}
-async function sheetCopy26(id,j){let t=memoTables(id)[j],s=t.cells.map((r,i)=>r.map((_,c)=>sheetDisplay26(t,i,c)).join('\t')).join('\n');try{await navigator.clipboard.writeText(s);alert('복사했습니다.')}catch{prompt('표 복사',s)}}
-async function sheetExport26(id,j){let t=memoTables(id)[j],w=new ExcelJS.Workbook(),sh=w.addWorksheet('메모 표');for(let [r,rr] of t.cells.entries())for(let [c,v] of rr.entries()){let cell=sh.getCell(r+1,c+1),f=t.styles?.[r+':'+c]||{};if(f.bold)cell.font={bold:true};if(['left','center','right'].includes(f.align))cell.alignment={horizontal:f.align};let bg=['','E1EEE8','FCE6C3','DCE9F8','F7DCE3'][f.bg];if(bg)cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+bg}};if(f.format==='percent')cell.numFmt='0.00%';if(f.format==='number')cell.numFmt='#,##0.##';if(t.widths?.[c])sh.getColumn(c+1).width=Math.max(8,Number(t.widths[c])/7);if(v.startsWith('=')){try{let n=sheetValue26(t,r,c);cell.value={formula:v.slice(1),result:n}}catch{cell.value=v}}else cell.value=v.trim()!==''&&Number.isFinite(Number(v))?Number(v):v}download(await w.xlsx.writeBuffer(),'xlsx')}
+
+async function sheetExport26(id,j){let t=memoTables(id)[j],w=new ExcelJS.Workbook(),sh=w.addWorksheet('메모 표');for(let [r,rr] of t.cells.entries())for(let [c,v] of rr.entries()){let cell=sh.getCell(r+1,c+1),f=t.styles?.[r+':'+c]||{};if(f.bold)cell.font={bold:true};if(['left','center','right'].includes(f.align))cell.alignment={horizontal:f.align};let bg=['','E1EEE8','FCE6C3','DCE9F8','F7DCE3'][f.bg];if(bg)cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+bg}};if(f.format==='percent')cell.numFmt='0.00%';if(f.format==='number')cell.numFmt='#,##0.##';if(t.widths?.[c])sh.getColumn(c+1).width=Math.max(8,Number(t.widths[c])/7);if(v.startsWith('=')){try{let n=sheetValue26(t,r,c);cell.value={formula:v.slice(1),result:n}}catch{cell.value={formula:v.slice(1)}}}else if(v!==''){cell.value=xlScalar(v);if(typeof cell.value==='number'&&v.endsWith('%'))cell.numFmt='0.00%'} }download(await w.xlsx.writeBuffer(),'xlsx')}
 // 2026 income tax (KRW throughout); statutory rates embedded, no online recommendations.
 const taxSimDefaults={pay:0,bonus:0,ps:0,exempt:0,credit:0,debit:0,cash:0,market:0,transit:0,culture:0,child:0,persons:1,pension:0,insurance:0,other:0,otherCredit:0,paid:0,paidLocal:0};
 function taxSimData(){return {...taxSimDefaults,...D.taxSim26}}
@@ -1076,28 +1118,327 @@ let min=Math.min(...vs),max=Math.max(...vs);if(min===max){min-=1;max+=1}let x0=w
 ctx.textAlign='center';for(let i=0;i<rows.length;i+=Math.max(1,Math.ceil(rows.length/(w<500?5:10))))ctx.fillText(rows[i][0],x(i),h-7);
 for(let k=1;k<=2;k++){ctx.strokeStyle=ctx.fillStyle=colors[k-1];ctx.lineWidth=2;ctx.beginPath();let prev=false;rows.forEach((r,i)=>{let v=r[k];if(!Number.isFinite(v)){prev=false;return}if(prev)ctx.lineTo(x(i),y(v));else ctx.moveTo(x(i),y(v));prev=true});ctx.stroke();rows.forEach((r,i)=>{if(Number.isFinite(r[k])){ctx.beginPath();ctx.arc(x(i),y(r[k]),2.5,0,Math.PI*2);ctx.fill()}})}}
 window.addEventListener('resize',()=>{if(page===0)drawGraph261()});
-const sheetSelections261=new WeakMap(),sheetRanges261=new WeakMap();let sheetFocus261=null;
-function sheetSel261(t){let s=sheetSelections261.get(t)||[0,0];return [Math.min(s[0],t.cells.length-1),Math.min(s[1],t.cells[0].length-1)]}
+
 function trimSheet261(t){if(t.styles)for(let k of Object.keys(t.styles)){let [r,c]=k.split(':').map(Number);if(r>=t.cells.length||c>=t.cells[0].length)delete t.styles[k]}if(t.widths)t.widths.length=Math.min(t.widths.length,t.cells[0].length)}
 function cellStyle261(t,r,c){let f=t.styles?.[r+':'+c]||{},bg=['','#e1eee8','#fce6c3','#dce9f8','#f7dce3'][f.bg]||'';return (f.bold?'font-weight:750;':'')+(['left','center','right'].includes(f.align)?'text-align:'+f.align+';':'')+(bg?'background:'+bg+';color:#203044;':'')}
-function display261(t,r,c){let v=sheetDisplay26(t,r,c),f=t.styles?.[r+':'+c];if(f?.format&&v!==''&&Number.isFinite(Number(String(v).replaceAll(',','')))){let n=Number(String(v).replaceAll(',',''));return f.format==='percent'?(n*100).toLocaleString('ko-KR',{maximumFractionDigits:2})+'%':f.format==='number'?n.toLocaleString('ko-KR',{maximumFractionDigits:2}):v}return v}
-function sheetCard26(id,t,j){let arg="'"+id+"',"+j,[r,c]=sheetSel261(t),f=t.styles?.[r+':'+c]||{},sid='sheet261-'+id+'-'+j,wide=t.widths||[];return '<section class="memo26-card sheet-card261" id="'+sid+'" tabindex="0" onpaste="sheetPasteEvent261(event,'+arg+')" onkeydown="sheetKey261(event,'+arg+')">'+bar('<h3><button class="bare" onclick="sheetSettings26('+arg+')">'+esc(t.title)+'</button></h3>'+btn('⛶','sheetFull261('+arg+')','plain-icon'))+'<div class=sheet-tools261>'+btn('B','sheetFormat261('+arg+',\'bold\')',f.bold?'sel':'')+'<select aria-label="셀 정렬" onchange="sheetFormat261('+arg+',\'align\',this.value)">'+['','left','center','right'].map((v,i)=>'<option value="'+v+'" '+((f.align||'')===v?'selected':'')+'>'+['정렬','왼쪽','가운데','오른쪽'][i]+'</option>').join('')+'</select><select aria-label="셀 배경" onchange="sheetFormat261('+arg+',\'bg\',+this.value)">'+['없음','녹색','노랑','파랑','분홍'].map((v,i)=>'<option value="'+i+'" '+((f.bg||0)===i?'selected':'')+'>'+v+'</option>').join('')+'</select><select aria-label="숫자 서식" onchange="sheetFormat261('+arg+',\'format\',this.value)">'+['','number','percent'].map((v,i)=>'<option value="'+v+'" '+((f.format||'')===v?'selected':'')+'>'+['일반','숫자','%'][i]+'</option>').join('')+'</select>'+btn('＋행','sheetResize26('+arg+',1,0)')+btn('＋열','sheetResize26('+arg+',0,1)')+btn('행·열 −','sheetRemoveAxis261('+arg+')')+btn('너비','sheetWidth261('+arg+')')+'</div><div class=sheet-formula261><span>'+colName26(c)+(r+1)+'</span><em>fx</em><input aria-label="셀 값 또는 수식" value="'+esc(t.cells[r][c])+'" onchange="sheetCommit261('+arg+',this.value)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();this.blur();}"></div><div class=sheet-wrap><table class=sheet26><thead><tr><th></th>'+t.cells[0].map((_,k)=>'<th style="width:'+Math.max(65,Math.min(260,Number(wide[k])||112))+'px;min-width:'+Math.max(65,Math.min(260,Number(wide[k])||112))+'px;max-width:'+Math.max(65,Math.min(260,Number(wide[k])||112))+'px">'+colName26(k)+'</th>').join('')+'</tr></thead><tbody>'+t.cells.map((row,i)=>'<tr><th>'+(i+1)+'</th>'+row.map((v,k)=>'<td style="width:'+Math.max(65,Math.min(260,Number(wide[k])||112))+'px;min-width:'+Math.max(65,Math.min(260,Number(wide[k])||112))+'px;max-width:'+Math.max(65,Math.min(260,Number(wide[k])||112))+'px"><button class="sheet-cell261 '+(i===r&&k===c?'cell-selected':sheetInRange261(t,i,k)?'range-selected':'')+'" data-r="'+i+'" data-c="'+k+'" style="'+cellStyle261(t,i,k)+'" title="'+esc(v)+'" onclick="sheetSelect261('+arg+','+i+','+k+',event.shiftKey)" ondblclick="sheetCell26('+arg+','+i+','+k+')">'+esc(display261(t,i,k)||'　')+'</button></td>').join('')+'</tr>').join('')+'</tbody></table></div><div class=sheet-actions>'+btn('선택 셀 편집','sheetCell26('+arg+','+r+','+c+')')+btn('붙여넣기','sheetPasteAt261('+arg+')')+btn('범위 복사','sheetCopyRange261('+arg+')')+btn('범위 지정','sheetRangePrompt261('+arg+')')+btn('Excel 저장','sheetExport26('+arg+')')+'</div></section>'}
-function sheetRefresh261(id,j,focus=false){let t=memoTables(id)[j],el=$('sheet261-'+id+'-'+j);if(!el){render();return}let wrap=el.querySelector('.sheet-wrap'),x=wrap.scrollLeft,y=wrap.scrollTop,full=el.classList.contains('sheet-full261');el.outerHTML=sheetCard26(id,t,j);let next=$('sheet261-'+id+'-'+j);next.classList.toggle('sheet-full261',full);next.querySelector('.sheet-wrap').scrollTo(x,y);if(focus){next.querySelector('.cell-selected')?.focus({preventScroll:true})}hardenInputs(next);save()}
-function sheetSelect261(id,j,r,c,extend=false){let t=memoTables(id)[j];if(extend)sheetRanges261.set(t,[...(sheetRanges261.get(t)?.slice(0,2)||sheetSel261(t)),r,c]);else sheetRanges261.delete(t);sheetSelections261.set(t,[r,c]);sheetRefresh261(id,j,true)}
-function sheetCommit261(id,j,val){let t=memoTables(id)[j],[r,c]=sheetSel261(t);if(val.length>2000)return alert('최대 2000자');t.cells[r][c]=val;sheetRefresh261(id,j)}
-function sheetFormat261(id,j,k,v){let t=memoTables(id)[j],[r,c]=sheetSel261(t),f=(t.styles??={})[r+':'+c]??={};f[k]=k==='bold'?!f.bold:v;sheetRefresh261(id,j)}
-function sheetKey261(e,id,j){if(e.target.matches('input,select,textarea'))return;let t=memoTables(id)[j],[r,c]=sheetSel261(t),dirs={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};if(dirs[e.key]){e.preventDefault();let [dr,dc]=dirs[e.key];sheetSelect261(id,j,Math.max(0,Math.min(t.cells.length-1,r+dr)),Math.max(0,Math.min(t.cells[0].length-1,c+dc)),e.shiftKey)}else if(e.key==='Enter'||e.key==='F2'){e.preventDefault();sheetCell26(id,j,r,c)}else if(e.key==='Escape')$('sheet261-'+id+'-'+j)?.classList.remove('sheet-full261');else if(e.key==='Delete'){e.preventDefault();sheetCommit261(id,j,'')}else if((e.ctrlKey||e.metaKey)&&e.key==='c'){e.preventDefault();sheetCopyRange261(id,j)}}
-function sheetFull261(id,j){$('sheet261-'+id+'-'+j)?.classList.toggle('sheet-full261')}
-function sheetPasteEvent261(e,id,j){if(e.target.matches('input,textarea'))return;let data=e.clipboardData?.getData('text/plain');if(data!=null){e.preventDefault();try{pasteSheet261(id,j,data);sheetRefresh261(id,j)}catch(err){alert(err.message)}}}
-function pasteSheet261(id,j,raw){let t=memoTables(id)[j],[r,c]=sheetSel261(t),a=raw.replace(/\r/g,'').split('\n');if(a.at(-1)===''&&a.length>1)a.pop();a=a.map(x=>x.split('\t'));let nr=r+a.length,nc=c+Math.max(...a.map(x=>x.length));if(nr>200||nc>40||a.some(x=>x.some(v=>v.length>2000)))throw Error('최대 200행 × 40열');let width=Math.max(nc,t.cells[0].length);while(t.cells.length<nr)t.cells.push(Array(width).fill(''));for(let row of t.cells)while(row.length<width)row.push('');a.forEach((row,i)=>row.forEach((v,k)=>t.cells[r+i][c+k]=v))}
-function sheetPasteAt261(id,j){modal('선택 셀부터 붙여넣기',area('Excel에서 복사한 내용',''),([raw])=>pasteSheet261(id,j,raw))}
-function sheetWidth261(id,j){let t=memoTables(id)[j],[r,c]=sheetSel261(t);modal(colName26(c)+'열 너비',field('너비 (px)',t.widths?.[c]||112,'number'),([v])=>{if(+v<65||+v>260)throw Error('65~260px');(t.widths??=[])[c]=+v})}
-function sheetRemoveAxis261(id,j){let t=memoTables(id)[j];modal('행·열 삭제',pick('삭제 범위',['마지막 행','마지막 열']),([v])=>{if(!confirm('마지막 행 또는 열의 데이터가 삭제됩니다.'))return;if(v==='0'&&t.cells.length>1)t.cells.pop();if(v==='1'&&t.cells[0].length>1)t.cells.forEach(r=>r.pop());trimSheet261(t)})}
+function sheetCard26(id,t,j){return '<section class="xl" data-tab="'+id+'" data-idx="'+j+'"></section>'}
+function sheetAdd26(id){
+ const a=memoTables(id,true);a.push({title:'표 '+(a.length+1),cells:Array.from({length:12},()=>Array(8).fill(''))})
+ render();const el=document.querySelector('.xl:last-child');el.scrollIntoView({block:'center'});el.grid.focus()
+}
+const xlAddr=(r,c)=>colName26(c)+(r+1),xlFail=m=>{throw Error(m)},xlRect=([a,b],[c,d])=>[Math.min(a,c),Math.min(b,d),Math.max(a,c),Math.max(b,d)]
+function xlScalar(v){
+ let s=v.trim()
+ if(/^[-+]?(?:\d{1,3}(?:,\d{3})+|\d+\.?\d*|\.\d+)(?:\.\d+)?%?$/.test(s)){
+ let n=Number(s.replace(/[,％%]/g,''));if(Number.isFinite(n))return s.endsWith('%')?n/100:n}
+ return v.startsWith("'")?v.slice(1):v
+}
+function xlShift(s,dr,dc,axis,pos,del){
+ if(!s.startsWith('='))return s
+ return s.replace(/"(?:[^"]|"")*"|(\$?)([A-Z]+)(\$?)([1-9]\d*)/gi,(v,x,col,y,row)=>{
+ if(!col)return v
+ let p=parseRef26(col.toUpperCase()+row)
+ if(axis!=null){if(del&&p[axis]===pos)return '#REF!';if(p[axis]>=pos)p[axis]+=del?-1:1}
+ else{if(!x)p[1]+=dc;if(!y)p[0]+=dr}
+ return p[0]<0||p[1]<0||p[1]>16383?'#REF!':x+colName26(p[1])+y+(p[0]+1)})
+}
+function sheetValue26(t,r,c,cache=new Map()){
+ let key=r+':'+c,s=t.cells[r]?.[c]
+ if(s===undefined)xlFail('#REF!')
+ if(!s.startsWith('='))return xlScalar(s)
+ if(cache.has(key)){let n=cache.get(key);if(n instanceof Error)throw n;return n}
+ cache.set(key,Error('#순환'))
+ try{
+ let tokens=s.slice(1).match(/"(?:[^"]|"")*"|#REF!|\$?[a-z]+\$?\d+|[a-z]+|\d+(?:\.\d*)?|\.\d+|<>|<=|>=|\S/gi)||[],i=0
+ let get=(r,c)=>sheetValue26(t,r,c,cache),need=x=>{if(tokens[i++]!==x)xlFail('#수식!')},ref=x=>parseRef26(x.toUpperCase().replaceAll('$','')),num=x=>typeof x==='number'?x:x===''?0:xlFail('#VALUE!')
+ function expr(min=0){
+ let a=tokens[i++]||'',v
+ if(a==='('){v=expr();need(')')}
+ else if(a==='-'||a==='+')v=(a==='-'?-1:1)*num(expr(6))
+ else if(a.startsWith('"'))v=a.slice(1,-1).replaceAll('""','"')
+ else if(/^[\d.]/.test(a))v=Number(a)
+ else if(a==='#REF!')xlFail(a)
+ else if(/\d$/.test(a)){
+ let p=ref(a);if(tokens[i]===':'){i++;let [l,m,h,k]=xlRect(p,ref(tokens[i++]));if(h>=t.cells.length||k>=t.cells[0].length)xlFail('#REF!');v=[];for(let j=l;j<=h;j++)for(let q=m;q<=k;q++)v.push(get(j,q))}
+ else v=get(...p)
+ }else{
+ need('(');let args=[]
+ while(tokens[i]!==')'){args.push(expr());if(tokens[i]!==',')break;i++}need(')')
+ let ns=args.flat().filter(x=>typeof x==='number'),sum=ns.reduce((a,b)=>a+b,0),[x,y,z]=args
+ switch(a.toUpperCase()){
+ case 'SUM':v=sum;break
+ case 'COUNT':v=ns.length;break
+ case 'COUNTA':v=args.flat().filter(x=>x!=='').length;break
+ case 'AVERAGE':v=sum/ns.length;break
+ case 'MIN':v=ns.length?Math.min(...ns):0;break
+ case 'MAX':v=ns.length?Math.max(...ns):0;break
+ case 'ABS':v=Math.abs(num(x));break
+ case 'ROUND':{let q=10**num(y??0);v=Math.sign(x)*Math.round(Math.abs(num(x))*q)/q;break}
+ case 'IF':v=x?y:(z??0);break
+ default:xlFail('#NAME?')
+ }}
+ while(i<tokens.length){
+ let op=tokens[i],level=({'=':1,'<>':1,'>':1,'<':1,'>=':1,'<=':1,'&':2,'+':3,'-':3,'*':4,'/':4,'^':5,'%':7})[op]
+ if(!level||level<min)break;i++
+ if(op==='%'){v=num(v)/100;continue}
+ let b=expr(level+1)
+ if(level===1)v=Number(({'=':v===b,'<>':v!==b,'>':v>b,'<':v<b,'>=':v>=b,'<=':v<=b})[op])
+ else if(op==='&')v=String(v)+b
+ else{let x=num(v),y=num(b);if(op==='/'&&!y)xlFail('#DIV/0!');v=op==='+'?x+y:op==='-'?x-y:op==='*'?x*y:op==='/'?x/y:x**y}
+ }
+ return v}
+ let v=expr();if(i!==tokens.length||Array.isArray(v)||typeof v==='number'&&!isFinite(v))xlFail('#수식!')
+ cache.set(key,v);return v
+ }catch(e){if(!e.message.startsWith('#'))e=Error('#수식!');cache.set(key,e);throw e}
+}
+function xlTSV(s){
+ let rows=[['']],quote=false
+ for(let i=0;i<s.length;i++){let a=rows.at(-1),x=s[i]
+ if(x==='"'&&quote&&s[i+1]==='"'){a[a.length-1]+='"';i++}
+ else if(x==='"'&&(quote||a.at(-1)===''))quote=!quote
+ else if(!quote&&x==='\t')a.push('')
+ else if(!quote&&x==='\n'){if(i+1<s.length)rows.push([''])}
+ else a[a.length-1]+=x}
+ return rows
+}
+let xlClip=null
+class MemoGrid{
+ constructor(el){
+ this.el=el;el.grid=this;this.id=el.dataset.tab;this.j=+el.dataset.idx;this.t=memoTables(this.id)[this.j];this.a=this.b=[0,0];this.undo=[];this.redo=[]
+ const btn=(k,v,h=v)=>'<button type=button data-op="'+k+'" title="'+h+'" aria-label="'+h+'">'+v+'</button>',menu=(k,ls)=>'<select aria-label="'+ls[0]+'" data-menu="'+k+'">'+ls.map(s=>'<option>'+s+'</option>').join('')+'</select>'
+ el.innerHTML='<div class="xr">'+btn('title',esc(this.t.title),'표 제목 및 크기 변경')+btn('xlsx','↓ XLSX')+btn('full','⛶ 확대')+'</div>'+
+ '<div class="xr tools">'+btn('undo','↶','실행 취소')+btn('redo','↷','다시 실행')+'<i></i>'+btn('range','범위')+btn('copy','복사')+btn('paste','붙여넣기')+btn('sum','Σ 합계')+btn('clear','지우기')+'<i></i>'+btn('bold','<b>B</b>','굵게')+menu('format',['일반','숫자','백분율'])+menu('align',['정렬','왼쪽','가운데','오른쪽'])+menu('bg',['채우기','민트','살구','하늘','분홍','없음'])+menu('axis',['행·열','위에 행 삽입','왼쪽 열 삽입','행 삭제','열 삭제','열 너비 맞춤'])+btn('down','아래로 채우기')+btn('right','오른쪽 채우기')+'</div>'+
+ '<div class="xr fx"><b></b><i>fx</i><textarea rows="1" aria-label="값 또는 수식" placeholder="값 또는 수식"></textarea>'+btn('cancel','×','입력 취소')+btn('apply','✓','입력 완료')+'</div>'+
+ '<div class="viewport" tabindex="0"><table></table><div class="box"><span title="자동 채우기"></span></div><textarea class="pen" aria-label="셀 편집" rows="1" maxlength="2000"></textarea></div><div class="xr foot">'+btn('row','＋ 행')+btn('col','＋ 열')+'<output></output></div>'
+ let q=s=>el.querySelector(s)
+ this.bt=k=>q('[data-op="'+k+'"]');this.bt('title').className='xt';this.bt('apply').className='primary'
+ this.v=q('.viewport');this.box=q('.box');this.pen=q('.pen');this.fx=q('.fx textarea');this.table=q('table');this.out=q('output')
+ this.fx.maxLength=2000;this.fx.placeholder='값 또는 수식 입력'
+ this.paint()
+ this.observer=new ResizeObserver(()=>{if(el.isConnected)this.mark();else this.observer.disconnect()});this.observer.observe(this.table)
+ el.onkeydown=e=>this.key(e)
+ el.onpointerdown=e=>{if(e.target.closest('button'))e.preventDefault()}
+ el.onclick=e=>{let k=e.target.closest('button')?.dataset.op;if(k)this.action(k)}
+ el.onchange=e=>{let k=e.target.dataset.menu;if(!k)return;this.commit();let i=e.target.selectedIndex
+ if(k==='axis'){if(i===5)this.fit(this.a[1]);else if(i)this.axis((i-1)%2,i>2)}
+ else this.format(k,k==='format'?['','number','percent'][i]:k==='align'?['','left','center','right'][i]:i%5)
+ e.target.selectedIndex=0;this.mark();this.focus()}
+ this.v.onpointerdown=e=>this.point(e)
+ this.v.oncontextmenu=e=>{if(e.target.closest('td,th'))e.preventDefault()}
+ this.v.ondblclick=e=>{if(e.target.closest('td'))this.edit();if(e.target.matches('em'))this.fit(e.target.parentElement.cellIndex-1)}
+ this.fx.onfocus=()=>{this.ed=this.fx;this.pen.classList.remove('live')}
+ for(let f of [this.fx,this.pen])f.oninput=()=>{this.ed=f;if(f===this.pen){this.pen.classList.add('live');this.fx.value=f.value}}
+ el.addEventListener('focusout',e=>{if(!el.contains(e.relatedTarget)&&this.ed)this.commit()})
+ el.onpaste=e=>{if(!this.ed){e.preventDefault();this.paste(e.clipboardData.getData('text/plain'))}}
+ el.oncopy=e=>{if(!this.ed){e.preventDefault();e.clipboardData.setData('text/plain',this.copy())}}
+ el.oncut=e=>{if(!this.ed){el.oncopy(e);this.action('clear')}}
+ }
+ get R(){return this.t.cells.length}
+ get C(){return this.t.cells[0].length}
+ get rect(){return xlRect(this.a,this.b)}
+ each(fn,rect=this.rect){let [a,b,c,d]=rect;for(let r=a;r<=c;r++)for(let k=b;k<=d;k++)fn(r,k)}
+ cell(r,c){return this.table.rows[r+1].cells[c+1]}
+ paint(){
+ let t=this.t,ws=t.cells[0].map((_,c)=>Math.min(480,Math.max(55,+t.widths?.[c]||108)))
+ this.table.style.width=(ws.reduce((a,b)=>a+b,39))+'px';this.cache=new Map
+ this.table.innerHTML='<colgroup><col style="width:39px">'+ws.map(w=>'<col style="width:'+w+'px">').join('')+'</colgroup><thead><tr><th>◢</th>'+ws.map((_,i)=>'<th>'+colName26(i)+'<em></em></th>').join('')+'</tr></thead><tbody>'+t.cells.map((row,r)=>'<tr><th>'+(r+1)+'</th>'+row.map((v,c)=>{
+ let s=v,k='',f=t.styles?.[r+':'+c]||{}
+ try{let n=sheetValue26(t,r,c,this.cache);s=n;if(typeof n==='number'){k='num';s=f.format==='percent'||v.endsWith('%')&&!v.startsWith('=')?fmt(n*100)+'%':f.format==='number'?fmt(n):v.startsWith('=')?String(+n.toPrecision(12)):v}}
+ catch(e){s=e.message;k='err'}
+ return '<td class="'+k+'" style="'+cellStyle261(t,r,c)+'">'+esc(s)+'</td>'}).join('')+'</tr>').join('')+'</tbody>'
+ this.mark()
+ }
+ mark(){
+ let [r,c]=this.a,[a,b,h,k]=this.rect,t=this.t,p=this.cell(a,b),q=this.cell(h,k),z=this.cell(r,c)
+ const pos=(el,x,y)=>Object.assign(el.style,{left:x.offsetLeft+'px',top:x.offsetTop+'px',width:y.offsetLeft+y.offsetWidth-x.offsetLeft+'px',height:y.offsetTop+y.offsetHeight-x.offsetTop+'px'})
+ pos(this.box,p,q);pos(this.pen,z,z)
+ this.table.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'))
+ for(let j=a;j<=h;j++)this.table.rows[j+1].cells[0].classList.add('lit')
+ for(let j=b;j<=k;j++)this.table.rows[0].cells[j+1].classList.add('lit')
+ this.el.querySelector('.fx b').textContent=xlAddr(a,b)+(a===h&&b===k?'':':'+xlAddr(h,k))
+ if(!this.ed){this.pen.value='';this.fx.value=t.cells[r][c]}
+ let f=t.styles?.[r+':'+c]||{}
+ this.bt('bold').classList.toggle('lit',!!f.bold);this.el.querySelector('[data-menu=format]').selectedIndex=Math.max(0,['','number','percent'].indexOf(f.format))
+ this.bt('undo').disabled=!this.undo.length;this.bt('redo').disabled=!this.redo.length
+ let count=0,sum=0,n=0;this.each((i,j)=>{if(t.cells[i][j]!=='')count++;try{let v=sheetValue26(t,i,j,this.cache);if(typeof v==='number'){sum+=v;n++}}catch{}})
+ this.out.textContent=a===h&&b===k?this.R+'행 × '+this.C+'열':'개수 '+count+(n?'　평균 '+fmt(sum/n)+'　합계 '+fmt(sum):'')
+ }
+ focus(){(matchMedia('(pointer:coarse)').matches?this.v:this.pen).focus({preventScroll:true})}
+ edit(){this.pen.value=this.fx.value;this.pen.classList.add('live');this.ed=this.pen;this.pen.focus();this.pen.setSelectionRange(this.pen.value.length,this.pen.value.length)}
+ commit(cancel=false){
+ if(!this.ed)return
+ let v=this.ed.value,[r,c]=this.a;this.ed=null;this.pen.classList.remove('live')
+ if(!cancel&&v!==this.t.cells[r][c])this.change(()=>this.t.cells[r][c]=v)
+ else this.mark()
+ }
+ change(fn){
+ let old=JSON.stringify(this.t);fn()
+ if(this.t.cells.some(row=>row.some(v=>v.length>2000))){Object.assign(this.t,JSON.parse(old));alert('셀당 최대 2,000자입니다.');return}
+ this.undo.push(old);if(this.undo.length>40)this.undo.shift();this.redo=[];this.refresh()
+ }
+ refresh(){
+ for(let p of [this.a,this.b]){p[0]=Math.min(p[0],this.R-1);p[1]=Math.min(p[1],this.C-1)}
+ this.paint();save()
+ }
+ move(r,c,extend=false){
+ let p=[Math.max(0,Math.min(r,this.R-1)),Math.max(0,Math.min(c,this.C-1))]
+ if(!extend)this.a=p;this.b=p;this.mark()
+ let el=this.cell(...p),v=this.v
+ v.scrollLeft=Math.max(el.offsetLeft+el.offsetWidth-v.clientWidth,Math.min(v.scrollLeft,el.offsetLeft-39))
+ v.scrollTop=Math.max(el.offsetTop+el.offsetHeight-v.clientHeight,Math.min(v.scrollTop,el.offsetTop-28));this.focus()
+ }
+ grow(h,w){while(this.R<h)this.t.cells.push(Array(this.C).fill(''));for(let row of this.t.cells)while(row.length<w)row.push('')}
+ format(k,v){this.change(()=>this.each((r,c)=>{let f=(this.t.styles??={})[r+':'+c]??={};f[k]=v}))}
 
-function sheetInRange261(t,r,c){let q=sheetRanges261.get(t);return !!q&&r>=Math.min(q[0],q[2])&&r<=Math.max(q[0],q[2])&&c>=Math.min(q[1],q[3])&&c<=Math.max(q[1],q[3])}
-function sheetRangePrompt261(id,j){let t=memoTables(id)[j],[r,c]=sheetSel261(t),v=colName26(c)+(r+1);modal('복사 범위',field('시작 셀',v)+field('끝 셀',colName26(t.cells[0].length-1)+t.cells.length),([a,b])=>{let x=parseRef26(a.toUpperCase()),y=parseRef26(b.toUpperCase());if([...x,...y].some(n=>n<0)||Math.max(x[0],y[0])>=t.cells.length||Math.max(x[1],y[1])>=t.cells[0].length)throw Error('셀 범위를 확인하세요.');sheetRanges261.set(t,[...x,...y]);sheetSelections261.set(t,x)})}
-async function sheetCopyRange261(id,j){let t=memoTables(id)[j],s=sheetSel261(t),q=sheetRanges261.get(t)||[...s,...s],a=[];for(let r=Math.min(q[0],q[2]);r<=Math.max(q[0],q[2])&&r<t.cells.length;r++){let row=[];for(let c=Math.min(q[1],q[3]);c<=Math.max(q[1],q[3])&&c<t.cells[0].length;c++)row.push(sheetDisplay26(t,r,c));a.push(row.join('\t'))}let v=a.join('\n');try{await navigator.clipboard.writeText(v);alert('복사했습니다.')}catch{prompt('복사',v)}}
-
+ point(e){
+ let el=e.target.closest('td,th'),fill=e.target.matches('.box span')
+ if(!el&&!fill||e.button!==0)return
+ let p=el?[el.parentElement.rowIndex-1,el.cellIndex-1]:this.b
+ let [r,c]=p,touch=e.pointerType==='touch',startX=e.clientX,startY=e.clientY
+ const track=(move,end)=>{let clean=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',clean)},up=ev=>{clean();end?.(ev)};window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',clean)}
+ if(e.target.matches('em')){
+ e.preventDefault();this.commit();let w=el.offsetWidth,n=w,table=this.table,width=table.offsetWidth
+ track(ev=>{n=Math.round(Math.max(55,Math.min(480,w+ev.clientX-startX)));table.querySelectorAll('col')[c+1].style.width=n+'px';table.style.width=width+n-w+'px';this.mark()},()=>{if(n!==w)this.change(()=>(this.t.widths??=[])[c]=n)});return}
+ let at=ev=>{let x=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('td');return x&&this.table.contains(x)?[x.parentElement.rowIndex-1,x.cellIndex-1]:null}
+ if(fill){
+ e.preventDefault();this.commit();let prev=this.rect,dest
+ track(ev=>{let p=at(ev);if(!p)return;dest=p;this.a=prev.slice(0,2);this.b=[Math.max(prev[2],p[0]),Math.max(prev[3],p[1])];this.mark()},()=>{if(dest)this.fill(prev);this.focus()});return}
+ if(this.ed&&r>=0&&c>=0&&this.ed.value.startsWith('=')&&/[=+\-*/^(,:&<>]$/.test(this.ed.value.slice(0,this.ed.selectionStart))){
+ e.preventDefault();let f=this.ed,l=f.selectionStart,h=f.selectionEnd,v=f.value
+ let put=q=>{let ref=xlAddr(r,c)+(q?':'+xlAddr(...q):'');f.value=v.slice(0,l)+ref+v.slice(h);this.fx.value=f.value;f.setSelectionRange(l+ref.length,l+ref.length)}
+ put();track(ev=>{let q=at(ev);if(q)put(q)});return}
+ const choose=()=>{
+ this.commit()
+ if(r<0||c<0){this.a=[Math.max(r,0),Math.max(c,0)];this.b=[r<0?this.R-1:r,c<0?this.C-1:c];this.mark();this.focus();return}
+ if(touch&&!this.range&&this.a.join()==p.join()&&this.b.join()==p.join()&&this.last===p.join()){this.edit();return}
+ this.last=p.join();this.move(r,c,e.shiftKey||this.range)
+ if(this.range){this.range=false;this.bt('range').classList.remove('lit')}
+ }
+ if(touch){track(()=>{},ev=>{if(Math.hypot(ev.clientX-startX,ev.clientY-startY)<9)choose()});return}
+ e.preventDefault();choose()
+ if(r>=0&&c>=0)track(ev=>{let q=at(ev);if(q&&q.join()!=this.b.join())this.move(...q,true)})
+ }
+ block(rect=this.rect){
+ let [r,c,h,k]=rect,rows=[]
+ for(let i=r;i<=h;i++)rows.push(this.t.cells[i].slice(c,k+1).map((v,j)=>({v,f:{...this.t.styles?.[i+':'+(c+j)]}})))
+ return {r,c,rows}
+ }
+ stamp(block,r,c,shift){
+ let i=(r-block.r)%block.rows.length,j=(c-block.c)%block.rows[0].length
+ i=(i+block.rows.length)%block.rows.length;j=(j+block.rows[0].length)%block.rows[0].length
+ let {v,f}=block.rows[i][j]
+ this.t.cells[r][c]=shift?xlShift(v,r-block.r-i,c-block.c-j):v
+ if(f)(this.t.styles??={})[r+':'+c]={...f}
+ }
+ fill(rect){
+ let src=this.block(rect)
+ this.change(()=>this.each((r,c)=>{
+ if(r<=rect[2]&&c<=rect[3])return
+ this.stamp(src,r,c,true)
+ let vertical=rect[3]===rect[1]&&rect[2]===rect[0]+1,horizontal=rect[2]===rect[0]&&rect[3]===rect[1]+1
+ if(vertical||horizontal){
+ let [x,y]=src.rows.flat().map(o=>xlScalar(o.v))
+ if(typeof x==='number'&&typeof y==='number')this.t.cells[r][c]=String(+(x+(vertical?r-src.r:c-src.c)*(y-x)).toPrecision(14))
+ }
+ }))
+ }
+ copy(){
+ let src=this.block()
+ src.text=src.rows.map((row,i)=>row.map((o,j)=>{let v=this.cell(i+src.r,j+src.c).textContent;return /[\t\n"]/.test(v)?'"'+v.replaceAll('"','""')+'"':v}).join('\t')).join('\n')
+ xlClip=src;this.out.textContent='복사됨 · '+src.rows.length+'행 × '+src.rows[0].length+'열';return src.text
+ }
+ paste(raw){
+ raw=raw.replace(/\r\n?/g,'\n')
+ let [a,b,h,k]=this.rect,same=xlClip&&raw===xlClip.text,src=same?xlClip:{r:a,c:b,rows:xlTSV(raw).map(row=>row.map(v=>({v})))}
+ let H=src.rows.length,W=src.rows.reduce((m,row)=>Math.max(m,row.length),0)
+ if(H+a>200||W+b>40||src.rows.some(row=>row.some(o=>o.v.length>2000)))return alert('표의 한도는 200행, 40열, 셀당 2,000자입니다.')
+ for(let row of src.rows)while(row.length<W)row.push({v:''})
+ if((h-a+1)%H||(k-b+1)%W){h=a+H-1;k=b+W-1}
+ this.change(()=>{this.grow(h+1,k+1);this.a=[a,b];this.b=[h,k]
+ this.each((r,c)=>this.stamp(src,r,c,same))})
+ this.focus()
+ }
+ axis(axis,del,pos=this.rect[axis]){
+ let t=this.t,n=axis?this.C:this.R
+ if(del?n<=1:n>=(axis?40:200))return alert('표 크기 범위는 1~200행, 1~40열입니다.')
+ this.change(()=>{
+ let styles={}
+ for(let [key,f] of Object.entries(t.styles||{})){let p=key.split(':').map(Number);if(del&&p[axis]===pos)continue;if(p[axis]>=pos)p[axis]+=del?-1:1;styles[p.join(':')]=f}
+ t.styles=styles
+ if(axis){for(let row of t.cells)row.splice(pos,+del,...del?[]:['']);if(t.widths){while(t.widths.length<pos)t.widths.push(108);t.widths.splice(pos,+del,...del?[]:[108])}}
+ else t.cells.splice(pos,+del,...del?[]:[Array(this.C).fill('')])
+ if(pos<n)t.cells=t.cells.map(row=>row.map(s=>xlShift(s,0,0,axis,pos,del)))
+ })
+ }
+ fit(c){
+ let ctx=document.createElement('canvas').getContext('2d');ctx.font='14px sans-serif'
+ let w=Math.ceil(Math.max(60,...this.t.cells.map((_,r)=>ctx.measureText(this.cell(r,c).textContent).width+24)))
+ this.change(()=>(this.t.widths??=[])[c]=Math.min(w,480))
+ }
+ sum(){
+ let [a,b,h,k]=this.rect,t=this.t,r=h+1,c=b
+ if(a===h&&b===k&&!t.cells[a][b]){
+ r=a;h=a-1;while(a>0&&t.cells[a-1][b])a--
+ if(a>h){h=a;k=b-1;while(b>0&&t.cells[a][b-1])b--}
+ if(k<b){this.edit();this.pen.value=this.fx.value='=SUM(';return}
+ }
+ if(r>=200||t.cells[r]?.[c])return alert('합계를 넣을 빈 셀을 선택하세요.')
+ this.change(()=>{this.grow(r+1,c+1);t.cells[r][c]='=SUM('+xlAddr(a,b)+':'+xlAddr(h,k)+')'});this.move(r,c)
+ }
+ async action(k){
+ this.commit(k==='cancel');let [a,b,h,j]=this.rect
+ if(k==='apply'){this.move(...this.a);return}
+ if(k==='title')return sheetSettings26(this.id,this.j)
+ if(k==='xlsx')return sheetExport26(this.id,this.j)
+ if(k==='full'){this.bt(k).textContent=this.el.classList.toggle('full')?'↙ 축소':'⛶ 확대';this.mark()}
+ if(k==='range')this.last=null; if(k==='range')this.bt(k).classList.toggle('lit',this.range=!this.range)
+ if(k==='clear')this.change(()=>this.each((r,c)=>this.t.cells[r][c]=''))
+ if(k==='bold')this.format('bold',!this.t.styles?.[a+':'+b]?.bold)
+ if(k==='row')this.axis(0,false,this.R)
+ if(k==='col')this.axis(1,false,this.C)
+ if(k==='sum')return this.sum()
+ if(k==='down')this.fill([a,b,a,j])
+ if(k==='right')this.fill([a,b,h,b])
+ if(k==='undo'||k==='redo'){
+ let s=this[k].pop()
+ if(s){this[k==='undo'?'redo':'undo'].push(JSON.stringify(this.t));delete this.t.widths;delete this.t.styles;Object.assign(this.t,JSON.parse(s));this.refresh()}
+ }
+ if(k==='copy'){let s=this.copy();try{await navigator.clipboard.writeText(s)}catch{this.out.textContent='표 안에 복사됨'}}
+ if(k==='paste'){try{this.paste(await navigator.clipboard.readText())}catch{if(xlClip)this.paste(xlClip.text);else{let d=document.createElement('dialog');d.innerHTML='<textarea placeholder="여기에 붙여넣기"></textarea><button>취소</button>';document.body.append(d);d.onclose=()=>d.remove();d.querySelector('button').onclick=()=>d.close();d.onpaste=e=>{e.preventDefault();d.close();this.paste(e.clipboardData.getData('text/plain'))};d.showModal();d.firstChild.focus();return}}}
+ this.focus()
+ }
+ key(e){
+ if(e.isComposing||e.keyCode===229||e.target.matches('select,button'))return
+ let k=e.key,ctrl=e.ctrlKey||e.metaKey,[r,c]=e.shiftKey?this.b:this.a
+ if(k==='Escape'){e.preventDefault();if(this.ed)this.action('cancel');else if(this.el.classList.contains('full'))this.action('full');else this.move(...this.a);return}
+ if(k==='Enter'||k==='Tab'){
+ if(e.altKey&&this.ed)return
+ e.preventDefault();this.commit();let step=e.shiftKey?-1:1
+ if(k==='Enter')r+=step;else c+=step
+ if(r===this.R&&r<200)this.axis(0,false,r)
+ if(c===this.C&&c<40)this.axis(1,false,c)
+ return this.move(r,c)}
+ if(this.ed){
+ if(k==='F4'){
+ e.preventDefault();let f=this.ed,end=f.selectionStart,part=f.value.slice(0,end)
+ let str=part.replace(/(\$?)([A-Z]+)(\$?)([1-9]\d*)$/i,(_,x,c,y,r)=>(x&&!y?'':x&&y?'':'$')+c+(!x&&!y||x&&y?'$':'')+r)
+ f.value=str+f.value.slice(end);f.setSelectionRange(str.length,str.length);this.fx.value=f.value
+ }
+ return}
+ if(ctrl){
+ let op=({z:e.shiftKey?'redo':'undo',y:'redo',d:'down',r:'right',b:'bold',a:'all'})[k.toLowerCase()]
+ if(op){e.preventDefault();if(op==='all'){this.a=[0,0];this.move(this.R-1,this.C-1,true)}else this.action(op);return}
+ }
+ if(k==='Delete'||k==='Backspace'){e.preventDefault();return this.action('clear')}
+ if(k==='F2'){e.preventDefault();return this.edit()}
+ if(k.startsWith('Arrow')||k==='Home'||k==='End'){
+ e.preventDefault();let d=ctrl?200:1
+ if(k==='ArrowUp')r-=d;if(k==='ArrowDown')r+=d;if(k==='ArrowLeft')c-=d;if(k==='ArrowRight')c+=d
+ if(k==='Home')c=0;if(k==='End')c=this.C-1
+ return this.move(r,c,e.shiftKey)}
+ if(!ctrl&&k.length===1&&e.target===this.v)this.pen.focus({preventScroll:true})
+ }
+}
 
 let settingsTab262='data',showAllPlan262=false;const pendingPlan262=new WeakSet();
 let homePeriod262={start:todayMonth(),end:monthShift(todayMonth(),35)};try{let v=JSON.parse(localStorage.getItem(key+'.homeRange262'));if(v&&valid(v.start)&&valid(v.end)&&v.start.length===7&&v.end.length===7&&v.start<=v.end&&v.end<=monthShift(v.start,239))homePeriod262=v}catch{}
