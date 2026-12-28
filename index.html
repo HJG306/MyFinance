@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name="myfinance-version" content="2.8.0"><meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://api.github.com"><meta name="color-scheme" content="light"><meta name=viewport content="width=device-width, initial-scale=1"><title>MyFinance · V2.8.0</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name="myfinance-version" content="2.8.1"><meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://api.github.com"><meta name="color-scheme" content="light"><meta name=viewport content="width=device-width, initial-scale=1"><title>MyFinance · V2.8.1</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172942;font:14px/1.55 system-ui,sans-serif;letter-spacing:-.3px;font-variant-numeric:tabular-nums}header,section,article{background:white;border:1px solid #e3e9f1}main,nav{max-width:1390px;margin:auto;padding:20px 4%}nav,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav{padding-block:13px}strong{font-size:21px;letter-spacing:-1px;margin-right:22px}i{background:#126d61;color:white;border-radius:10px;padding:4px 9px;font-style:normal}small,p{color:#68798e}small{font-size:12px}button,select,input{border:1px solid #dce4ed;background:white;border-radius:8px;font:inherit;color:inherit;padding:7px 11px;max-width:100%;min-width:0}button,select{cursor:pointer;font-weight:600}button:hover,.sel{color:#087364;background:#e3f5ef}nav button{border:0}.go{background:#107768;color:white}.push{margin-left:auto}section,article{padding:20px;border-radius:16px;margin-top:14px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}article:first-child{background:#12384a;color:white;border:none}article:first-child small{color:#bcdbde}b{display:block;font-size:clamp(18px,2vw,27px);letter-spacing:-.8px;margin-top:5px}h2,h3{margin:0 auto 0 0}h2{font-size:22px}h3{font-size:16px}.red{color:#d14c52}.green{color:#008671}.scroll{overflow:auto;margin-top:14px;max-height:68vh}table{border-collapse:separate;border-spacing:0;width:100%;text-align:right;white-space:nowrap;font-size:13px}td,th{border-bottom:1px solid #edf1f6;padding:6px;background:white}th{background:#f5f8fc;color:#62748b;position:sticky;top:0;z-index:2}td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1}th:first-child{z-index:3}td input{width:85px;text-align:right;border:1px solid transparent;padding:4px;background:transparent}td input:hover,input:focus{background:#f4f8ff;outline:1px solid #8cb3db}td button,th button{padding:3px;border:none;background:none}.sum td{background:#e5f6f0;color:#006e5b;font-weight:bold}.base td{background:#f5f7fc;color:#68799a}svg{display:block;width:100%;min-width:600px}progress{width:100%;accent-color:#0c927b}dialog{border:none;border-radius:18px;width:400px;color:inherit;padding:24px}dialog::backdrop{background:#10263e66}label{display:block;margin:12px 0}label input,label select{display:block;width:100%}#state{margin-left:auto}.line{padding:10px 0;border-bottom:1px solid #edf1f6}.line input{text-align:right;width:120px}
 @media(max-width:740px){.grid{grid-template-columns:1fr 1fr;gap:8px}section,article{padding:12px;margin-top:9px}nav{gap:2px}nav button,button,select{padding:7px;font-size:13px}strong{width:100%;margin-bottom:7px}#state{position:absolute;right:5%;top:19px}main{padding:14px 3%}h2{font-size:18px}b{font-size:17px}article{overflow-wrap:anywhere}.line input{width:94px}}
@@ -210,7 +210,7 @@ body:has(.xl.full){overflow:hidden}
 .xl.compact .viewport .pen.live{font-size:16px!important}
 .xl.compact .viewport .box span{touch-action:none}
 .calc-wrap262 .calc-mini262:active,.amount-calc button:active{opacity:.7}
-</style><style>/* V2.8.0 compact controls */
+</style><style>/* V2.8.1 compact controls */
 .calc-wrap262,.amount-calc{position:relative;display:inline-flex;align-items:center;gap:0;min-width:0}
 .calc-wrap262 .calc-mini262,.amount-calc button,.plan26-row .calc-wrap262 .calc-mini262{position:absolute!important;right:1px;top:50%;transform:translateY(-50%);width:26px!important;min-width:26px!important;height:100%!important;min-height:0!important;max-height:100%;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;display:grid;place-items:center;color:inherit}
 .calc-wrap262 .calc-mini262 svg,.amount-calc button svg{width:15px!important;height:15px!important;max-width:15px!important;max-height:15px!important;display:block;margin:0}
@@ -241,7 +241,25 @@ body:has(.xl.full){overflow:hidden}
 .chevron280 svg,.xl .xr .chevron280 svg{display:block;width:16px!important;height:16px!important;max-width:16px!important;max-height:16px!important}
 .xl .xr:first-child .drag-handle{flex:0 0 auto;min-width:20px;width:20px;padding:2px!important}
 .xl .xr:first-child .pin280{font-size:10px;padding:2px!important;flex:0 0 auto}
-</style><header><nav><button id=brand onclick="navTo(0)" title="홈"><i>↗</i>MyFinance</button><button id="versionTag" onclick="versionClick()" title="업데이트 확인">V2.8.0</button><span id=tabs></span><small id=state></small><button id=calcIcon title="계산기" aria-label="계산기" onclick="openCalc()"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="1.5" width="13" height="17" rx="2"/><path d="M6 5h8M6 9h2m4 0h2m-8 3h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button id=gear title="설정 및 데이터" aria-label="설정 및 데이터" onclick="navTo(3)">⚙</button></nav></header><div id="subtabs" hidden></div><main id=app></main><dialog id=dlg></dialog><dialog id=calcDlg></dialog><input hidden type=file id=file accept=".xlsx,.json">
+</style><style id="patch281">
+/* Compact, theme-aware memo controls. The chart SVG's global min-width must not leak into icons. */
+html[data-theme=light]{--memo-icon281:#495e71;--memo-accent281:#167968;--chip-bg281:#fff;--chip-border281:#d6dee6;--chip-on281:#e0f2ed;--chip-fg281:#243746}
+html[data-theme=dark]{--memo-icon281:#c9d7e4;--memo-accent281:#8ed7c7;--chip-bg281:#202c37;--chip-border281:#536575;--chip-on281:#234b43;--chip-fg281:#e3edf5}
+.memo26-card .chevron280,.xl .xr .chevron280,.pin281,.xl .xr .pin281{color:var(--memo-icon281)!important;background:transparent!important;border:0!important;box-shadow:none!important;flex:0 0 24px!important;width:24px!important;min-width:24px!important;max-width:24px!important;display:inline-grid;place-items:center;padding:2px!important}
+.memo26-card .chevron280,.xl .xr .chevron280{margin-left:0!important}
+.chevron280 svg,.pin281 svg,.xl .xr .chevron280 svg,.xl .xr .pin281 svg{display:block!important;width:16px!important;height:16px!important;min-width:0!important;max-width:16px!important;stroke:currentColor!important}
+.pin281[aria-pressed=true],.xl .xr .pin281[aria-pressed=true]{color:var(--memo-accent281)!important}
+.drag-handle span i{background:var(--memo-icon281)!important;color:var(--memo-icon281)!important}
+.memo-all281{display:flex;gap:3px;flex-shrink:0}.memo-all281 button{font-size:11px;padding-inline:5px}
+.category-choice281{margin:8px 0}.category-label281{font-size:13px;font-weight:650;margin-bottom:5px}
+.category-grid281{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:5px}
+.category-chip281{position:relative;display:block;margin:0!important;min-width:0;cursor:pointer}
+.category-chip281 input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.category-chip281 span{display:grid;place-items:center;min-height:32px;padding:4px 5px;border:1px solid var(--chip-border281);border-radius:7px;background:var(--chip-bg281);color:var(--chip-fg281);text-align:center;font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+.category-chip281 input:checked+span{border-color:var(--memo-accent281);background:var(--chip-on281);color:var(--memo-accent281);font-weight:700}
+.category-chip281 input:focus-visible+span{outline:2px solid var(--memo-accent281);outline-offset:2px}
+@media(max-width:740px){.category-grid281{grid-template-columns:repeat(4,minmax(0,1fr))}.category-chip281 span{min-height:34px;font-size:11px}.memo-sheet280 .xr:first-child .drag-handle{width:19px;min-width:19px;flex:0 0 19px}.memo-all281 button{font-size:10px;padding-inline:4px}}
+</style><header><nav><button id=brand onclick="navTo(0)" title="홈"><i>↗</i>MyFinance</button><button id="versionTag" onclick="versionClick()" title="업데이트 확인">V2.8.1</button><span id=tabs></span><small id=state></small><button id=calcIcon title="계산기" aria-label="계산기" onclick="openCalc()"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="1.5" width="13" height="17" rx="2"/><path d="M6 5h8M6 9h2m4 0h2m-8 3h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button id=gear title="설정 및 데이터" aria-label="설정 및 데이터" onclick="navTo(3)">⚙</button></nav></header><div id="subtabs" hidden></div><main id=app></main><dialog id=dlg></dialog><dialog id=calcDlg></dialog><input hidden type=file id=file accept=".xlsx,.json">
 <script>
 /*
 The MIT License (MIT)
@@ -346,11 +364,11 @@ function dailyEdit(i=-1){
  let r=daily(budget())[i]||{date:selectedDay,label:'',amount:'',category:livingCats().includes('기타')?'기타':livingCats()[0],memo:'',type:'expense'};
  if(r.type==='income')return alert('이전 수입 기록은 JSON/Excel에 보관됩니다.');
  let cats=[...new Set([...livingCats(),r.category])];
- modal(i<0?'생활비 입력':'생활비 수정',field('날짜',r.date,'date')+pick('분류',cats,cats.indexOf(r.category))+amountCalcField(r.amount)+optional('내역',r.label)+optional('메모',r.memo),([d,c,a,l,m])=>{
+ modal(i<0?'생활비 입력':'생활비 수정',field('날짜',r.date,'date')+categoryChoices281(cats,cats.indexOf(r.category))+amountCalcField(r.amount)+optional('내역',r.label)+optional('메모',r.memo),([d,c,a,l,m])=>{
   let value=num(a);if(!valid(d)||d.length!==10||!Number.isSafeInteger(value)||value<=0)throw Error('날짜와 원 단위 양수 금액을 확인하세요.');
   if(Object.values(D.b).flatMap(b=>daily(b)).some(x=>x.id!==r.id&&x.date===d&&x.amount===value&&x.category===cats[+c]&&x.label===l.trim())&&!confirm('동일한 지출 내역이 있습니다. 계속 저장할까요?'))throw Error('저장 취소');let old=currentBudget(),entry={id:r.id||newId(),date:d,label:l.trim(),amount:value,category:cats[+c],memo:m,type:'expense'};
   if(i>=0)old.entries.splice(i,1);month=d.slice(0,7);selectedDay=d;calendarMonth=month;(currentBudget().entries??=[]).push(entry)
- },i>=0?()=>dailyDelete(i):null);quickDaily280(i,cats)
+ },i>=0?()=>dailyDelete(i):null)
 }
 function dailyDelete(i){if(confirm('이 지출을 삭제할까요?')){currentBudget().entries.splice(i,1);render()}}
 function living(b,s){
@@ -372,7 +390,7 @@ function living(b,s){
   sec('<h3>월별 기록</h3>'+categoryTotals(b)+(legacy?'<details><summary>이전 월 합계 · '+fmt(legacy)+'원</summary><small>달력 기록과 별도 합산</small>'+
  bar(btn('간편','currentBudget().mode=0;render()',!b.mode?'sel':'')+btn('상세','currentBudget().mode=1;render()',b.mode?'sel':'')+(b.mode?btn('＋ 항목','item(-1,currentBudget().rows)'):''))+(b.mode?b.rows.map((r,i)=>line(btn(r[0],'item('+i+',currentBudget().rows)'),i,r[1])).join(''):line('지출 총액','total',b.total))+'</details>':'')+'<details><summary>월별 내역 보기</summary>'+(history||'<p>기록 없음</p>')+'</details>')
 }
-function files(){return '<h2>데이터 관리</h2>'+themePanel261()+syncPanel()+updatePanel()+sec('<h3>백업 및 복원</h3><p>메모·연간 월간 계획·연말정산·실잔액 및 월 고정비는 전체 JSON에 보존됩니다. Excel에는 자산 계획표, 실제 계좌, 입출금 및 생활비가 포함됩니다. 로컬 데이터는 현재 브라우저에 저장되며 GitHub 연동 시 클라우드에도 저장됩니다. 브라우저 데이터 삭제나 기기 변경 전에 JSON을 내려받으세요.</p>'+bar(btn('전체 JSON 백업','download(JSON.stringify(D),\'json\')','go')+(localStorage.getItem(key+'.pre265')?btn('이전 전 백업','migrationBackup265()'):'')+btn('JSON / Excel 불러오기','document.getElementById(\'file\').click()')))+sec('<h3>Excel · 실제 자산과 월별 생활비</h3><p>내보낸 양식을 사용하세요. 자산표 날짜는 YYYY-MM 또는 YYYY-MM-DD 텍스트, 금액은 만원입니다. 생활비는 원 단위입니다. 순자산 행은 자동 계산됩니다.</p>'+btn('Excel 다운로드','excel()'))+sec('<h3>이전 데이터</h3><p>기존 자산 계획과 실제 잔액은 독립 관리됩니다. 이전 첫 열이 실제 잔액인 경우에만 가져오세요. 첫 열이 실제 잔액이었다면 확인 후 가져올 수 있습니다.</p>'+btn('이전 첫 열 가져오기','assetLegacyImport()'))+'<p>MyFinance V2.8.0　·　로컬 및 GitHub 저장</p>'}
+function files(){return '<h2>데이터 관리</h2>'+themePanel261()+syncPanel()+updatePanel()+sec('<h3>백업 및 복원</h3><p>메모·연간 월간 계획·연말정산·실잔액 및 월 고정비는 전체 JSON에 보존됩니다. Excel에는 자산 계획표, 실제 계좌, 입출금 및 생활비가 포함됩니다. 로컬 데이터는 현재 브라우저에 저장되며 GitHub 연동 시 클라우드에도 저장됩니다. 브라우저 데이터 삭제나 기기 변경 전에 JSON을 내려받으세요.</p>'+bar(btn('전체 JSON 백업','download(JSON.stringify(D),\'json\')','go')+(localStorage.getItem(key+'.pre265')?btn('이전 전 백업','migrationBackup265()'):'')+btn('JSON / Excel 불러오기','document.getElementById(\'file\').click()')))+sec('<h3>Excel · 실제 자산과 월별 생활비</h3><p>내보낸 양식을 사용하세요. 자산표 날짜는 YYYY-MM 또는 YYYY-MM-DD 텍스트, 금액은 만원입니다. 생활비는 원 단위입니다. 순자산 행은 자동 계산됩니다.</p>'+btn('Excel 다운로드','excel()'))+sec('<h3>이전 데이터</h3><p>기존 자산 계획과 실제 잔액은 독립 관리됩니다. 이전 첫 열이 실제 잔액인 경우에만 가져오세요. 첫 열이 실제 잔액이었다면 확인 후 가져올 수 있습니다.</p>'+btn('이전 첫 열 가져오기','assetLegacyImport()'))+'<p>MyFinance V2.8.1　·　로컬 및 GitHub 저장</p>'}
 function download(data,ext){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download='MyFinance.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 async function excel(){let w=new ExcelJS.Workbook();for(let [name,rows] of [['자산 계획표',planMatrix26()],['실제 자산',assetMatrix()],['생활비',[['월','수입','예산','간편 총액','모드','상세 항목','금액'],...Object.entries(D.b).flatMap(([m,b])=>(b.rows.length?b.rows:[[]]).map(r=>[m,b.income,b.limit,b.total,b.mode?'상세':'간편',...r]))]],['일별 지출',[['날짜','내역','분류','금액','메모','구분'],...Object.values(D.b).flatMap(b=>daily(b).map(r=>[r.date,r.label,r.category,r.amount,r.memo,r.type==='income'?'수입':'지출']))]],['자산 입출금',flowMatrix()],['계좌 기초 잔액',openingMatrix26()],['생활비 분류',[['분류'],...livingCats().map(n=>[n])]],['생활비 연동 설정',budgetExtraMatrix26()],['계획 수식',[['행','월','수식'],...Object.entries(planQ().formulas262||{}).map(([k,v])=>[+k.split(':')[0],k.split(':')[1],v])]],['자산 분류 설정',[['이름','속성'],...accountGroups262().map(g=>[g.name,g.kind])]],['반복 설정',[['ID','제목','반복 규칙','개별 수정'],...(D.repeat262||[]).flatMap(r=>r.versions.map((v,i)=>[r.id,r.name,JSON.stringify(v),i===0?JSON.stringify(r.exceptions||{}):'']))]]]){let t=w.addWorksheet(name);t.addRows(rows);t.columns.forEach(c=>c.width=18);t.getRow(1).font={bold:true};t.views=[{state:'frozen',xSplit:1,ySplit:1}]}download(await w.xlsx.writeBuffer(),'xlsx')}
 function check(o){validate262(o);validateLatest26(o);validate26(o);if(o.livingCategories!==undefined)validLivingCats(o.livingCategories);if(o.assetFlows!==undefined)validateFlows(o.assetFlows);if(o.assetLog!==undefined)validateAssets(o.assetLog);if(o.book!==undefined)validateBook(o.book);let ok=x=>{if(!x)throw Error('파일 형식 또는 금액을 확인하세요.')},nums=a=>ok(Array.isArray(a)&&a.every(n=>n==null||Number.isFinite(n)))
@@ -1801,10 +1819,10 @@ function setAssetName265(j,group,name){
 }
 
 
-// V2.8.0 — UI state, mixed memo ordering, reversible deletes, month close
+// V2.8.1 — UI state, mixed memo ordering, reversible deletes, month close
 const uiKey280=key+'.ui280';
 let ui280={};try{ui280=JSON.parse(localStorage.getItem(uiKey280))||{}}catch{}
-let memoArrange280=false,trashToast280=null,viewScroll280=ui280.scroll||{},lastView280='';
+let trashToast280=null,viewScroll280=ui280.scroll||{},lastView280='';
 const viewName280=()=>page+':'+(page===1?assetTab:page===7?memoSelected.strategy:page===8?memoSelected.memo:page===9?taxSub:page===3?settingsTab262:'');
 function saveView280(){try{localStorage.setItem(uiKey280,JSON.stringify({page,month,selectedDay,assetMonth,assetDay,assetTab,memoSelected,taxSub,settingsTab262,scroll:viewScroll280}))}catch{}}
 function restoreView280(){if([0,1,2,3,4,5,6,7,8,9].includes(ui280.page))page=ui280.page;
@@ -1840,17 +1858,8 @@ hardenInputs=function(root=document){oldHarden280(root);for(let el of root.query
  if(!on&&el.closest('.amount-calc'))el.addEventListener('blur',()=>{if(!el.closest('form')||!/^[-]?\d+$/.test(el.value))return;let n=Number(el.value);if(Number.isSafeInteger(n))el.value=n.toLocaleString('ko-KR')});
  el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!el.closest('form'))el.blur()});
  }};
-function quickDaily280(i,cats){
- if(i>=0)return;
- let form=$('dlg').querySelector('form'),inputs=form.elements, cat=[...inputs].find(e=>e.tagName==='SELECT'&&e.name==='f'),label=[...inputs].filter(e=>e.name==='f')[3];
- if(!cat||!label)return;
- let recent=Object.values(D.b).flatMap(b=>daily(b)).filter(x=>x.type!=='income'&&x.label&&cats.includes(x.category)).sort((a,b)=>b.date.localeCompare(a.date)), seen=new Set(),items=[];
- for(let r of recent){let k=r.category+'|'+r.label;if(seen.has(k))continue;seen.add(k);items.push(r);if(items.length===5)break}
- if(!items.length)return;
- let line=document.createElement('div');line.className='quick280';line.setAttribute('aria-label','최근 사용 내역');
- for(let r of items){let b=document.createElement('button');b.type='button';b.textContent=r.label;b.title=r.category+' · '+r.label;b.onclick=()=>{cat.value=String(cats.indexOf(r.category));label.value=r.label;$('livingAmount').focus()};line.append(b)}
- form.querySelector('h3').after(line);
- let dl=document.createElement('datalist');dl.id='dailyLabels280';for(let v of new Set(recent.map(r=>r.label))){let o=document.createElement('option');o.value=v;dl.append(o);if(dl.children.length>=100)break}form.append(dl);label.setAttribute('list',dl.id)
+function categoryChoices281(cats,selected){
+ return '<div class="category-choice281" role="group" aria-label="생활비 분류"><div class="category-label281">분류</div><div class="category-grid281">'+cats.map((c,i)=>'<label class="category-chip281"><input type="radio" name="f" value="'+i+'" '+(i===selected?'checked':'')+' required><span>'+esc(c)+'</span></label>').join('')+'</div></div>'
 }
 // Stable mixed card slots, stored separately from legacy arrays. Slots are adjusted on delete.
 function memoLayout280(g,id){let a=memoList(g,id),t=memoTables(id),all=Array.from({length:a.length},(_,i)=>'n'+i).concat(Array.from({length:t.length},(_,i)=>'s'+i));let prev=D.memoUI280?.[id]||{},cards=Array.isArray(prev.cards)?prev.cards:[],seen=new Set();let out=cards.filter(x=>x&&all.includes(x.k)&&!seen.has(x.k)&&seen.add(x.k)).map(x=>({k:x.k,closed:!!x.closed,pin:!!x.pin}));for(let k of all)if(!seen.has(k))out.push({k,closed:false,pin:false});return out.sort((a,b)=>Number(b.pin)-Number(a.pin))}
@@ -1863,8 +1872,9 @@ sortList=function(g){if(g.startsWith('mixed280:')){let [,group,id]=g.split(':');
 commitSort=function(g,i,j){if(g.startsWith('mixed280:')){let [,group,id]=g.split(':');memoMove280(group,id,i,j);return}oldCommitSort280(g,i,j)};
 const arrow280=on=>'<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="'+(on?'M5 7l5 5 5-5':'M5 12l5-5 5 5')+'"/></svg>';
 memoPage=function(g){let tabs=memoData()[g];if(!tabs.some(x=>x.id===memoSelected[g]))memoSelected[g]=tabs[0].id;let id=memoSelected[g],notes=memoList(g,id),sheets=memoTables(id),items=memoLayout280(g,id),arg="'"+g+"','"+id+"'",group='mixed280:'+g+':'+id;
- let controls=bar(btn('＋ 작성','memoText26('+arg+')','go')+btn('＋ 엑셀',"sheetAdd26('"+id+"')")+btn(memoArrange280?'완료':'순서 변경','memoArrange280=!memoArrange280;render()','push')+(memoArrange280?btn('모두 접기',"memoChange280("+arg+",'allClose')")+btn('모두 펼치기',"memoChange280("+arg+",'allOpen')"):''));
- return controls+'<div class=notes>'+items.map((x,i)=>{let j=+x.k.slice(1),sheet=x.k[0]==='s',r=sheet?sheets[j]:notes[j],f="memoChange280("+arg+",'toggle','"+x.k+"')",end=(x.pin?'<small class=pinmark280 title="상단 고정">⌖</small>':'')+(memoArrange280?dragHandle(group,i)+btn(x.pin?'고정 해제':'고정',"memoChange280("+arg+",'pin','"+x.k+"')",'pin280'):'')+'<button type=button class=chevron280 aria-label="'+(x.closed?'펼치기':'접기')+'" aria-expanded="'+!x.closed+'" onclick="'+f+'">'+arrow280(x.closed)+'</button>';
+ let controls=bar(btn('＋ 작성','memoText26('+arg+')','go')+btn('＋ 엑셀',"sheetAdd26('"+id+"')")+'<span class="memo-all281 push">'+btn('모두 접기',"memoChange280("+arg+",'allClose')")+btn('모두 펼치기',"memoChange280("+arg+",'allOpen')")+'</span>');
+
+ return controls+'<div class=notes>'+items.map((x,i)=>{let j=+x.k.slice(1),sheet=x.k[0]==='s',r=sheet?sheets[j]:notes[j],f="memoChange280("+arg+",'toggle','"+x.k+"')",end=dragHandle(group,i)+'<button type="button" class="pin280 pin281" aria-pressed="'+x.pin+'" aria-label="'+(x.pin?'상단 고정 해제':'상단 고정')+'" title="'+(x.pin?'상단 고정 해제':'상단 고정')+'" onclick="memoChange280('+arg+',\'pin\',\''+x.k+'\')"><svg viewBox="0 0 20 20" width="15" height="15" fill="'+(x.pin?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M7 3h6l-1 5 3 3v1H5v-1l3-3zM10 12v5"/></svg></button>' +'<button type=button class=chevron280 aria-label="'+(x.closed?'펼치기':'접기')+'" aria-expanded="'+!x.closed+'" onclick="'+f+'">'+arrow280(x.closed)+'</button>';
  if(sheet){if(x.closed)return '<section class="memo26-card sheet-closed280"'+sortAttr(group,i)+'>'+bar('<h3>'+esc(r.title)+'</h3>'+end)+'</section>';return '<section class="xl memo-sheet280"'+sortAttr(group,i)+' data-tab="'+id+'" data-idx="'+j+'" data-end280="'+esc(end)+'"></section>'}
  return '<section class="note-card memo26-card"'+sortAttr(group,i)+'>'+bar('<h3><button class="bare memo-title" onclick="memoText26('+arg+','+j+')">'+esc(r[0])+'</button></h3>'+end)+(x.closed?'':'<div class=memo-click onclick="memoText26('+arg+','+j+')">'+(r[1]?'<em>'+esc(r[1])+'</em>':'')+(r[2]?'<div class=prose>'+esc(r[2])+'</div>':'')+'</div>')+'</section>'
  }).join('')+(!items.length?sec('<small>등록된 메모 없음</small>'):'')+'</div>'};
@@ -1892,7 +1902,27 @@ function values280(o){let v={};for(let [m,b] of Object.entries(o?.b||{})){if(b.l
 let origSave280=save;save=function(){let old;try{old=JSON.parse(localLast||'null')}catch{};if(old&&!localBlocked&&localStorage.getItem(key)===localLast){let before=values280(old),after=values280(D),changed=Object.keys(after).filter(k=>Object.hasOwn(before,k)&&before[k]!==after[k]);if(changed.length){let a=D.amountHistory280??=[];for(let k of changed)a.unshift({label:k.split(' ').slice(0,2).join(' '),before:before[k],after:after[k],time:Date.now()});a.splice(50)}}origSave280()};
 function revisionPanel280(){let a=D.amountHistory280||[];return '<details><summary>금액 수정 이력 ('+a.length+')</summary>'+a.map(x=>'<div class=bar><small>'+esc(x.label)+' · '+new Date(x.time).toLocaleString('ko-KR')+'</small><span class=push>'+fmt(x.before)+' → '+fmt(x.after)+'</span></div>').join('')+'</details>'}
 // Duplicate launch notice; original storage conflict guard stays authoritative.
-function setupTabs280(){if(!('BroadcastChannel'in window))return;let id=newId(),bc=new BroadcastChannel(key+'.tabs280'),asked=false;bc.onmessage=e=>{let m=e.data;if(!m||m.id===id)return;if(m.type==='hello')bc.postMessage({type:'present',id,to:m.id});if(m.type==='present'&&m.to===id&&!asked){asked=true;if(confirm('MyFinance가 다른 탭에서 실행 중입니다. 기존 탭으로 이동을 시도할까요? 현재 탭에서 계속하려면 취소하세요.')){bc.postMessage({type:'focus',id,to:m.id});alert('기존 탭으로 이동을 요청했습니다. 브라우저에서 이동하지 않으면 직접 기존 탭을 선택하세요.')}}if(m.type==='focus'&&m.to===id)window.focus()};bc.postMessage({type:'hello',id})}
+function setupTabs280(){
+ let id=newId(),asked=false,bc=null,signal=key+'.tabSignal280',send;
+ try{if('BroadcastChannel'in window)bc=new BroadcastChannel(key+'.tabs280')}catch{}
+ function receive(m){
+  if(!m||m.id===id)return;
+  if(m.type==='hello'){send({type:'present',id,to:m.id});return}
+  if(m.type==='present'&&m.to===id&&!asked){asked=true;
+   if(confirm('MyFinance가 이미 다른 탭에서 실행 중입니다. 기존 탭으로 이동을 시도할까요? 취소하면 현재 탭에서 계속 사용할 수 있습니다.')){
+    send({type:'focus',id,to:m.id});alert('기존 탭으로 이동을 요청했습니다. 자동 전환되지 않으면 브라우저 탭 목록에서 기존 탭을 선택해 주세요. 현재 탭은 닫지 않습니다.')
+   }
+  }
+  if(m.type==='focus'&&m.to===id){try{window.focus()}catch{}}
+ }
+ if(bc){send=m=>bc.postMessage(m);bc.onmessage=e=>receive(e.data)}
+ else{
+  send=m=>{try{localStorage.setItem(signal,JSON.stringify({...m,nonce:newId()}))}catch{}};
+  window.addEventListener('storage',e=>{if(e.key===signal&&e.newValue)try{receive(JSON.parse(e.newValue))}catch{}});
+ }
+ send({type:'hello',id});
+}
+
 // Only retry transient, non-conflict sync failures; preserve user-resolved conflict flows.
 let retries280=0,retryTimer280=null;
 let originalSync280=syncCloud;
